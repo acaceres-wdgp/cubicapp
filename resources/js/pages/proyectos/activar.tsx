@@ -54,13 +54,13 @@ export default function ActivarProyectos() {
         <>
             <Head title="Activar proyectos" />
 
-            <div className="flex flex-col gap-6 p-7">
+            <div className="flex flex-col gap-4 px-4 pt-5 pb-8 md:gap-6 md:p-7">
                 {/* Breadcrumb + Title */}
                 <div>
                     <p className="text-[13px] text-gris-tecnico">
                         <Link href="#" className="text-enlace hover:text-enlace-hover">Panel</Link> / Pendientes de activación
                     </p>
-                    <h1 className="mt-1.5 mb-1 font-display text-[28px] font-bold">Activar proyectos</h1>
+                    <h1 className="mt-1.5 mb-1 font-display text-2xl font-bold md:text-[28px]">Activar proyectos</h1>
                     <p className="text-sm text-gris-tecnico">
                         Elige el plan de cada proyecto importado. Los créditos se calculan con el monto y la cantidad de partidas. Valores de ejemplo.
                     </p>
@@ -92,8 +92,9 @@ export default function ActivarProyectos() {
                 </div>
 
                 {/* Table + Summary */}
-                <div className="flex flex-wrap items-start gap-6">
-                    <div className="min-w-0 flex-[2_1_560px] overflow-x-auto rounded-lg border border-borde bg-white p-2">
+                <div className="flex flex-wrap items-start gap-4 md:gap-6">
+                    {/* Desktop table */}
+                    <div className="hidden min-w-0 flex-[2_1_560px] overflow-x-auto rounded-lg border border-borde bg-white p-2 md:block">
                         <table className="w-full min-w-[640px] border-collapse">
                             <thead>
                                 <tr className="bg-hielo">
@@ -124,6 +125,28 @@ export default function ActivarProyectos() {
                                 ))}
                             </tbody>
                         </table>
+                    </div>
+
+                    {/* Mobile cards */}
+                    <div className="flex w-full flex-col gap-3 md:hidden">
+                        {projects.map((p) => (
+                            <div key={p.id} className="rounded-lg border border-borde bg-white p-3.5">
+                                <p className="mb-2 text-sm font-semibold">{p.name}</p>
+                                <div className="tabular-nums flex flex-col gap-1.5 text-sm">
+                                    <div className="flex justify-between"><span className="text-gris-tecnico">Ubicación</span><span>{p.location}</span></div>
+                                    <div className="flex justify-between"><span className="text-gris-tecnico">Monto</span><span>{p.amount}</span></div>
+                                    <div className="flex justify-between"><span className="text-gris-tecnico">Partidas</span><span>{p.partidas}</span></div>
+                                    <div className="flex items-center justify-between">
+                                        <span className="text-gris-tecnico">Plan</span>
+                                        <PlanPicker value={p.plan} onChange={(v) => updatePlan(p.id, v)} />
+                                    </div>
+                                    <div className="flex justify-between font-semibold">
+                                        <span className="text-gris-tecnico">Créditos</span>
+                                        <span>{p.plan === 'Premium' ? p.premiumCredits : p.basicCredits}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
                     </div>
 
                     {/* Summary card */}
