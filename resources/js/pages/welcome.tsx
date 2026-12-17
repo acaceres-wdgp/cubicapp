@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
-import { Play } from 'lucide-react';
+import { Menu, Play, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { login, register } from '@/routes';
 
 function HeroChart() {
@@ -102,28 +103,119 @@ const steps = [
     },
 ];
 
+const navLinks = [
+    { href: '#funcionalidades', label: 'Funcionalidades' },
+    { href: '#empieza', label: 'Cómo empezar' },
+    { href: '#videos', label: 'Videos' },
+];
+
+function SiteHeader() {
+    const [open, setOpen] = useState(false);
+
+    useEffect(() => {
+        if (!open) {
+            return;
+        }
+
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setOpen(false);
+            }
+        };
+
+        // Close the mobile menu if the viewport grows to the desktop layout.
+        const desktop = window.matchMedia('(min-width: 768px)');
+        const onResize = () => desktop.matches && setOpen(false);
+
+        window.addEventListener('keydown', onKeyDown);
+        desktop.addEventListener('change', onResize);
+
+        return () => {
+            window.removeEventListener('keydown', onKeyDown);
+            desktop.removeEventListener('change', onResize);
+        };
+    }, [open]);
+
+    const close = () => setOpen(false);
+
+    return (
+        <header className="relative border-b border-azul-sobre-oscuro/18 bg-navy">
+            <nav className="mx-auto flex max-w-[1200px] items-center gap-8 px-6 py-4">
+                <img src="/brand/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp" className="h-9" />
+
+                {/* Desktop */}
+                <div className="hidden flex-1 gap-6 text-[15px] font-medium md:flex">
+                    {navLinks.map((link) => (
+                        <a key={link.href} href={link.href} className="text-white no-underline hover:text-azul-sobre-oscuro">
+                            {link.label}
+                        </a>
+                    ))}
+                </div>
+                <Link href={login()} className="hidden px-2 py-3 font-semibold text-white no-underline hover:text-azul-sobre-oscuro md:inline-block">
+                    Iniciar sesión
+                </Link>
+                <Link
+                    href={register()}
+                    className="hidden rounded-md bg-naranja px-5 py-3 font-semibold text-navy no-underline hover:brightness-110 md:inline-block"
+                >
+                    Crear cuenta gratis
+                </Link>
+
+                {/* Mobile toggle */}
+                <button
+                    type="button"
+                    onClick={() => setOpen((value) => !value)}
+                    aria-expanded={open}
+                    aria-controls="menu-movil"
+                    aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+                    className="ml-auto inline-flex size-11 items-center justify-center rounded-md text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-azul-sobre-oscuro focus-visible:outline-none md:hidden"
+                >
+                    {open ? <X className="size-6" strokeWidth={2} /> : <Menu className="size-6" strokeWidth={2} />}
+                </button>
+            </nav>
+
+            {/* Mobile panel */}
+            <div
+                id="menu-movil"
+                hidden={!open}
+                className="absolute inset-x-0 top-full z-50 border-b border-azul-sobre-oscuro/18 bg-navy px-6 pt-2 pb-6 shadow-[0_8px_24px_rgba(11,42,91,.12)] md:hidden"
+            >
+                <ul className="flex flex-col text-[16px] font-medium">
+                    {navLinks.map((link) => (
+                        <li key={link.href}>
+                            <a
+                                href={link.href}
+                                onClick={close}
+                                className="block border-b border-azul-sobre-oscuro/18 py-3.5 text-white no-underline hover:text-azul-sobre-oscuro"
+                            >
+                                {link.label}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+                <div className="mt-5 flex flex-col gap-3">
+                    <Link
+                        href={login()}
+                        className="rounded-md border border-azul-sobre-oscuro/60 px-5 py-3 text-center font-semibold text-white no-underline hover:bg-white/5"
+                    >
+                        Iniciar sesión
+                    </Link>
+                    <Link href={register()} className="rounded-md bg-naranja px-5 py-3 text-center font-semibold text-navy no-underline hover:brightness-110">
+                        Crear cuenta gratis
+                    </Link>
+                </div>
+            </div>
+        </header>
+    );
+}
+
 export default function Welcome() {
     return (
         <>
             <Head title="De la medición a la certificación" />
             <div className="font-sans text-navy">
                 {/* Header */}
-                <header className="border-b border-azul-sobre-oscuro/18 bg-navy">
-                    <nav className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-8 px-6 py-4">
-                        <img src="/brand/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp" className="h-9" />
-                        <div className="flex flex-1 flex-wrap gap-6 text-[15px] font-medium">
-                            <a href="#funcionalidades" className="text-white no-underline hover:text-azul-sobre-oscuro">Funcionalidades</a>
-                            <a href="#empieza" className="text-white no-underline hover:text-azul-sobre-oscuro">Cómo empezar</a>
-                            <a href="#videos" className="text-white no-underline hover:text-azul-sobre-oscuro">Videos</a>
-                        </div>
-                        <Link href={login()} className="px-2 py-3 font-semibold text-white no-underline hover:text-azul-sobre-oscuro">
-                            Iniciar sesión
-                        </Link>
-                        <Link href={register()} className="rounded-md bg-naranja px-5 py-3 font-semibold text-navy no-underline hover:brightness-110">
-                            Crear cuenta gratis
-                        </Link>
-                    </nav>
-                </header>
+                <SiteHeader />
 
                 {/* Hero */}
                 <section className="bg-navy bg-blueprint-dark px-6 py-[88px] pb-24 text-white">
