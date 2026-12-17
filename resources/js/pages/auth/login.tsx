@@ -36,7 +36,7 @@ export default function Login({
 
             <PasskeyVerify />
 
-            <h2 className="mb-2 font-display text-[28px] font-bold">Bienvenido de vuelta</h2>
+            <h2 className="mb-2 font-display text-2xl font-bold md:text-[28px]">Bienvenido de vuelta</h2>
             <p className="mb-7 text-gris-tecnico">Entra a tu panel de control.</p>
 
             <Form

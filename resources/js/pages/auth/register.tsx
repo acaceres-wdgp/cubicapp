@@ -24,7 +24,7 @@ export default function Register({ passwordRules, teamInvitation }: Props) {
         <>
             <Head title="Crear cuenta" />
 
-            <h2 className="mb-2 font-display text-[28px] font-bold">Crea tu cuenta gratis</h2>
+            <h2 className="mb-2 font-display text-2xl font-bold md:text-[28px]">Crea tu cuenta gratis</h2>
             <p className="mb-7 text-gris-tecnico">Sin suscripción. Pagas con créditos solo al activar un proyecto.</p>
 
             <Form
