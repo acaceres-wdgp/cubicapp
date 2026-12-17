@@ -2,20 +2,25 @@
 
 @import 'tw-animate-css';
 
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-700.css';
+
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-display: 'Poppins', system-ui, sans-serif;
 
-    --radius-lg: var(--radius);
-    --radius-md: calc(var(--radius) - 2px);
-    --radius-sm: calc(var(--radius) - 4px);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
 
     --color-background: var(--background);
     --color-foreground: var(--foreground);
@@ -59,77 +64,103 @@
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
+
+    /* CubicApp brand colors */
+    --color-navy: #0B2A5B;
+    --color-azul-cubo: #0A84FF;
+    --color-naranja: #FF8A00;
+    --color-gris-tecnico: #5B6575;
+    --color-hielo: #EAF1FA;
+    --color-superficie: #F6F9FD;
+    --color-borde: #D9E0EA;
+    --color-enlace: #0066CC;
+    --color-enlace-hover: #0052A3;
+    --color-azul-sobre-oscuro: #4DB2FF;
+    --color-texto-claro-navy: #C9D6EA;
+    --color-naranja-texto: #9A5200;
+    --color-naranja-fondo: #FFF1DE;
+    --color-exito: #17692F;
+    --color-exito-fondo: #E6F4EA;
+    --color-alerta-texto: #8A5A00;
+    --color-alerta-fondo: #FFF4D6;
+    --color-error: #C62828;
+    --color-error-fondo: #FDECEC;
+    --color-deshabilitado: #9AA5B8;
+
+    /* Shadows */
+    --shadow-card: 0 1px 2px rgba(11,42,91,0.06), 0 1px 3px rgba(11,42,91,0.08);
+    --shadow-elevated: 0 8px 24px rgba(11,42,91,0.12);
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.87 0 0);
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.87 0 0);
+    --background: #FFFFFF;
+    --foreground: #0B2A5B;
+    --card: #FFFFFF;
+    --card-foreground: #0B2A5B;
+    --popover: #FFFFFF;
+    --popover-foreground: #0B2A5B;
+    --primary: #0B2A5B;
+    --primary-foreground: #FFFFFF;
+    --secondary: #EAF1FA;
+    --secondary-foreground: #0B2A5B;
+    --muted: #F6F9FD;
+    --muted-foreground: #5B6575;
+    --accent: #EAF1FA;
+    --accent-foreground: #0B2A5B;
+    --destructive: #C62828;
+    --destructive-foreground: #C62828;
+    --border: #D9E0EA;
+    --input: #D9E0EA;
+    --ring: #0066CC;
+    --chart-1: #0A84FF;
+    --chart-2: #FF8A00;
+    --chart-3: #17692F;
+    --chart-4: #0066CC;
+    --chart-5: #5B6575;
+    --radius: 10px;
+    --sidebar: #0B2A5B;
+    --sidebar-foreground: #C9D6EA;
+    --sidebar-primary: #0066CC;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: rgba(255, 255, 255, 0.1);
+    --sidebar-accent-foreground: #FFFFFF;
+    --sidebar-border: rgba(255, 255, 255, 0.12);
+    --sidebar-ring: #4DB2FF;
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.145 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.145 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.396 0.141 25.723);
-    --destructive-foreground: oklch(0.637 0.237 25.331);
-    --border: oklch(0.269 0 0);
-    --input: oklch(0.269 0 0);
-    --ring: oklch(0.439 0 0);
-    --chart-1: oklch(0.488 0.243 264.376);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.769 0.188 70.08);
-    --chart-4: oklch(0.627 0.265 303.9);
-    --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.985 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.269 0 0);
-    --sidebar-ring: oklch(0.439 0 0);
+    --background: #0B2A5B;
+    --foreground: #FFFFFF;
+    --card: #0B2A5B;
+    --card-foreground: #FFFFFF;
+    --popover: #0B2A5B;
+    --popover-foreground: #FFFFFF;
+    --primary: #FFFFFF;
+    --primary-foreground: #0B2A5B;
+    --secondary: rgba(255, 255, 255, 0.1);
+    --secondary-foreground: #FFFFFF;
+    --muted: rgba(255, 255, 255, 0.1);
+    --muted-foreground: #C9D6EA;
+    --accent: rgba(255, 255, 255, 0.1);
+    --accent-foreground: #FFFFFF;
+    --destructive: #C62828;
+    --destructive-foreground: #FDECEC;
+    --border: rgba(255, 255, 255, 0.12);
+    --input: rgba(255, 255, 255, 0.12);
+    --ring: #4DB2FF;
+    --chart-1: #4DB2FF;
+    --chart-2: #FF8A00;
+    --chart-3: #17692F;
+    --chart-4: #0066CC;
+    --chart-5: #C9D6EA;
+    --sidebar: #0B2A5B;
+    --sidebar-foreground: #C9D6EA;
+    --sidebar-primary: #0066CC;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: rgba(255, 255, 255, 0.1);
+    --sidebar-accent-foreground: #FFFFFF;
+    --sidebar-border: rgba(255, 255, 255, 0.12);
+    --sidebar-ring: #4DB2FF;
 }
 
 @layer base {
@@ -138,6 +169,26 @@
     }
 
     body {
-        @apply bg-background text-foreground;
+        @apply bg-background text-foreground font-sans;
     }
+}
+
+/* Blueprint grid pattern utilities */
+.bg-blueprint-dark {
+    background-image:
+        linear-gradient(to right, rgba(77, 178, 255, 0.10) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(77, 178, 255, 0.10) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+.bg-blueprint-light {
+    background-image:
+        linear-gradient(to right, #E3EAF4 1px, transparent 1px),
+        linear-gradient(to bottom, #E3EAF4 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+/* Tabular nums for financial data */
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
 }

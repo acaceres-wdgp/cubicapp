@@ -1,0 +1,37 @@
+{
+  "brand": {
+    "navy": "#0B2A5B",
+    "azul-cubo": "#0A84FF",
+    "naranja-volumen": "#FF8A00",
+    "gris-tecnico": "#5B6575",
+    "hielo": "#EAF1FA",
+    "blanco": "#FFFFFF"
+  },
+  "ui": {
+    "enlace": "#0066CC",
+    "enlace-hover": "#0052A3",
+    "enlace-fondo": "#E6F1FF",
+    "azul-sobre-oscuro": "#4DB2FF",
+    "naranja-texto": "#9A5200",
+    "naranja-fondo": "#FFF1DE",
+    "exito": "#17692F",
+    "exito-fondo": "#E6F4EA",
+    "alerta": "#F5A000",
+    "alerta-texto": "#8A5A00",
+    "alerta-fondo": "#FFF4D6",
+    "error": "#C62828",
+    "error-fondo": "#FDECEC"
+  },
+  "neutros": {
+    "texto": "#0B2A5B",
+    "texto-secundario": "#5B6575",
+    "borde": "#D9E0EA",
+    "superficie": "#F6F9FD",
+    "fondo": "#FFFFFF",
+    "deshabilitado": "#9AA5B8"
+  },
+  "tipografia": {
+    "titulos": "Poppins (Bold 700, Medium 500)",
+    "interfaz": "Inter (Regular 400, Medium 500, SemiBold 600), con números tabulares"
+  }
+}

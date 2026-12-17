@@ -1,0 +1,357 @@
+{
+ "name": "CubicApp",
+ "version": 1,
+ "color": {
+  "themes": [
+   {
+    "id": "claro",
+    "name": "Claro"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "navy",
+    "value": {
+     "claro": "#0B2A5B"
+    },
+    "usage": "Color principal de marca. Texto de títulos, barras laterales y fondos oscuros."
+   },
+   {
+    "name": "azul-cubo",
+    "value": {
+     "claro": "#0A84FF"
+    },
+    "usage": "Azul de acción: botones primarios, 'App' del logotipo, gráficos. Texto blanco encima solo a 18px+ en negrita (3.6:1)."
+   },
+   {
+    "name": "naranja-volumen",
+    "value": {
+     "claro": "#FF8A00"
+    },
+    "usage": "Acento: el cubo que encaja. Destacados, insignias, CTA secundario sobre navy. Nunca texto sobre blanco."
+   },
+   {
+    "name": "gris-tecnico",
+    "value": {
+     "claro": "#5B6575"
+    },
+    "usage": "Texto secundario, eslogan, etiquetas."
+   },
+   {
+    "name": "hielo",
+    "value": {
+     "claro": "#EAF1FA"
+    },
+    "usage": "Fondo de secciones y tarjetas suaves; relleno de chips."
+   },
+   {
+    "name": "blanco",
+    "value": {
+     "claro": "#FFFFFF"
+    },
+    "usage": "Fondo base."
+   },
+   {
+    "name": "enlace",
+    "value": {
+     "claro": "#0066CC"
+    },
+    "usage": "Enlaces y texto azul sobre blanco (5.6:1)."
+   },
+   {
+    "name": "enlace-hover",
+    "value": {
+     "claro": "#0052A3"
+    },
+    "usage": "Hover de enlaces y botones primarios."
+   },
+   {
+    "name": "enlace-fondo",
+    "value": {
+     "claro": "#E6F1FF"
+    },
+    "usage": "Fondo de elemento seleccionado o informativo."
+   },
+   {
+    "name": "azul-sobre-oscuro",
+    "value": {
+     "claro": "#4DB2FF"
+    },
+    "usage": "Texto o íconos azules sobre navy."
+   },
+   {
+    "name": "naranja-texto",
+    "value": {
+     "claro": "#9A5200"
+    },
+    "usage": "Texto naranja legible sobre blanco o naranja-fondo."
+   },
+   {
+    "name": "naranja-fondo",
+    "value": {
+     "claro": "#FFF1DE"
+    },
+    "usage": "Fondo de insignias naranjas (créditos, pendientes)."
+   },
+   {
+    "name": "exito",
+    "value": {
+     "claro": "#17692F"
+    },
+    "usage": "Estado aprobado / certificado."
+   },
+   {
+    "name": "exito-fondo",
+    "value": {
+     "claro": "#E6F4EA"
+    },
+    "usage": "Fondo de estado éxito."
+   },
+   {
+    "name": "alerta",
+    "value": {
+     "claro": "#F5A000"
+    },
+    "usage": "Ícono o barra de alerta. No para texto."
+   },
+   {
+    "name": "alerta-texto",
+    "value": {
+     "claro": "#8A5A00"
+    },
+    "usage": "Texto de alerta."
+   },
+   {
+    "name": "alerta-fondo",
+    "value": {
+     "claro": "#FFF4D6"
+    },
+    "usage": "Fondo de alerta."
+   },
+   {
+    "name": "error",
+    "value": {
+     "claro": "#C62828"
+    },
+    "usage": "Errores y acciones destructivas."
+   },
+   {
+    "name": "error-fondo",
+    "value": {
+     "claro": "#FDECEC"
+    },
+    "usage": "Fondo de error."
+   },
+   {
+    "name": "texto",
+    "value": {
+     "claro": "{navy}"
+    },
+    "usage": "Texto principal (alias de navy)."
+   },
+   {
+    "name": "texto-secundario",
+    "value": {
+     "claro": "{gris-tecnico}"
+    },
+    "usage": "Texto secundario."
+   },
+   {
+    "name": "borde",
+    "value": {
+     "claro": "#D9E0EA"
+    },
+    "usage": "Bordes de tarjetas, tablas y campos."
+   },
+   {
+    "name": "superficie",
+    "value": {
+     "claro": "#F6F9FD"
+    },
+    "usage": "Fondo de la app (panel, admin)."
+   },
+   {
+    "name": "fondo",
+    "value": {
+     "claro": "{blanco}"
+    },
+    "usage": "Fondo de tarjetas y páginas."
+   },
+   {
+    "name": "deshabilitado",
+    "value": {
+     "claro": "#9AA5B8"
+    },
+    "usage": "Controles deshabilitados, marcadores de posición."
+   }
+  ]
+ },
+ "type": {
+  "fonts": [],
+  "families": {
+   "titulos": "\"Poppins\", system-ui, sans-serif",
+   "interfaz": "\"Inter\", system-ui, sans-serif"
+  },
+  "groups": [
+   {
+    "name": "Títulos",
+    "family": "titulos",
+    "styles": [
+     {
+      "name": "display",
+      "fontSize": "56px",
+      "lineHeight": "60px",
+      "fontWeight": 700,
+      "letterSpacing": "-1px",
+      "sample": "De la medición a la certificación",
+      "usage": "Héroe de la landing."
+     },
+     {
+      "name": "h1",
+      "fontSize": "40px",
+      "lineHeight": "48px",
+      "fontWeight": 700,
+      "sample": "Planes y créditos"
+     },
+     {
+      "name": "h2",
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": 700,
+      "sample": "Panel de control"
+     },
+     {
+      "name": "h3",
+      "fontSize": "20px",
+      "lineHeight": "28px",
+      "fontWeight": 500,
+      "sample": "Puente Río Yaque del Norte"
+     }
+    ]
+   },
+   {
+    "name": "Interfaz",
+    "family": "interfaz",
+    "styles": [
+     {
+      "name": "cuerpo",
+      "fontSize": "15px",
+      "lineHeight": "24px",
+      "fontWeight": 400,
+      "sample": "Centraliza cubicaciones, adendas y pagos en un solo lugar."
+     },
+     {
+      "name": "cuerpo-medio",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": 500,
+      "sample": "Monto cubicado"
+     },
+     {
+      "name": "etiqueta",
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 600,
+      "letterSpacing": "0.4px",
+      "sample": "EJECUCIÓN FÍSICA"
+     },
+     {
+      "name": "cifra",
+      "fontSize": "28px",
+      "lineHeight": "32px",
+      "fontWeight": 600,
+      "sample": "RD$ 184,520,000",
+      "usage": "Indicadores. Usar números tabulares (font-variant-numeric: tabular-nums)."
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "tokens": [
+   {
+    "name": "space-1",
+    "value": "4px",
+    "usage": "Separación mínima ícono-texto."
+   },
+   {
+    "name": "space-2",
+    "value": "8px",
+    "usage": "Entre controles relacionados."
+   },
+   {
+    "name": "space-3",
+    "value": "12px",
+    "usage": "Relleno de chips y celdas."
+   },
+   {
+    "name": "space-4",
+    "value": "16px",
+    "usage": "Relleno de tarjetas compactas."
+   },
+   {
+    "name": "space-6",
+    "value": "24px",
+    "usage": "Relleno de tarjetas y paneles."
+   },
+   {
+    "name": "space-8",
+    "value": "32px",
+    "usage": "Entre bloques."
+   },
+   {
+    "name": "space-12",
+    "value": "48px",
+    "usage": "Entre secciones de la app."
+   },
+   {
+    "name": "space-20",
+    "value": "80px",
+    "usage": "Entre secciones de la landing."
+   }
+  ]
+ },
+ "radius": {
+  "tokens": [
+   {
+    "name": "radius-sm",
+    "value": "6px",
+    "usage": "Chips, insignias, campos pequeños."
+   },
+   {
+    "name": "radius-md",
+    "value": "10px",
+    "usage": "Botones y campos."
+   },
+   {
+    "name": "radius-lg",
+    "value": "16px",
+    "usage": "Tarjetas y paneles."
+   },
+   {
+    "name": "radius-xl",
+    "value": "24px",
+    "usage": "Contenedores grandes, ícono de app, bloques de héroe."
+   },
+   {
+    "name": "radius-full",
+    "value": "999px",
+    "usage": "Avatares y píldoras."
+   }
+  ]
+ },
+ "shadow": {
+  "tokens": [
+   {
+    "name": "sombra-1",
+    "value": "0 1px 2px rgba(11,42,91,0.06), 0 1px 3px rgba(11,42,91,0.08)",
+    "usage": "Tarjetas en reposo."
+   },
+   {
+    "name": "sombra-2",
+    "value": "0 8px 24px rgba(11,42,91,0.12)",
+    "usage": "Menús, modales, tarjeta destacada."
+   }
+  ]
+ }
+}

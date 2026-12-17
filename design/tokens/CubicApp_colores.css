@@ -1,0 +1,30 @@
+:root{
+  --cubic-navy: #0B2A5B;
+  --cubic-azul-cubo: #0A84FF;
+  --cubic-naranja-volumen: #FF8A00;
+  --cubic-gris-tecnico: #5B6575;
+  --cubic-hielo: #EAF1FA;
+  --cubic-blanco: #FFFFFF;
+  --cubic-enlace: #0066CC;
+  --cubic-enlace-hover: #0052A3;
+  --cubic-enlace-fondo: #E6F1FF;
+  --cubic-azul-sobre-oscuro: #4DB2FF;
+  --cubic-naranja-texto: #9A5200;
+  --cubic-naranja-fondo: #FFF1DE;
+  --cubic-exito: #17692F;
+  --cubic-exito-fondo: #E6F4EA;
+  --cubic-alerta: #F5A000;
+  --cubic-alerta-texto: #8A5A00;
+  --cubic-alerta-fondo: #FFF4D6;
+  --cubic-error: #C62828;
+  --cubic-error-fondo: #FDECEC;
+  --cubic-texto: #0B2A5B;
+  --cubic-texto-secundario: #5B6575;
+  --cubic-borde: #D9E0EA;
+  --cubic-superficie: #F6F9FD;
+  --cubic-fondo: #FFFFFF;
+  --cubic-deshabilitado: #9AA5B8;
+  --cubic-fuente-titulos: 'Poppins', sans-serif;
+  --cubic-fuente-interfaz: 'Inter', system-ui, sans-serif;
+}
+.cubic-numeros{font-variant-numeric: tabular-nums;}

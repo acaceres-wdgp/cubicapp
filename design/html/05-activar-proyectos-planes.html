@@ -1,0 +1,92 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CubicApp · 05-activar-proyectos-planes</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0}
+a{color:#0066CC}a:hover{color:#0052A3}
+.num{font-variant-numeric:tabular-nums}
+.nav{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:8px;color:#fff;text-decoration:none;font-size:14px;font-weight:500}
+.card{background:#fff;border:1px solid #D9E0EA;border-radius:16px}
+th{font-size:12px;font-weight:600;color:#5B6575;text-align:left;padding:10px 12px;border-bottom:1px solid #D9E0EA}
+td{padding:12px;border-bottom:1px solid #EAF1FA;font-size:14px}
+.plan{flex:1 1 240px;min-width:0;border-radius:16px;padding:22px}
+.pick{height:40px;padding:0 14px;border-radius:8px;font:600 14px Inter,sans-serif;cursor:pointer}
+</style>
+</head><body>
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #0B2A5B; background: #F6F9FD; min-height: 1000px; display: flex; flex-wrap: wrap">
+  <aside style="flex: 1 1 260px; max-width: 280px; background: #0B2A5B; color: #fff; padding: 20px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <img src="../assets/logos/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp" style="height: 30px; align-self: flex-start">
+    <button style="display: flex; align-items: center; gap: 10px; width: 100%; border: 1px solid rgba(77,178,255,.3); background: rgba(255,255,255,.08); border-radius: 10px; padding: 10px 12px; font: inherit; color: #fff; text-align: left; cursor: pointer">
+      <span style="width: 32px; height: 32px; border-radius: 8px; background: #FF8A00; color: #0B2A5B; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px">CH</span>
+      <span style="flex: 1"><span style="display: block; font-size: 14px; font-weight: 600">Constructora Hidalgo</span><span style="font-size: 12px; color: #C9D6EA">Organización · 3 más</span></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9D6EA" stroke-width="2" aria-hidden="true"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg>
+    </button>
+    <nav style="display: flex; flex-direction: column; gap: 2px">
+      <a class="nav" href="A-Panel.dc.html">Panel</a>
+      <a class="nav" href="#">Notificaciones <span style="margin-left: auto; background: #FF8A00; color: #0B2A5B; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px">5</span></a>
+      <a class="nav" href="#">Créditos</a>
+      <a class="nav" href="#">Perfil y ajustes</a>
+    </nav>
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px"><span style="font-size: 12px; font-weight: 600; letter-spacing: .4px; color: #C9D6EA">PROYECTOS</span><button aria-label="Nueva plantilla" style="width: 28px; height: 28px; border: 1px solid rgba(77,178,255,.4); border-radius: 6px; background: transparent; color: #4DB2FF; font-size: 18px; line-height: 1; cursor: pointer">+</button></div>
+      <p style="margin: 8px 0 4px; font-size: 13px; color: #C9D6EA">▾ Grupo Edificaciones</p>
+      <a class="nav" href="#" style="padding-left: 20px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #4DB2FF"></span>Hospital Municipal Moca</a>
+      <a class="nav" href="#" style="padding-left: 20px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #4DB2FF"></span>Liceo Técnico La Vega</a>
+      <p style="margin: 8px 0 4px; font-size: 13px; color: #C9D6EA">▾ Grupo Acueductos</p>
+      <a class="nav" href="#" style="padding-left: 20px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #4DB2FF"></span>Acueducto Línea Noroeste</a>
+      <a class="nav" href="#" style="padding-left: 20px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #4DB2FF"></span>Planta potabilizadora Licey</a>
+      <a class="nav" href="#" style="padding-left: 20px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #4DB2FF"></span>Puente río Yaque del Norte</a>
+      <div style="border-top: 1px solid rgba(255,255,255,.12); margin-top: 8px; padding-top: 8px">
+        <a class="nav" href="#" style="background: #0066CC; color: #fff">Pendientes de activación <span style="margin-left: auto; background: #FFF1DE; color: #9A5200; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px">2</span></a>
+        <a class="nav" href="#">Archivados <span style="margin-left: auto; color: #C9D6EA; font-size: 12px">7</span></a>
+      </div>
+    </div>
+  </aside>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div>
+      <p style="margin: 0; font-size: 13px; color: #5B6575"><a href="A-Panel.dc.html">Panel</a> / Pendientes de activación</p>
+      <h1 style="font-family: Poppins, sans-serif; font-size: 28px; margin: 6px 0 4px">Activar proyectos</h1>
+      <p style="margin: 0; color: #5B6575; font-size: 14px">Elige el plan de cada proyecto importado. Los créditos se calculan con el monto y la cantidad de partidas. Valores de ejemplo.</p>
+    </div>
+
+    <div style="display: flex; gap: 16px; flex-wrap: wrap">
+      <div class="plan" style="background: #fff; border: 1px solid #D9E0EA">
+        <p style="margin: 0; font-family: Poppins, sans-serif; font-size: 20px; font-weight: 700">Básico</p>
+        <p style="margin: 4px 0 12px; color: #5B6575; font-size: 14px">Por proyecto · cada 3 meses</p>
+        <p style="margin: 0 0 6px; font-size: 14px">✓ Plantilla de cubicación completa</p><p style="margin: 0 0 6px; font-size: 14px">✓ Panel y estadísticas</p><p style="margin: 0; font-size: 14px">✓ Invitar a otras entidades</p>
+      </div>
+      <div class="plan" style="background: #0B2A5B; color: #fff; position: relative">
+        <span style="position: absolute; top: 18px; right: 18px; background: #FF8A00; color: #0B2A5B; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px">Recomendado</span>
+        <p style="margin: 0; font-family: Poppins, sans-serif; font-size: 20px; font-weight: 700">Premium</p>
+        <p style="margin: 4px 0 12px; color: #C9D6EA; font-size: 14px">Por proyecto · cada 3 meses</p>
+        <p style="margin: 0 0 6px; font-size: 14px">✓ Todo lo de Básico</p><p style="margin: 0 0 6px; font-size: 14px">✓ [Funcionalidad premium a definir]</p><p style="margin: 0; font-size: 14px">✓ [Funcionalidad premium a definir]</p>
+      </div>
+      <div class="plan" style="background: #EAF1FA">
+        <p style="margin: 0; font-family: Poppins, sans-serif; font-size: 20px; font-weight: 700">¿Cómo se calculan?</p>
+        <p style="margin: 8px 0 0; color: #0B2A5B; font-size: 14px; line-height: 1.6">Créditos base del plan, más una parte por el monto del contrato y otra por la cantidad de partidas. Al archivar un proyecto deja de consumir créditos.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start">
+      <div class="card" style="flex: 2 1 560px; min-width: 0; padding: 8px 8px 4px; overflow-x: auto">
+        <table style="width: 100%; border-collapse: collapse; min-width: 640px">
+          <thead style="background: #EAF1FA"><tr><th>Proyecto importado</th><th>Monto</th><th>Partidas</th><th>Plan</th><th style="text-align: right">Créditos</th></tr></thead>
+          <tbody class="num">
+            <tr><td><b>Puente peatonal Gurabo</b><br><span style="color: #5B6575; font-size: 13px">Santiago · Puente</span></td><td>RD$ 22.3 M</td><td>140</td><td><div style="display: inline-flex; background: #F6F9FD; border: 1px solid #D9E0EA; border-radius: 10px; padding: 3px; gap: 2px"><button class="pick" style="border: 0; background: transparent; color: #5B6575">Básico</button><button class="pick" style="border: 0; background: #0B2A5B; color: #fff">Premium</button></div></td><td style="text-align: right; font-weight: 600">110 créditos</td></tr><tr><td><b>Escuela básica Licey</b><br><span style="color: #5B6575; font-size: 13px">Santiago · Edificación</span></td><td>RD$ 48.7 M</td><td>310</td><td><div style="display: inline-flex; background: #F6F9FD; border: 1px solid #D9E0EA; border-radius: 10px; padding: 3px; gap: 2px"><button class="pick" style="border: 0; background: #0B2A5B; color: #fff">Básico</button><button class="pick" style="border: 0; background: transparent; color: #5B6575">Premium</button></div></td><td style="text-align: right; font-weight: 600">80 créditos</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="flex: 1 1 300px; min-width: 0; padding: 22px; background: #0B2A5B; border-color: #0B2A5B; color: #fff; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="font-family: Poppins, sans-serif; font-weight: 500; font-size: 18px; margin: 0">Resumen</h2>
+        <div class="num" style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #C9D6EA">Créditos necesarios</span><b>190 créditos</b></div>
+        <div class="num" style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #C9D6EA">Tu saldo</span><b>340</b></div>
+        <div class="num" style="display: flex; justify-content: space-between; font-size: 14px; border-top: 1px solid rgba(255,255,255,.15); padding-top: 12px"><span style="color: #C9D6EA">Saldo después de activar</span><b style="color: #4DB2FF">150 créditos</b></div>
+        <p style="margin: 0; font-size: 13px; color: #C9D6EA">Los proyectos quedan activos por 3 meses desde hoy.</p>
+        <a href="A-Panel.dc.html" style="text-align: center; background: #FF8A00; color: #0B2A5B; font-weight: 600; text-decoration: none; padding: 14px; border-radius: 10px">Activar 2 proyectos</a>
+        <a href="#" style="text-align: center; color: #4DB2FF; font-size: 14px; font-weight: 600">Comprar más créditos</a>
+      </div>
+    </div>
+  </main>
+</div>
+</body></html>
