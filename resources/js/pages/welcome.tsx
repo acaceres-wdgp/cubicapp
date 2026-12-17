@@ -140,8 +140,8 @@ function SiteHeader() {
 
     return (
         <header className="relative border-b border-azul-sobre-oscuro/18 bg-navy">
-            <nav className="mx-auto flex max-w-[1200px] items-center gap-8 px-6 py-4">
-                <img src="/brand/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp" className="h-9" />
+            <nav className="mx-auto flex max-w-[1200px] items-center gap-3 px-4 py-3 md:gap-8 md:px-6 md:py-4">
+                <img src="/brand/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp" className="h-7 md:h-9" />
 
                 {/* Desktop */}
                 <div className="hidden flex-1 gap-6 text-[15px] font-medium md:flex">
@@ -156,9 +156,10 @@ function SiteHeader() {
                 </Link>
                 <Link
                     href={register()}
-                    className="hidden rounded-md bg-naranja px-5 py-3 font-semibold text-navy no-underline hover:brightness-110 md:inline-block"
+                    className="ml-auto whitespace-nowrap rounded-md bg-naranja px-3.5 py-2.5 text-sm font-semibold text-navy no-underline hover:brightness-110 md:ml-0 md:px-5 md:py-3 md:text-base"
                 >
-                    Crear cuenta gratis
+                    <span className="md:hidden">Crear cuenta</span>
+                    <span className="hidden md:inline">Crear cuenta gratis</span>
                 </Link>
 
                 {/* Mobile toggle */}
@@ -168,7 +169,7 @@ function SiteHeader() {
                     aria-expanded={open}
                     aria-controls="menu-movil"
                     aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-                    className="ml-auto inline-flex size-11 items-center justify-center rounded-md text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-azul-sobre-oscuro focus-visible:outline-none md:hidden"
+                    className="inline-flex size-11 flex-none items-center justify-center rounded-md border border-azul-sobre-oscuro/40 text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-azul-sobre-oscuro focus-visible:outline-none md:hidden"
                 >
                     {open ? <X className="size-6" strokeWidth={2} /> : <Menu className="size-6" strokeWidth={2} />}
                 </button>
@@ -218,23 +219,23 @@ export default function Welcome() {
                 <SiteHeader />
 
                 {/* Hero */}
-                <section className="bg-navy bg-blueprint-dark px-6 py-[88px] pb-24 text-white">
+                <section className="bg-navy bg-blueprint-dark px-4 py-14 text-white md:px-6 md:py-[88px] md:pb-24">
                     <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-14">
                         <div className="min-w-0 flex-1 basis-[480px]">
                             <p className="mb-4 inline-block rounded-full bg-naranja-fondo px-3 py-1.5 text-[13px] font-semibold text-naranja-texto">
                                 Para contratistas, supervisión y entidades contratantes
                             </p>
-                            <h1 className="mb-5 font-display text-[56px] leading-[1.07] tracking-[-1px] text-white">
+                            <h1 className="mb-5 font-display text-4xl leading-[1.1] tracking-[-1px] text-white md:text-[56px] md:leading-[1.07]">
                                 De la medición a la certificación, <span className="text-azul-sobre-oscuro">en un solo lugar.</span>
                             </h1>
                             <p className="mb-8 max-w-[540px] text-lg leading-relaxed text-texto-claro-navy">
                                 CubicApp centraliza tus cubicaciones, partidas, metrados y adendas. Importa tu presupuesto desde Excel, colabora con todas las partes del contrato y sigue la ejecución física y financiera de cada obra.
                             </p>
                             <div className="flex flex-wrap gap-3">
-                                <Link href={register()} className="rounded-md bg-naranja px-6 py-4 text-base font-semibold text-navy no-underline hover:brightness-110">
+                                <Link href={register()} className="flex-1 rounded-md bg-naranja px-6 py-4 text-center text-base font-semibold text-navy no-underline hover:brightness-110 max-md:basis-full">
                                     Crear cuenta gratis
                                 </Link>
-                                <a href="#videos" className="rounded-md border border-azul-sobre-oscuro px-6 py-4 text-base font-semibold text-white no-underline hover:bg-white/5">
+                                <a href="#videos" className="flex-1 rounded-md border border-azul-sobre-oscuro px-6 py-4 text-center text-base font-semibold text-white no-underline hover:bg-white/5 max-md:basis-full">
                                     Ver video de 2 minutos
                                 </a>
                             </div>
@@ -242,7 +243,7 @@ export default function Welcome() {
                                 Regístrate sin suscripción. Solo pagas con créditos cuando activas un proyecto.
                             </p>
                         </div>
-                        <div className="min-w-0 flex-1 basis-[520px] rounded-lg border border-borde bg-white p-6 text-navy shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
+                        <div className="min-w-0 flex-1 basis-[520px] rounded-lg border border-borde bg-white p-5 text-navy shadow-[0_24px_60px_rgba(0,0,0,0.35)] md:p-6">
                             <div className="mb-4 flex items-center justify-between">
                                 <div>
                                     <p className="text-xs font-semibold tracking-[0.4px] text-gris-tecnico">PROYECTO · DATOS DE EJEMPLO</p>
@@ -250,18 +251,18 @@ export default function Welcome() {
                                 </div>
                                 <span className="rounded-sm bg-exito-fondo px-2.5 py-1 text-xs font-semibold text-exito">Cubicación 7 aprobada</span>
                             </div>
-                            <div className="mb-5 grid grid-cols-3 gap-3">
-                                <div className="rounded-md bg-superficie p-3">
+                            <div className="mb-5 grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-3">
+                                <div className="flex items-center justify-between rounded-md bg-superficie p-3 md:block">
                                     <p className="text-xs text-gris-tecnico">Monto contractual</p>
-                                    <p className="tabular-nums mt-1 text-[17px] font-semibold">RD$ 184.5 M</p>
+                                    <p className="tabular-nums text-[17px] font-semibold md:mt-1">RD$ 184.5 M</p>
                                 </div>
-                                <div className="rounded-md bg-superficie p-3">
+                                <div className="flex items-center justify-between rounded-md bg-superficie p-3 md:block">
                                     <p className="text-xs text-gris-tecnico">Cubicado</p>
-                                    <p className="tabular-nums mt-1 text-[17px] font-semibold">RD$ 112.3 M</p>
+                                    <p className="tabular-nums text-[17px] font-semibold md:mt-1">RD$ 112.3 M</p>
                                 </div>
-                                <div className="rounded-md bg-superficie p-3">
+                                <div className="flex items-center justify-between rounded-md bg-superficie p-3 md:block">
                                     <p className="text-xs text-gris-tecnico">Adendado</p>
-                                    <p className="tabular-nums mt-1 text-[17px] font-semibold">+8.4 %</p>
+                                    <p className="tabular-nums text-[17px] font-semibold md:mt-1">+8.4 %</p>
                                 </div>
                             </div>
                             <HeroChart />
@@ -279,18 +280,18 @@ export default function Welcome() {
                 </section>
 
                 {/* Funcionalidades */}
-                <section id="funcionalidades" className="px-6 py-[88px]">
+                <section id="funcionalidades" className="px-4 py-14 md:px-6 md:py-[88px]">
                     <div className="mx-auto max-w-[1200px]">
                         <p className="text-[13px] font-semibold tracking-[0.4px] text-naranja-texto uppercase">FUNCIONALIDADES</p>
-                        <h2 className="mt-2 mb-12 max-w-[720px] font-display text-[40px] leading-[1.2] font-bold">
+                        <h2 className="mt-2 mb-7 max-w-[720px] font-display text-[28px] leading-[1.2] font-bold md:mb-12 md:text-[40px]">
                             Todo el ciclo de la cubicación, sin hojas sueltas ni versiones perdidas.
                         </h2>
                         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                             {features.map((f) => (
-                                <div key={f.title} className="rounded-lg border border-borde p-6">
-                                    <div className="inline-flex rounded-md bg-navy p-2.5">{f.icon}</div>
-                                    <h3 className="mt-4 mb-2 font-display text-xl font-medium">{f.title}</h3>
-                                    <p className="leading-relaxed text-gris-tecnico">{f.description}</p>
+                                <div key={f.title} className="grid grid-cols-[48px_1fr] gap-x-3.5 rounded-lg border border-borde p-[18px] md:block md:p-6">
+                                    <div className="row-span-2 inline-flex self-start rounded-md bg-navy p-2.5">{f.icon}</div>
+                                    <h3 className="font-display text-[17px] font-medium md:mt-4 md:mb-2 md:text-xl">{f.title}</h3>
+                                    <p className="mt-1 leading-relaxed text-gris-tecnico md:mt-0">{f.description}</p>
                                 </div>
                             ))}
                         </div>
@@ -298,11 +299,11 @@ export default function Welcome() {
                 </section>
 
                 {/* Empieza gratis */}
-                <section id="empieza" className="bg-hielo px-6 py-[88px]">
+                <section id="empieza" className="bg-hielo px-4 py-14 md:px-6 md:py-[88px]">
                     <div className="mx-auto flex max-w-[1200px] flex-col gap-10">
                         <div className="max-w-[760px]">
                             <p className="text-[13px] font-semibold tracking-[0.4px] text-naranja-texto uppercase">EMPIEZA GRATIS</p>
-                            <h2 className="mt-2 mb-4 font-display text-[40px] leading-[1.2] font-bold">
+                            <h2 className="mt-2 mb-4 font-display text-[28px] leading-[1.2] font-bold md:text-[40px]">
                                 Crea tu cuenta hoy. Pagas solo cuando actives un proyecto.
                             </h2>
                             <p className="text-[17px] leading-relaxed text-gris-tecnico">
@@ -311,7 +312,7 @@ export default function Welcome() {
                         </div>
                         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                             {steps.map((s) => (
-                                <div key={s.number} className={`rounded-lg p-7 ${s.dark ? 'bg-navy text-white' : 'border border-borde bg-white'}`}>
+                                <div key={s.number} className={`rounded-lg p-5 md:p-7 ${s.dark ? 'bg-navy text-white' : 'border border-borde bg-white'}`}>
                                     <span className={`tabular-nums inline-flex h-11 w-11 items-center justify-center rounded-md font-display text-lg font-bold ${s.dark ? 'bg-naranja text-navy' : 'bg-navy text-white'}`}>
                                         {s.number}
                                     </span>
@@ -320,7 +321,7 @@ export default function Welcome() {
                                 </div>
                             ))}
                         </div>
-                        <div className="flex flex-wrap items-center gap-4 rounded-xl bg-navy p-8">
+                        <div className="flex flex-wrap items-center gap-4 rounded-xl bg-navy p-5 md:p-8">
                             <div className="min-w-0 flex-1 basis-[320px] text-white">
                                 <p className="font-display text-2xl font-bold">Empieza ahora, es gratis</p>
                                 <p className="mt-1.5 text-texto-claro-navy">Sin tarjeta de crédito</p>
@@ -330,9 +331,9 @@ export default function Welcome() {
                                 id="land-email"
                                 type="email"
                                 placeholder="tu@empresa.com"
-                                className="h-[52px] flex-1 basis-[280px] rounded-md border-0 px-4 font-sans text-base"
+                                className="h-[52px] flex-1 basis-[280px] rounded-md border-0 px-4 font-sans text-base max-md:w-full"
                             />
-                            <Link href={register()} className="rounded-md bg-naranja px-6 py-4 text-base font-semibold text-navy no-underline hover:brightness-110">
+                            <Link href={register()} className="rounded-md bg-naranja px-6 py-4 text-center text-base font-semibold text-navy no-underline hover:brightness-110 max-md:w-full">
                                 Crear cuenta gratis
                             </Link>
                         </div>
@@ -340,11 +341,11 @@ export default function Welcome() {
                 </section>
 
                 {/* Videos */}
-                <section id="videos" className="bg-navy px-6 py-[88px] text-white">
+                <section id="videos" className="bg-navy px-4 py-14 text-white md:px-6 md:py-[88px]">
                     <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-12">
                         <div className="min-w-0 flex-1 basis-[360px]">
                             <p className="text-[13px] font-semibold tracking-[0.4px] text-naranja uppercase">VIDEOS</p>
-                            <h2 className="mt-2 mb-4 font-display text-4xl leading-[1.2] font-bold text-white">Mira CubicApp en acción</h2>
+                            <h2 className="mt-2 mb-4 font-display text-[28px] leading-[1.2] font-bold text-white md:text-4xl">Mira CubicApp en acción</h2>
                             <p className="mb-6 leading-relaxed text-texto-claro-navy">
                                 Video promocional y tutoriales paso a paso en nuestro canal de YouTube. Síguenos en Instagram para novedades.
                             </p>

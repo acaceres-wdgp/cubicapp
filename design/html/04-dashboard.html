@@ -8,13 +8,16 @@ a{color:#0066CC}a:hover{color:#0052A3}
 .card{background:#fff;border:1px solid #D9E0EA;border-radius:16px}
 th{font-size:12px;font-weight:600;color:#5B6575;text-align:left;padding:10px 12px;border-bottom:1px solid #D9E0EA}
 td{padding:12px;border-bottom:1px solid #EAF1FA;font-size:14px}
+.m-show{display:none}
+@media (max-width:760px){.m-aside{flex:1 1 100%!important;max-width:none!important;flex-direction:row!important;align-items:center!important;padding:12px 16px!important;gap:12px!important}.m-aside>*:not(.m-keep){display:none!important}.m-keep{margin-right:auto;flex-direction:row!important;align-items:center!important}.m-aside .m-show{display:inline-flex!important;margin-right:0}.m-main{padding:20px 16px 32px!important;gap:16px!important}.m-main h1{font-size:24px!important}.m-head{gap:8px!important}.m-head>div:first-child{flex:1 1 100%!important}.m-head>button,.m-head>input{flex:1 1 auto;height:40px!important;padding:0 10px!important;font-size:13px!important}.m-head>input{flex:1 1 100%!important;width:auto!important}.m-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.m-kpis>div{padding:14px!important}.m-kpis p.num{font-size:19px!important}.m-kpis>:last-child:nth-child(odd){grid-column:span 2}.m-tbl{min-width:0!important}.m-tbl thead{display:none}.m-tbl tr{display:block;padding:12px 8px;border-bottom:1px solid #D9E0EA}.m-tbl td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0!important;border:0!important;text-align:right!important}.m-tbl td::before{content:attr(data-label);color:#5B6575;font-size:13px;text-align:left}.m-tbl td:first-child{display:block;text-align:left!important;font-size:15px;padding-bottom:6px!important}.m-tbl td:first-child::before{content:none}}
 </style>
 </head><body>
 
 <div style="font-family: Inter, system-ui, sans-serif; color: #0B2A5B; background: #F6F9FD; min-height: 1040px; display: flex; flex-wrap: wrap">
 
-  <aside style="flex: 1 1 260px; max-width: 280px; background: #0B2A5B; color: #fff; padding: 20px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
-    <img src="../assets/logos/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp" style="height: 30px; align-self: flex-start">
+  <aside class="m-aside" style="flex: 1 1 260px; max-width: 280px; background: #0B2A5B; color: #fff; padding: 20px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <img class="m-keep" src="../assets/logos/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp" style="height: 30px; align-self: flex-start">
+    <button class="m-show m-keep" aria-label="Abrir menú" style="width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid rgba(77,178,255,.4); border-radius: 10px; background: transparent; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button style="display: flex; align-items: center; gap: 10px; width: 100%; border: 1px solid rgba(77,178,255,.3); background: rgba(255,255,255,.08); border-radius: 10px; padding: 10px 12px; font: inherit; color: #fff; text-align: left; cursor: pointer">
       <span style="width: 32px; height: 32px; border-radius: 8px; background: #FF8A00; color: #0B2A5B; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px">CH</span>
       <span style="flex: 1"><span style="display: block; font-size: 14px; font-weight: 600">Constructora Hidalgo</span><span style="font-size: 12px; color: #C9D6EA">Organización · 3 más</span></span>
@@ -42,8 +45,8 @@ td{padding:12px;border-bottom:1px solid #EAF1FA;font-size:14px}
     </div>
   </aside>
 
-  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
-    <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+  <main class="m-main" style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div class="m-head" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
       <div style="flex: 1 1 auto"><h1 style="font-family: Poppins, sans-serif; font-size: 28px; margin: 0">Panel de control</h1><p style="margin: 4px 0 0; color: #5B6575; font-size: 14px">Todos los grupos · 5 proyectos activos · Datos de ejemplo</p></div>
       <button style="height: 44px; padding: 0 16px; border: 1px solid #D9E0EA; background: #fff; border-radius: 10px; font: 500 14px Inter, sans-serif; color: #0B2A5B">Filtros · 2</button>
       <button style="height: 44px; padding: 0 16px; border: 1px solid #D9E0EA; background: #fff; border-radius: 10px; font: 500 14px Inter, sans-serif; color: #0B2A5B">Importar desde Excel</button>
@@ -54,7 +57,7 @@ td{padding:12px;border-bottom:1px solid #EAF1FA;font-size:14px}
       <span style="background: #E6F1FF; color: #0052A3; font-size: 13px; font-weight: 500; padding: 6px 10px; border-radius: 6px">Provincia: Santiago, La Vega, Espaillat ✕</span>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px">
+    <div class="m-kpis" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px">
       <div class="card" style="padding: 18px"><p style="margin: 0; font-size: 13px; color: #5B6575">Monto contractual</p><p class="num" style="margin: 8px 0 4px; font-size: 24px; font-weight: 600">RD$ 742.8 M</p><p style="margin: 0; font-size: 12px; color: #5B6575">Base de 5 contratos</p></div>
       <div class="card" style="padding: 18px"><p style="margin: 0; font-size: 13px; color: #5B6575">Monto cubicado</p><p class="num" style="margin: 8px 0 4px; font-size: 24px; font-weight: 600">RD$ 418.1 M</p><p style="margin: 0; font-size: 12px; color: #17692F">+RD$ 36.2 M este mes</p></div>
       <div class="card" style="padding: 18px"><p style="margin: 0; font-size: 13px; color: #5B6575">Monto adendado</p><p class="num" style="margin: 8px 0 4px; font-size: 24px; font-weight: 600">RD$ 61.0 M</p><p style="margin: 0; font-size: 12px; color: #9A5200">8.2 % del monto base</p></div>
@@ -85,13 +88,13 @@ td{padding:12px;border-bottom:1px solid #EAF1FA;font-size:14px}
     </div>
 
     <div class="card" style="padding: 8px 8px 4px; overflow-x: auto">
-      <table style="width: 100%; border-collapse: collapse; min-width: 760px">
+      <table class="m-tbl" style="width: 100%; border-collapse: collapse; min-width: 760px">
         <thead style="background: #EAF1FA"><tr><th>Proyecto</th><th>Rol</th><th>Contractual</th><th>Cubicado</th><th>Adendado</th><th>Física</th><th>Última cubicación</th></tr></thead>
         <tbody class="num">
-          <tr><td style="font-weight: 600">Puente río Yaque del Norte</td><td>Contratista</td><td>RD$ 184.5 M</td><td>RD$ 112.3 M</td><td>8.4 %</td><td>61 %</td><td><span style="background: #E6F4EA; color: #17692F; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px">N.º 7 aprobada</span></td></tr>
-          <tr><td style="font-weight: 600">Hospital Municipal Moca</td><td>Contratista</td><td>RD$ 226.0 M</td><td>RD$ 98.7 M</td><td>12.1 %</td><td>44 %</td><td><span style="background: #FFF4D6; color: #8A5A00; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px">N.º 4 en conciliación</span></td></tr>
-          <tr><td style="font-weight: 600">Acueducto Línea Noroeste</td><td>Supervisión</td><td>RD$ 158.2 M</td><td>RD$ 121.6 M</td><td>4.0 %</td><td>77 %</td><td><span style="background: #E6F1FF; color: #0052A3; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px">N.º 9 sometida</span></td></tr>
-          <tr><td style="font-weight: 600">Liceo Técnico La Vega</td><td>Contratista</td><td>RD$ 96.4 M</td><td>RD$ 51.0 M</td><td>6.5 %</td><td>53 %</td><td><span style="background: #E6F4EA; color: #17692F; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px">N.º 5 pagada</span></td></tr>
+          <tr><td data-label="Proyecto" style="font-weight: 600">Puente río Yaque del Norte</td><td data-label="Rol">Contratista</td><td data-label="Contractual">RD$ 184.5 M</td><td data-label="Cubicado">RD$ 112.3 M</td><td data-label="Adendado">8.4 %</td><td data-label="Física">61 %</td><td data-label="Última cubicación"><span style="background: #E6F4EA; color: #17692F; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px">N.º 7 aprobada</span></td></tr>
+          <tr><td data-label="Proyecto" style="font-weight: 600">Hospital Municipal Moca</td><td data-label="Rol">Contratista</td><td data-label="Contractual">RD$ 226.0 M</td><td data-label="Cubicado">RD$ 98.7 M</td><td data-label="Adendado">12.1 %</td><td data-label="Física">44 %</td><td data-label="Última cubicación"><span style="background: #FFF4D6; color: #8A5A00; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px">N.º 4 en conciliación</span></td></tr>
+          <tr><td data-label="Proyecto" style="font-weight: 600">Acueducto Línea Noroeste</td><td data-label="Rol">Supervisión</td><td data-label="Contractual">RD$ 158.2 M</td><td data-label="Cubicado">RD$ 121.6 M</td><td data-label="Adendado">4.0 %</td><td data-label="Física">77 %</td><td data-label="Última cubicación"><span style="background: #E6F1FF; color: #0052A3; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px">N.º 9 sometida</span></td></tr>
+          <tr><td data-label="Proyecto" style="font-weight: 600">Liceo Técnico La Vega</td><td data-label="Rol">Contratista</td><td data-label="Contractual">RD$ 96.4 M</td><td data-label="Cubicado">RD$ 51.0 M</td><td data-label="Adendado">6.5 %</td><td data-label="Física">53 %</td><td data-label="Última cubicación"><span style="background: #E6F4EA; color: #17692F; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px">N.º 5 pagada</span></td></tr>
         </tbody>
       </table>
     </div>

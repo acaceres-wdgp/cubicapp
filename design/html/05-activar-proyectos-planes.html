@@ -10,12 +10,15 @@ th{font-size:12px;font-weight:600;color:#5B6575;text-align:left;padding:10px 12p
 td{padding:12px;border-bottom:1px solid #EAF1FA;font-size:14px}
 .plan{flex:1 1 240px;min-width:0;border-radius:16px;padding:22px}
 .pick{height:40px;padding:0 14px;border-radius:8px;font:600 14px Inter,sans-serif;cursor:pointer}
+.m-show{display:none}
+@media (max-width:760px){.m-aside{flex:1 1 100%!important;max-width:none!important;flex-direction:row!important;align-items:center!important;padding:12px 16px!important;gap:12px!important}.m-aside>*:not(.m-keep){display:none!important}.m-keep{margin-right:auto;flex-direction:row!important;align-items:center!important}.m-aside .m-show{display:inline-flex!important;margin-right:0}.m-main{padding:20px 16px 32px!important;gap:16px!important}.m-main h1{font-size:24px!important}.m-head{gap:8px!important}.m-head>div:first-child{flex:1 1 100%!important}.m-head>button,.m-head>input{flex:1 1 auto;height:40px!important;padding:0 10px!important;font-size:13px!important}.m-head>input{flex:1 1 100%!important;width:auto!important}.m-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.m-kpis>div{padding:14px!important}.m-kpis p.num{font-size:19px!important}.m-kpis>:last-child:nth-child(odd){grid-column:span 2}.m-tbl{min-width:0!important}.m-tbl thead{display:none}.m-tbl tr{display:block;padding:12px 8px;border-bottom:1px solid #D9E0EA}.m-tbl td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0!important;border:0!important;text-align:right!important}.m-tbl td::before{content:attr(data-label);color:#5B6575;font-size:13px;text-align:left}.m-tbl td:first-child{display:block;text-align:left!important;font-size:15px;padding-bottom:6px!important}.m-tbl td:first-child::before{content:none}}
 </style>
 </head><body>
 
 <div style="font-family: Inter, system-ui, sans-serif; color: #0B2A5B; background: #F6F9FD; min-height: 1000px; display: flex; flex-wrap: wrap">
-  <aside style="flex: 1 1 260px; max-width: 280px; background: #0B2A5B; color: #fff; padding: 20px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
-    <img src="../assets/logos/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp" style="height: 30px; align-self: flex-start">
+  <aside class="m-aside" style="flex: 1 1 260px; max-width: 280px; background: #0B2A5B; color: #fff; padding: 20px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <img class="m-keep" src="../assets/logos/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp" style="height: 30px; align-self: flex-start">
+    <button class="m-show m-keep" aria-label="Abrir menú" style="width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid rgba(77,178,255,.4); border-radius: 10px; background: transparent; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button style="display: flex; align-items: center; gap: 10px; width: 100%; border: 1px solid rgba(77,178,255,.3); background: rgba(255,255,255,.08); border-radius: 10px; padding: 10px 12px; font: inherit; color: #fff; text-align: left; cursor: pointer">
       <span style="width: 32px; height: 32px; border-radius: 8px; background: #FF8A00; color: #0B2A5B; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px">CH</span>
       <span style="flex: 1"><span style="display: block; font-size: 14px; font-weight: 600">Constructora Hidalgo</span><span style="font-size: 12px; color: #C9D6EA">Organización · 3 más</span></span>
@@ -42,7 +45,7 @@ td{padding:12px;border-bottom:1px solid #EAF1FA;font-size:14px}
       </div>
     </div>
   </aside>
-  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+  <main class="m-main" style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
     <div>
       <p style="margin: 0; font-size: 13px; color: #5B6575"><a href="A-Panel.dc.html">Panel</a> / Pendientes de activación</p>
       <h1 style="font-family: Poppins, sans-serif; font-size: 28px; margin: 6px 0 4px">Activar proyectos</h1>
@@ -69,10 +72,30 @@ td{padding:12px;border-bottom:1px solid #EAF1FA;font-size:14px}
 
     <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start">
       <div class="card" style="flex: 2 1 560px; min-width: 0; padding: 8px 8px 4px; overflow-x: auto">
-        <table style="width: 100%; border-collapse: collapse; min-width: 640px">
+        <table class="m-tbl" style="width: 100%; border-collapse: collapse; min-width: 640px">
           <thead style="background: #EAF1FA"><tr><th>Proyecto importado</th><th>Monto</th><th>Partidas</th><th>Plan</th><th style="text-align: right">Créditos</th></tr></thead>
           <tbody class="num">
-            <tr><td><b>Puente peatonal Gurabo</b><br><span style="color: #5B6575; font-size: 13px">Santiago · Puente</span></td><td>RD$ 22.3 M</td><td>140</td><td><div style="display: inline-flex; background: #F6F9FD; border: 1px solid #D9E0EA; border-radius: 10px; padding: 3px; gap: 2px"><button class="pick" style="border: 0; background: transparent; color: #5B6575">Básico</button><button class="pick" style="border: 0; background: #0B2A5B; color: #fff">Premium</button></div></td><td style="text-align: right; font-weight: 600">110 créditos</td></tr><tr><td><b>Escuela básica Licey</b><br><span style="color: #5B6575; font-size: 13px">Santiago · Edificación</span></td><td>RD$ 48.7 M</td><td>310</td><td><div style="display: inline-flex; background: #F6F9FD; border: 1px solid #D9E0EA; border-radius: 10px; padding: 3px; gap: 2px"><button class="pick" style="border: 0; background: #0B2A5B; color: #fff">Básico</button><button class="pick" style="border: 0; background: transparent; color: #5B6575">Premium</button></div></td><td style="text-align: right; font-weight: 600">80 créditos</td></tr>
+            
+              <tr>
+                <td data-label="Proyecto importado"><b>Puente peatonal Gurabo</b><br><span style="color: #5B6575; font-size: 13px">Santiago · Puente</span></td>
+                <td data-label="Monto">RD$ 22.3 M</td><td data-label="Partidas">140</td>
+                <td data-label="Plan"><div style="display: inline-flex; background: #F6F9FD; border: 1px solid #D9E0EA; border-radius: 10px; padding: 3px; gap: 2px">
+                  <button class="pick" style="border: 0; background: transparent; color: #5B6575">Básico</button>
+                  <button class="pick" style="border: 0; background: #0B2A5B; color: #fff">Premium</button>
+                </div></td>
+                <td data-label="Créditos" style="text-align: right; font-weight: 600">110 créditos</td>
+              </tr>
+            
+              <tr>
+                <td data-label="Proyecto importado"><b>Escuela básica Licey</b><br><span style="color: #5B6575; font-size: 13px">Santiago · Edificación</span></td>
+                <td data-label="Monto">RD$ 48.7 M</td><td data-label="Partidas">310</td>
+                <td data-label="Plan"><div style="display: inline-flex; background: #F6F9FD; border: 1px solid #D9E0EA; border-radius: 10px; padding: 3px; gap: 2px">
+                  <button class="pick" style="border: 0; background: #0B2A5B; color: #fff">Básico</button>
+                  <button class="pick" style="border: 0; background: transparent; color: #5B6575">Premium</button>
+                </div></td>
+                <td data-label="Créditos" style="text-align: right; font-weight: 600">80 créditos</td>
+              </tr>
+            
           </tbody>
         </table>
       </div>

@@ -7,8 +7,9 @@ Lienzo original (requiere sesión en claude.ai, solo para personas): https://cla
 
 | Carpeta | Qué hay |
 | --- | --- |
-| `screens/` | Capturas a 1440 px de ancho. Son la referencia visual. La landing también viene cortada por secciones. |
-| `html/` | Cada pantalla como HTML estático. Es la fuente de verdad para textos, colores exactos, tamaños, espaciados y radios. Se abren en el navegador. |
+| `screens/` | Capturas de escritorio a 1440 px de ancho. Son la referencia visual. La landing también viene cortada por secciones. |
+| `screens/movil/` | Capturas de cada pantalla en el celular, a 390 px de ancho. |
+| `html/` | Cada pantalla como HTML estático. Es la fuente de verdad para textos, colores exactos, tamaños, espaciados y radios. Se abren en el navegador, e incluyen las reglas para móvil (`@media (max-width:760px)`). |
 | `assets/logos/` | Logotipo horizontal: color (fondos claros), fondo oscuro (sobre navy) y una tinta blanco. |
 | `assets/simbolo/` | Símbolo del cubo: color, fondo oscuro y una tinta navy (para la marca de agua del login). |
 | `assets/favicon/`, `assets/pwa/` | Favicon (svg, ico, png) y los íconos de la aplicación web. |

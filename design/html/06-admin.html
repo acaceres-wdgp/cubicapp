@@ -8,15 +8,19 @@ a{color:#0066CC}a:hover{color:#0052A3}
 .card{background:#fff;border:1px solid #D9E0EA;border-radius:16px}
 th{font-size:12px;font-weight:600;color:#5B6575;text-align:left;padding:10px 12px;border-bottom:1px solid #D9E0EA}
 td{padding:12px;border-bottom:1px solid #EAF1FA;font-size:14px}
+.m-show{display:none}
+@media (max-width:760px){.m-aside{flex:1 1 100%!important;max-width:none!important;flex-direction:row!important;align-items:center!important;padding:12px 16px!important;gap:12px!important}.m-aside>*:not(.m-keep){display:none!important}.m-aside .m-hide{display:none!important}.m-keep{margin-right:auto;flex-direction:row!important;align-items:center!important}.m-aside .m-show{display:inline-flex!important;margin-right:0}.m-main{padding:20px 16px 32px!important;gap:16px!important}.m-main h1{font-size:24px!important}.m-head{gap:8px!important}.m-head>div:first-child{flex:1 1 100%!important}.m-head>button,.m-head>input{flex:1 1 auto;height:40px!important;padding:0 10px!important;font-size:13px!important}.m-head>input{flex:1 1 100%!important;width:auto!important}.m-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.m-kpis>div{padding:14px!important}.m-kpis p.num{font-size:19px!important}.m-kpis>:last-child:nth-child(odd){grid-column:span 2}.m-tbl{min-width:0!important}.m-tbl thead{display:none}.m-tbl tr{display:block;padding:12px 8px;border-bottom:1px solid #D9E0EA}.m-tbl td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0!important;border:0!important;text-align:right!important}.m-tbl td::before{content:attr(data-label);color:#5B6575;font-size:13px;text-align:left}.m-tbl td:first-child{display:block;text-align:left!important;font-size:15px;padding-bottom:6px!important}.m-tbl td:first-child::before{content:none}}
 </style>
 </head><body>
 
 <div style="font-family: Inter, system-ui, sans-serif; color: #0B2A5B; background: #F6F9FD; min-height: 1000px; display: flex; flex-wrap: wrap">
-  <aside style="flex: 1 1 240px; max-width: 260px; background: #0B2A5B; color: #fff; padding: 20px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
-    <div style="display: flex; flex-direction: column; gap: 10px">
+  <aside class="m-aside" style="flex: 1 1 240px; max-width: 260px; background: #0B2A5B; color: #fff; padding: 20px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div class="m-keep" style="display: flex; flex-direction: column; gap: 10px">
       <img src="../assets/logos/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp" style="height: 30px; align-self: flex-start">
-      <span style="align-self: flex-start; background: #FF8A00; color: #0B2A5B; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px">Administración de la plataforma</span>
+      <span class="m-hide" style="align-self: flex-start; background: #FF8A00; color: #0B2A5B; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px">Administración de la plataforma</span>
+      <span class="m-show" style="background: #FF8A00; color: #0B2A5B; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px">Admin</span>
     </div>
+    <button class="m-show m-keep" aria-label="Abrir menú" style="width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid rgba(77,178,255,.4); border-radius: 10px; background: transparent; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav style="display: flex; flex-direction: column; gap: 2px">
       <a class="nav" href="#" style="background: #0066CC; color: #fff">Resumen</a>
       <a class="nav" href="#">Organizaciones</a>
@@ -35,15 +39,15 @@ td{padding:12px;border-bottom:1px solid #EAF1FA;font-size:14px}
     </div>
   </aside>
 
-  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
-    <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+  <main class="m-main" style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div class="m-head" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
       <div style="flex: 1 1 auto"><h1 style="font-family: Poppins, sans-serif; font-size: 28px; margin: 0">Resumen de la plataforma</h1><p style="margin: 4px 0 0; color: #5B6575; font-size: 14px">Diciembre 2026 · Datos de ejemplo</p></div>
       <label for="adm-q" style="position: absolute; left: -9999px">Buscar</label>
       <input id="adm-q" placeholder="Buscar organización, usuario o proyecto" style="width: 320px; height: 44px; border: 1px solid #D9E0EA; border-radius: 10px; padding: 0 14px; font: 14px Inter, sans-serif; box-sizing: border-box">
       <button style="height: 44px; padding: 0 18px; border: 0; background: #0B2A5B; color: #fff; border-radius: 10px; font: 600 14px Inter, sans-serif">Asignar créditos</button>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px">
+    <div class="m-kpis" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px">
       <div class="card" style="padding: 18px; background: #0B2A5B; border-color: #0B2A5B; color: #fff"><p style="margin: 0; font-size: 13px; color: #C9D6EA">Organizaciones</p><p class="num" style="margin: 8px 0 4px; font-size: 24px; font-weight: 600">128</p><p style="margin: 0; font-size: 12px; color: #4DB2FF">+9 este mes</p></div>
       <div class="card" style="padding: 18px"><p style="margin: 0; font-size: 13px; color: #5B6575">Usuarios registrados</p><p class="num" style="margin: 8px 0 4px; font-size: 24px; font-weight: 600">1,942</p><p style="margin: 0; font-size: 12px; color: #5B6575">612 activos en 30 días</p></div>
       <div class="card" style="padding: 18px"><p style="margin: 0; font-size: 13px; color: #5B6575">Proyectos activos</p><p class="num" style="margin: 8px 0 4px; font-size: 24px; font-weight: 600">347</p><p style="margin: 0; font-size: 12px; color: #9A5200">41 pendientes de activación</p></div>
@@ -58,14 +62,14 @@ td{padding:12px;border-bottom:1px solid #EAF1FA;font-size:14px}
         <span style="color: #5B6575; font-size: 13px; padding: 6px 10px">Con saldo bajo</span>
         <span style="color: #5B6575; font-size: 13px; padding: 6px 10px">Suspendidas</span>
       </div>
-      <table style="width: 100%; border-collapse: collapse; min-width: 820px">
+      <table class="m-tbl" style="width: 100%; border-collapse: collapse; min-width: 820px">
         <thead style="background: #EAF1FA"><tr><th>Organización</th><th>Tipo</th><th>Usuarios</th><th>Proyectos</th><th>Créditos</th><th>Estado</th><th>Alta</th><th></th></tr></thead>
         <tbody class="num">
-          <tr><td style="font-weight: 600">Constructora Hidalgo</td><td>Contratista</td><td>24</td><td>5 activos · 2 pend.</td><td>340</td><td><span style="background: #E6F4EA; color: #17692F; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px">Activa</span></td><td>12 mar 2026</td><td><a href="#">Ver</a></td></tr>
-          <tr><td style="font-weight: 600">Ministerio de Obras (Regional Norte)</td><td>Contratante</td><td>61</td><td>38 activos</td><td>2,120</td><td><span style="background: #E6F4EA; color: #17692F; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px">Activa</span></td><td>02 feb 2026</td><td><a href="#">Ver</a></td></tr>
-          <tr><td style="font-weight: 600">Supervisora Norte SRL</td><td>Supervisión</td><td>9</td><td>11 activos</td><td>40</td><td><span style="background: #FFF4D6; color: #8A5A00; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px">Saldo bajo</span></td><td>21 abr 2026</td><td><a href="#">Ver</a></td></tr>
-          <tr><td style="font-weight: 600">Ingeniería Cibao</td><td>Contratista</td><td>6</td><td>0 activos · 3 pend.</td><td>0</td><td><span style="background: #F6F9FD; color: #5B6575; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; border: 1px solid #D9E0EA">Sin activar</span></td><td>08 dic 2026</td><td><a href="#">Ver</a></td></tr>
-          <tr><td style="font-weight: 600">Obras Atlántico</td><td>Contratista</td><td>14</td><td>4 paralizados</td><td>120</td><td><span style="background: #FDECEC; color: #C62828; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px">Suspendida</span></td><td>30 may 2026</td><td><a href="#">Ver</a></td></tr>
+          <tr><td data-label="Organización" style="font-weight: 600">Constructora Hidalgo</td><td data-label="Tipo">Contratista</td><td data-label="Usuarios">24</td><td data-label="Proyectos">5 activos · 2 pend.</td><td data-label="Créditos">340</td><td data-label="Estado"><span style="background: #E6F4EA; color: #17692F; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px">Activa</span></td><td data-label="Alta">12 mar 2026</td><td data-label=""><a href="#">Ver</a></td></tr>
+          <tr><td data-label="Organización" style="font-weight: 600">Ministerio de Obras (Regional Norte)</td><td data-label="Tipo">Contratante</td><td data-label="Usuarios">61</td><td data-label="Proyectos">38 activos</td><td data-label="Créditos">2,120</td><td data-label="Estado"><span style="background: #E6F4EA; color: #17692F; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px">Activa</span></td><td data-label="Alta">02 feb 2026</td><td data-label=""><a href="#">Ver</a></td></tr>
+          <tr><td data-label="Organización" style="font-weight: 600">Supervisora Norte SRL</td><td data-label="Tipo">Supervisión</td><td data-label="Usuarios">9</td><td data-label="Proyectos">11 activos</td><td data-label="Créditos">40</td><td data-label="Estado"><span style="background: #FFF4D6; color: #8A5A00; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px">Saldo bajo</span></td><td data-label="Alta">21 abr 2026</td><td data-label=""><a href="#">Ver</a></td></tr>
+          <tr><td data-label="Organización" style="font-weight: 600">Ingeniería Cibao</td><td data-label="Tipo">Contratista</td><td data-label="Usuarios">6</td><td data-label="Proyectos">0 activos · 3 pend.</td><td data-label="Créditos">0</td><td data-label="Estado"><span style="background: #F6F9FD; color: #5B6575; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; border: 1px solid #D9E0EA">Sin activar</span></td><td data-label="Alta">08 dic 2026</td><td data-label=""><a href="#">Ver</a></td></tr>
+          <tr><td data-label="Organización" style="font-weight: 600">Obras Atlántico</td><td data-label="Tipo">Contratista</td><td data-label="Usuarios">14</td><td data-label="Proyectos">4 paralizados</td><td data-label="Créditos">120</td><td data-label="Estado"><span style="background: #FDECEC; color: #C62828; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px">Suspendida</span></td><td data-label="Alta">30 may 2026</td><td data-label=""><a href="#">Ver</a></td></tr>
         </tbody>
       </table>
     </div>
