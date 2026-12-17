@@ -1,0 +1,13 @@
+#!/bin/sh
+# Blocks the commit if the code style or the tests fail.
+# Installed via: git config core.hooksPath .githooks (done by composer's post-autoload-dump).
+# Skip once, only in an emergency: git commit --no-verify
+set -e
+
+echo "▶ Pint (code style)"
+vendor/bin/pint --test
+
+echo "▶ Pest (tests)"
+php artisan test
+
+echo "✔ Pre-commit OK"
