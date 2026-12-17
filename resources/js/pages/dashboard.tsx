@@ -1,10 +1,11 @@
 import { Head } from '@inertiajs/react';
 import { useState } from 'react';
 import { CreditsCard } from '@/components/cubicapp/credits-card';
+import { ResponsiveTable, type TableColumn } from '@/components/cubicapp/responsive-table';
 import { StatCard } from '@/components/cubicapp/stat-card';
 import { StatusBadge } from '@/components/cubicapp/status-badge';
 import PendingInvitationsModal from '@/components/pending-invitations-modal';
-import { dashboardStats, projects } from '@/data/mock';
+import { dashboardStats, projects, type MockProject } from '@/data/mock';
 import { dashboard } from '@/routes';
 import type { DashboardInvitation } from '@/types';
 
@@ -43,6 +44,24 @@ function BarChart() {
     );
 }
 
+const projectColumns: TableColumn<MockProject>[] = [
+    { key: 'name', header: 'Proyecto', render: (p) => p.name, titleColumn: true },
+    { key: 'role', header: 'Rol', render: (p) => p.role },
+    { key: 'contractual', header: 'Contractual', render: (p) => p.contractual },
+    { key: 'cubicado', header: 'Cubicado', render: (p) => p.cubicado },
+    { key: 'adendado', header: 'Adendado', render: (p) => p.adendado },
+    { key: 'fisica', header: 'Física', render: (p) => p.fisica },
+    {
+        key: 'lastCubication',
+        header: 'Última cubicación',
+        render: (p) => (
+            <StatusBadge status={p.lastCubication.status}>
+                N.º {p.lastCubication.number} {p.lastCubication.status}
+            </StatusBadge>
+        ),
+    },
+];
+
 type Props = {
     pendingInvitations?: DashboardInvitation[];
 };
@@ -61,17 +80,17 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
                 onOpenChange={setShowInvitations}
             />
 
-            <div className="flex flex-col gap-6 p-7">
+            <div className="flex flex-col gap-4 px-4 pt-5 pb-8 md:gap-6 md:p-7">
                 {/* Header */}
-                <div className="flex flex-wrap items-center gap-4">
-                    <div className="flex-1">
-                        <h1 className="font-display text-[28px] font-bold">Panel de control</h1>
+                <div className="flex flex-wrap items-center gap-3 md:gap-4">
+                    <div className="w-full md:w-auto md:flex-1">
+                        <h1 className="font-display text-2xl font-bold md:text-[28px]">Panel de control</h1>
                         <p className="mt-1 text-sm text-gris-tecnico">Todos los grupos · 5 proyectos activos · Datos de ejemplo</p>
                     </div>
                     {/* TODO(fase-2): filtros e importación funcionales */}
-                    <button className="h-11 rounded-md border border-borde bg-white px-4 text-sm font-medium text-navy">Filtros · 2</button>
-                    <button className="h-11 rounded-md border border-borde bg-white px-4 text-sm font-medium text-navy">Importar desde Excel</button>
-                    <button className="h-11 rounded-md bg-navy px-[18px] text-sm font-semibold text-white">Nueva plantilla</button>
+                    <button className="h-10 rounded-md border border-borde bg-white px-4 text-[13px] font-medium text-navy md:h-11 md:text-sm">Filtros · 2</button>
+                    <button className="h-10 rounded-md border border-borde bg-white px-4 text-[13px] font-medium text-navy md:h-11 md:text-sm">Importar desde Excel</button>
+                    <button className="h-10 rounded-md bg-navy px-4 text-[13px] font-semibold text-white md:h-11 md:px-[18px] md:text-sm">Nueva plantilla</button>
                 </div>
 
                 {/* Filter tags */}
@@ -81,14 +100,18 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
                 </div>
 
                 {/* Stats */}
-                <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
-                    {dashboardStats.map((s) => (
-                        <StatCard key={s.label} {...s} />
+                <div className="grid grid-cols-2 gap-2.5 md:gap-4 lg:grid-cols-5">
+                    {dashboardStats.map((s, i) => (
+                        <StatCard
+                            key={s.label}
+                            {...s}
+                            className={`max-md:p-3.5 max-md:[&>p]:text-[19px] ${i === dashboardStats.length - 1 && dashboardStats.length % 2 !== 0 ? 'max-md:col-span-2' : ''}`}
+                        />
                     ))}
                 </div>
 
                 {/* Chart + Credits */}
-                <div className="flex flex-wrap gap-6">
+                <div className="flex flex-wrap gap-4 md:gap-6">
                     <div className="min-w-0 flex-[2_1_520px]">
                         <BarChart />
                     </div>
@@ -103,39 +126,8 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
                     </div>
                 </div>
 
-                {/* Projects table */}
-                <div className="overflow-x-auto rounded-lg border border-borde bg-white p-2">
-                    <table className="w-full min-w-[760px] border-collapse">
-                        <thead>
-                            <tr className="bg-hielo">
-                                <th className="border-b border-borde px-3 py-2.5 text-left text-xs font-semibold text-gris-tecnico">Proyecto</th>
-                                <th className="border-b border-borde px-3 py-2.5 text-left text-xs font-semibold text-gris-tecnico">Rol</th>
-                                <th className="border-b border-borde px-3 py-2.5 text-left text-xs font-semibold text-gris-tecnico">Contractual</th>
-                                <th className="border-b border-borde px-3 py-2.5 text-left text-xs font-semibold text-gris-tecnico">Cubicado</th>
-                                <th className="border-b border-borde px-3 py-2.5 text-left text-xs font-semibold text-gris-tecnico">Adendado</th>
-                                <th className="border-b border-borde px-3 py-2.5 text-left text-xs font-semibold text-gris-tecnico">Física</th>
-                                <th className="border-b border-borde px-3 py-2.5 text-left text-xs font-semibold text-gris-tecnico">Última cubicación</th>
-                            </tr>
-                        </thead>
-                        <tbody className="tabular-nums">
-                            {projects.map((p) => (
-                                <tr key={p.id} className="border-b border-hielo">
-                                    <td className="px-3 py-3 text-sm font-semibold">{p.name}</td>
-                                    <td className="px-3 py-3 text-sm">{p.role}</td>
-                                    <td className="px-3 py-3 text-sm">{p.contractual}</td>
-                                    <td className="px-3 py-3 text-sm">{p.cubicado}</td>
-                                    <td className="px-3 py-3 text-sm">{p.adendado}</td>
-                                    <td className="px-3 py-3 text-sm">{p.fisica}</td>
-                                    <td className="px-3 py-3">
-                                        <StatusBadge status={p.lastCubication.status}>
-                                            N.º {p.lastCubication.number} {p.lastCubication.status}
-                                        </StatusBadge>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
+                {/* Projects table / cards */}
+                <ResponsiveTable columns={projectColumns} data={projects} keyField="id" />
             </div>
         </>
     );
