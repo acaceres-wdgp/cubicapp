@@ -37,8 +37,12 @@ const getStoredAppearance = (): Appearance => {
     return (localStorage.getItem('appearance') as Appearance) || 'system';
 };
 
+// CubicApp solo tiene tema claro: el modo oscuro del kit queda desactivado.
 const isDarkMode = (appearance: Appearance): boolean => {
-    return appearance === 'dark' || (appearance === 'system' && prefersDark());
+    void appearance;
+    void prefersDark;
+
+    return false;
 };
 
 const applyTheme = (appearance: Appearance): void => {

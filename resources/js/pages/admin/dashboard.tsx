@@ -1,6 +1,6 @@
 import { Head } from '@inertiajs/react';
-import { ResponsiveTable, type TableColumn } from '@/components/cubicapp/responsive-table';
-import { StatCard } from '@/components/cubicapp/stat-card';
+import { ResponsiveTable, type TableColumn } from '@/components/cubicapp/legacy/responsive-table';
+import { StatCard } from '@/components/cubicapp/legacy/stat-card';
 
 type AdminTeam = {
     id: number;

@@ -34,10 +34,17 @@ export default function Login({
                 />
             )}
 
-            <PasskeyVerify />
+            <h2 className="mb-2 font-display text-[28px] font-bold">
+                Bienvenido de vuelta
+            </h2>
+            <p className="mb-7 text-gris">Entra a tu panel de control.</p>
 
-            <h2 className="mb-2 font-display text-2xl font-bold md:text-[28px]">Bienvenido de vuelta</h2>
-            <p className="mb-7 text-gris-tecnico">Entra a tu panel de control.</p>
+            {/* No está en el diseño: se conserva porque las passkeys de Fortify están activas. */}
+            <PasskeyVerify
+                label="Entrar con passkey"
+                loadingLabel="Autenticando..."
+                separator="o continúa con tu correo"
+            />
 
             <Form
                 {...store.form()}
@@ -47,7 +54,12 @@ export default function Login({
                 {({ processing, errors }) => (
                     <>
                         <div className="grid gap-1.5">
-                            <Label htmlFor="email" className="text-sm font-medium">Correo electrónico</Label>
+                            <Label
+                                htmlFor="email"
+                                className="text-sm font-medium"
+                            >
+                                Correo electrónico
+                            </Label>
                             <Input
                                 id="email"
                                 type="email"
@@ -64,7 +76,12 @@ export default function Login({
 
                         <div className="grid gap-1.5">
                             <div className="flex items-center justify-between">
-                                <Label htmlFor="password" className="text-sm font-medium">Contraseña</Label>
+                                <Label
+                                    htmlFor="password"
+                                    className="text-sm font-medium"
+                                >
+                                    Contraseña
+                                </Label>
                                 {canResetPassword && (
                                     <Link
                                         href={request()}
@@ -93,7 +110,12 @@ export default function Login({
                                 name="remember"
                                 tabIndex={3}
                             />
-                            <Label htmlFor="remember" className="text-sm text-gris-tecnico">Mantener la sesión iniciada</Label>
+                            <Label
+                                htmlFor="remember"
+                                className="text-sm text-gris"
+                            >
+                                Mantener la sesión iniciada
+                            </Label>
                         </div>
 
                         <Button
