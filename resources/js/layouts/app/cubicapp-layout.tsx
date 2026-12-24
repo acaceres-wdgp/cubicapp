@@ -1,6 +1,6 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import type { LucideIcon } from 'lucide-react';
-import { Bell, ChevronDown, CircleHelp, Database, Globe, House, Layers, Menu, Settings, ShoppingCart, Users } from 'lucide-react';
+import { Bell, ChevronDown, CircleHelp, Database, Globe, House, Layers, Menu, ShoppingCart, Sun, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -28,7 +28,7 @@ function useNavItems(): NavItem[] {
         { title: 'Historial de compras', href: '#', icon: ShoppingCart }, // TODO(fase-2): pantalla de historial
         { title: 'Balance', href: '/balance', icon: Database },
         { title: 'Ayuda', href: '/ayuda', icon: CircleHelp },
-        { title: 'Ajustes', href: '/ajustes', icon: Settings },
+        { title: 'Ajustes', href: '/ajustes', icon: Sun },
     ];
 }
 
