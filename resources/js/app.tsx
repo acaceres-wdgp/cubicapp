@@ -16,7 +16,6 @@ void createInertiaApp({
     layout: (name) => {
         switch (true) {
             case name === 'welcome':
-                return null; // TODO(v3-etapa-3): pasa a PublicLayout con la nueva landing
             case name.startsWith('public/'):
                 return PublicLayout;
             case name.startsWith('auth/'):

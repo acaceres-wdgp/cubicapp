@@ -55,7 +55,7 @@ function SiteHeader() {
 
     return (
         <header className="relative z-10 border-b border-azul-sobre-oscuro/18 bg-navy">
-            <nav className="mx-auto flex max-w-[1200px] items-center gap-6 px-6 py-3.5 max-md:gap-3 max-md:px-4 max-md:py-3">
+            <nav className="mx-auto flex max-w-[1200px] items-center gap-6 leading-[normal] px-6 py-3.5 max-md:gap-3 max-md:px-4 max-md:py-3">
                 <Link href="/" className="flex-none">
                     <img src="/brand/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp, inicio" className="block h-[34px] max-md:h-7" />
                 </Link>

@@ -8,10 +8,29 @@ use Illuminate\Support\Facades\Route;
 // Language switch (guests and authenticated users).
 Route::put('locale', LocaleController::class)->name('locale.update');
 
-// Activate projects (pending activation).
-Route::get('proyectos/activar', fn () => inertia('proyectos/activar'))
-    ->middleware(['auth', 'verified'])
-    ->name('proyectos.activar');
+// Public website (design v3).
+Route::inertia('nosotros', 'public/nosotros')->name('public.nosotros');
+Route::inertia('como-funciona', 'public/como-funciona')->name('public.como-funciona');
+Route::inertia('contacto', 'public/contacto')->name('public.contacto');
+Route::inertia('preguntas-frecuentes', 'public/preguntas-frecuentes')->name('public.faqs');
+
+// Platform (design v3). Pages use demo data until phase 2.
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::inertia('proyectos', 'proyectos/index')->name('proyectos.index');
+
+    Route::redirect('proyectos/{project}', '/proyectos/{project}/resumen')->name('proyectos.show');
+
+    foreach (['resumen', 'certificaciones', 'expediente', 'organizaciones', 'etiquetas', 'informacion'] as $tab) {
+        Route::get("proyectos/{project}/{$tab}", fn (string $project) => inertia("proyectos/{$tab}", ['projectId' => $project]))
+            ->name("proyectos.{$tab}");
+    }
+
+    Route::inertia('carrito', 'carrito')->name('carrito');
+    Route::inertia('balance', 'balance')->name('balance');
+    Route::inertia('ayuda', 'ayuda')->name('ayuda');
+    Route::inertia('ajustes', 'ajustes')->name('ajustes');
+    Route::inertia('perfil', 'perfil')->name('perfil');
+});
 
 // Super admin panel: sees every tenant.
 Route::prefix('admin')
