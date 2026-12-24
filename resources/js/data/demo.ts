@@ -43,3 +43,19 @@ export const projectHeader: DemoProjectHeader = {
     contractor: 'AquaConstrucción, SRL',
     client: 'INAPA',
 };
+
+// ─── Lado de marca de las pantallas de acceso ───────────────────────────────
+
+export interface DemoAuthOrganization {
+    name: string;
+    role: string;
+    projects: number;
+    color: 'blue' | 'orange';
+}
+
+export const authSide: { organizations: DemoAuthOrganization[] } = {
+    organizations: [
+        { name: 'Constructora Hidalgo', role: 'Contratista', projects: 4, color: 'blue' },
+        { name: 'Supervisora Norte', role: 'Supervisión', projects: 2, color: 'orange' },
+    ],
+};

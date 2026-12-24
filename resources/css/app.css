@@ -159,6 +159,15 @@
     background-size: 32px 32px;
 }
 
+/* Como en el diseño, las clases .grid-* también fijan el color de fondo. */
+.grid-navy {
+    background-color: var(--color-navy);
+}
+
+.grid-bg {
+    background-color: var(--color-superficie);
+}
+
 .grid-bg,
 .bg-blueprint-light {
     background-image:

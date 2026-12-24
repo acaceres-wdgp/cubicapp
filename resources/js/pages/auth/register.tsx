@@ -1,5 +1,4 @@
 import { Form, Head } from '@inertiajs/react';
-import { useRef } from 'react';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
 import TeamInvitationAlert from '@/components/team-invitation-alert';
@@ -17,29 +16,25 @@ type Props = {
 };
 
 export default function Register({ passwordRules, teamInvitation }: Props) {
-    const firstNameRef = useRef<HTMLInputElement>(null);
-    const lastNameRef = useRef<HTMLInputElement>(null);
-
     return (
         <>
             <Head title="Crear cuenta" />
 
-            <h2 className="mb-2 font-display text-2xl font-bold md:text-[28px]">Crea tu cuenta gratis</h2>
-            <p className="mb-7 text-gris-tecnico">Sin suscripción. Pagas con créditos solo al activar un proyecto.</p>
+            <h2 className="mb-2 font-display text-[28px] font-bold">Crea tu cuenta gratis</h2>
+            <p className="mb-7 text-gris">Sin tarjeta ni suscripción. Pagas solo cuando actives un proyecto.</p>
 
             <Form
                 {...store.form()}
                 resetOnSuccess={['password', 'password_confirmation']}
                 disableWhileProcessing
                 className="flex flex-col gap-4"
-                onSubmit={(e) => {
-                    // Combine first + last name into the name field
-                    const form = e.currentTarget;
-                    const nameInput = form.querySelector<HTMLInputElement>('input[name="name"]');
-                    if (nameInput && firstNameRef.current && lastNameRef.current) {
-                        nameInput.value = `${firstNameRef.current.value} ${lastNameRef.current.value}`.trim();
-                    }
-                }}
+                // El backend espera un solo campo `name` y la confirmación de la contraseña,
+                // que el diseño no pide: se arman a partir de los campos del formulario.
+                transform={(data) => ({
+                    ...data,
+                    name: `${data.first_name ?? ''} ${data.last_name ?? ''}`.trim(),
+                    password_confirmation: data.password,
+                })}
             >
                 {({ processing, errors }) => (
                     <>
@@ -50,14 +45,13 @@ export default function Register({ passwordRules, teamInvitation }: Props) {
                             />
                         )}
 
-                        <input type="hidden" name="name" />
-
                         <div className="flex gap-3">
                             <div className="flex-1">
                                 <Label htmlFor="first_name" className="mb-1.5 block text-sm font-medium">Nombre</Label>
                                 <Input
                                     id="first_name"
-                                    ref={firstNameRef}
+                                    name="first_name"
+                                    autoComplete="given-name"
                                     type="text"
                                     required
                                     autoFocus
@@ -69,7 +63,8 @@ export default function Register({ passwordRules, teamInvitation }: Props) {
                                 <Label htmlFor="last_name" className="mb-1.5 block text-sm font-medium">Apellido</Label>
                                 <Input
                                     id="last_name"
-                                    ref={lastNameRef}
+                                    name="last_name"
+                                    autoComplete="family-name"
                                     type="text"
                                     required
                                     tabIndex={2}
@@ -109,12 +104,9 @@ export default function Register({ passwordRules, teamInvitation }: Props) {
                             <InputError message={errors.password} />
                         </div>
 
-                        {/* Hidden password_confirmation - same as password for simplicity */}
-                        <input type="hidden" name="password_confirmation" />
-
                         <div className="grid gap-1.5">
                             <Label htmlFor="organization" className="text-sm font-medium">
-                                Organización <span className="font-normal text-gris-tecnico">(opcional)</span>
+                                Organización <span className="font-normal text-gris">(opcional)</span>
                             </Label>
                             <Input
                                 id="organization"
@@ -125,7 +117,7 @@ export default function Register({ passwordRules, teamInvitation }: Props) {
                             {/* TODO(fase-2): guardar organización en el backend */}
                         </div>
 
-                        <label className="flex items-start gap-2 text-sm leading-relaxed text-gris-tecnico">
+                        <label className="flex items-start gap-2 text-sm leading-relaxed text-gris">
                             <Checkbox className="mt-0.5" tabIndex={6} />
                             <span>
                                 Acepto los <a href="#" className="text-enlace hover:text-enlace-hover">términos</a> y la <a href="#" className="text-enlace hover:text-enlace-hover">política de privacidad</a>
@@ -150,5 +142,5 @@ export default function Register({ passwordRules, teamInvitation }: Props) {
 
 Register.layout = {
     title: 'Crear cuenta',
-    description: 'Sin suscripción. Pagas con créditos solo al activar un proyecto.',
+    description: 'Sin tarjeta ni suscripción. Pagas solo cuando actives un proyecto.',
 };
