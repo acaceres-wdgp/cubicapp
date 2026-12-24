@@ -29,7 +29,7 @@ interface TarjetaProps {
     titulo: string;
     texto: string;
     boton: ReactNode;
-    destacada?: boolean;
+    soporte?: boolean;
 }
 
 function Tarjeta({
@@ -37,34 +37,24 @@ function Tarjeta({
     titulo,
     texto,
     boton,
-    destacada = false,
+    soporte = false,
 }: TarjetaProps) {
     return (
         <div
             className={cn(
                 'card flex flex-col gap-2.5 p-[22px] max-md:p-3.5',
-                destacada && 'border-navy bg-navy text-white',
+                soporte && 'border-[#BFE3C9] bg-exito-fondo',
             )}
         >
             <Icono
-                className={cn(
-                    'size-[30px]',
-                    destacada ? 'text-azul-sobre-oscuro' : 'text-enlace',
-                )}
+                className={cn('size-8', soporte ? 'text-exito' : 'text-enlace')}
                 strokeWidth={1.8}
                 aria-hidden="true"
             />
             <h2 className="mt-1 font-display text-[19px] font-bold">
                 {titulo}
             </h2>
-            <p
-                className={cn(
-                    'flex-1 leading-normal',
-                    destacada ? 'text-claro-sobre-navy' : 'text-gris',
-                )}
-            >
-                {texto}
-            </p>
+            <p className="flex-1 leading-normal text-gris">{texto}</p>
             {boton}
         </div>
     );
@@ -117,7 +107,7 @@ export default function Ayuda() {
                 <Tarjeta
                     icon={BookOpen}
                     titulo="Guías de uso"
-                    texto="Manuales paso a paso de las principales funciones."
+                    texto="Manuales paso a paso con las principales funcionalidades."
                     boton={
                         // TODO(fase-2): enlazar a las guías
                         <a href="#" className="btn btn-outline justify-between">
@@ -138,7 +128,7 @@ export default function Ayuda() {
                 />
                 <Tarjeta
                     icon={CircleHelp}
-                    titulo="Preguntas frecuentes"
+                    titulo="Preguntas frecuentes (FAQs)"
                     texto="Respuestas a las consultas más habituales."
                     boton={
                         <Link
@@ -153,11 +143,11 @@ export default function Ayuda() {
                     icon={Headphones}
                     titulo="Soporte"
                     texto="Contáctanos para ayudarte con dudas o incidencias."
-                    destacada
+                    soporte
                     boton={
                         <Link
                             href={contacto()}
-                            className="btn btn-orange justify-between"
+                            className="btn btn-outline justify-between"
                         >
                             Contactar soporte{chevron}
                         </Link>
@@ -180,7 +170,7 @@ export default function Ayuda() {
                         <a
                             key={tema}
                             href="#"
-                            className="flex items-center justify-between gap-3 border-b border-hielo px-1 py-3 text-navy no-underline hover:text-enlace"
+                            className="flex items-center justify-between gap-3 border-b border-hielo px-1 py-3 leading-tight text-navy no-underline hover:text-enlace"
                         >
                             {tema}
                             <ChevronRight
@@ -204,7 +194,7 @@ export default function Ayuda() {
                     {recursos.map((recurso) => (
                         <div
                             key={recurso.titulo}
-                            className="flex items-center gap-3 border-b border-hielo px-1 py-3"
+                            className="flex items-center gap-3 border-b border-hielo px-1 py-3 leading-tight"
                         >
                             <span
                                 className={cn(
