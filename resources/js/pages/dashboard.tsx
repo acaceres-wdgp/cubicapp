@@ -1,24 +1,38 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head } from '@inertiajs/react';
 import type { LucideIcon } from 'lucide-react';
 import {
     ChevronDown,
     CircleAlert,
     CircleCheck,
     Database,
-    Eraser,
     FileText,
     Filter,
     Layers,
+    Plus,
     Upload,
     UserPlus,
+    X,
 } from 'lucide-react';
 import { useState } from 'react';
 import { FilterChip } from '@/components/cubicapp/filter-chip';
 import { CertificationChart } from '@/components/cubicapp/panel/certification-chart';
 import { CertificationDonut } from '@/components/cubicapp/panel/certification-donut';
+import { PanelKpiCard } from '@/components/cubicapp/panel/panel-kpi-card';
+import {
+    activeFilters,
+    clearedProjectFilters,
+    defaultProjectFilters,
+    ProjectFiltersSheet,
+    type ProjectFilters,
+} from '@/components/cubicapp/panel/project-filters-sheet';
 import { ProgressBar } from '@/components/cubicapp/progress-bar';
-import { StatCard } from '@/components/cubicapp/stat-card';
 import PendingInvitationsModal from '@/components/pending-invitations-modal';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import {
     certificationChart,
     certificationStates,
@@ -47,6 +61,7 @@ const activityIcons: Record<
     addendum: { icon: FileText, className: 'text-enlace' },
     invited: { icon: UserPlus, className: 'text-enlace' },
     review: { icon: CircleAlert, className: 'text-alerta-texto' },
+    document: { icon: Upload, className: 'text-enlace' },
 };
 
 const formatPercent = (value: number) => `${value.toFixed(1)} %`;
@@ -59,7 +74,15 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
     const [showInvitations, setShowInvitations] = useState(
         pendingInvitations.length > 0,
     );
-    const [chips, setChips] = useState(panelFilters.chips);
+    const [filtersOpen, setFiltersOpen] = useState(false);
+    const [filters, setFilters] = useState<ProjectFilters>(
+        defaultProjectFilters,
+    );
+    const chips = activeFilters(filters);
+    const visibleChips = chips.slice(0, panelFilters.visibleChips);
+    const hiddenChips = chips.slice(panelFilters.visibleChips);
+    const removeChip = (chip: (typeof chips)[number]) =>
+        setFilters((current) => chip.clear(current));
 
     return (
         <>
@@ -70,106 +93,128 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
                 onOpenChange={setShowInvitations}
             />
 
-            {/* Título */}
-            <div className="flex flex-wrap items-end gap-4 max-md:flex-col max-md:items-stretch">
-                <div className="flex-[1_1_auto] max-md:flex-none">
-                    <h1 className="font-display text-[30px] leading-tight font-bold max-md:text-2xl">
-                        Panel de control
-                    </h1>
-                    <p className="mt-0.5 text-gris">
-                        Visión consolidada de tu cartera de proyectos · Datos de
-                        ejemplo
-                    </p>
-                </div>
-                <span className="num text-sm text-gris">
-                    Filtrado:{' '}
-                    <b className="text-navy">
-                        {panelFilters.shown} de {panelFilters.total} proyectos
-                    </b>
-                </span>
-            </div>
+            <h1 className="font-display text-[30px] leading-tight font-bold max-md:text-2xl">
+                Panel de control
+            </h1>
 
             {/* Barra de filtros */}
-            <div className="card flex flex-wrap items-center gap-2 p-2.5">
-                {/* TODO(fase-2): abrir el panel de filtros de proyectos desde el panel de control */}
-                <Link href="/proyectos" className="btn btn-primary">
-                    <Filter
-                        className="size-[18px]"
-                        strokeWidth={2}
-                        aria-hidden="true"
-                    />
-                    Filtros
-                </Link>
-                {chips.map((chip) => (
-                    <FilterChip
-                        key={chip}
-                        label={chip}
-                        onRemove={() =>
-                            setChips((current) =>
-                                current.filter((c) => c !== chip),
-                            )
-                        }
-                    />
-                ))}
-                {panelFilters.hiddenCount > 0 && (
-                    // TODO(fase-2): mostrar los filtros restantes
+            <div className="flex flex-wrap items-center gap-2.5 max-md:flex-col max-md:items-stretch">
+                <div className="flex min-w-0 flex-[1_1_600px] flex-wrap items-center gap-2 max-md:flex-none">
                     <button
                         type="button"
-                        className="chip cursor-pointer border border-dashed border-icono-sobre-navy bg-white"
+                        className="btn btn-outline"
+                        onClick={() => setFiltersOpen(true)}
                     >
-                        +{panelFilters.hiddenCount} filtro más
-                        <ChevronDown
-                            className="size-3.5"
+                        <Filter
+                            className="size-[18px]"
                             strokeWidth={2}
                             aria-hidden="true"
                         />
+                        Filtros
                     </button>
-                )}
-                <span className="flex-1" />
-                <button
-                    type="button"
-                    className="btn border-0 bg-transparent px-2 text-enlace hover:text-enlace-hover"
-                    onClick={() => setChips([])}
-                >
-                    <Eraser
-                        className="size-[18px]"
-                        strokeWidth={1.8}
+                    <span
+                        className="mx-1 h-7 w-px bg-borde max-md:hidden"
                         aria-hidden="true"
                     />
-                    Limpiar filtros
-                </button>
-                {/* TODO(fase-2): exportar */}
-                <button type="button" className="btn btn-outline">
-                    <Upload
-                        className="size-[18px]"
-                        strokeWidth={2}
-                        aria-hidden="true"
-                    />
-                    Exportar
-                </button>
+                    {visibleChips.map((chip) => (
+                        <FilterChip
+                            key={chip.label}
+                            label={chip.label}
+                            onRemove={() => removeChip(chip)}
+                        />
+                    ))}
+                    {hiddenChips.length > 0 && (
+                        <DropdownMenu modal={false}>
+                            <DropdownMenuTrigger className="chip cursor-pointer border border-borde bg-white text-navy">
+                                <Plus
+                                    className="size-3.5"
+                                    strokeWidth={2}
+                                    aria-hidden="true"
+                                />
+                                {hiddenChips.length}{' '}
+                                {hiddenChips.length === 1
+                                    ? 'filtro más'
+                                    : 'filtros más'}
+                                <ChevronDown
+                                    className="size-3.5"
+                                    strokeWidth={2}
+                                    aria-hidden="true"
+                                />
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent
+                                align="start"
+                                className="bg-white text-navy"
+                            >
+                                {hiddenChips.map((chip) => (
+                                    <DropdownMenuItem
+                                        key={chip.label}
+                                        className="justify-between gap-3"
+                                        aria-label={`Quitar filtro ${chip.label}`}
+                                        onSelect={() => removeChip(chip)}
+                                    >
+                                        {chip.label}
+                                        <X
+                                            className="size-3.5 text-info"
+                                            strokeWidth={2}
+                                            aria-hidden="true"
+                                        />
+                                    </DropdownMenuItem>
+                                ))}
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    )}
+                    <button
+                        type="button"
+                        className="btn btn-outline h-8 px-3 text-[13px]"
+                        onClick={() => setFilters(clearedProjectFilters)}
+                    >
+                        Limpiar filtros
+                    </button>
+                </div>
+                <DropdownMenu modal={false}>
+                    <DropdownMenuTrigger className="btn btn-outline">
+                        <Upload
+                            className="size-[18px]"
+                            strokeWidth={2}
+                            aria-hidden="true"
+                        />
+                        Exportar
+                        <ChevronDown
+                            className="size-4"
+                            strokeWidth={2}
+                            aria-hidden="true"
+                        />
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent
+                        align="end"
+                        className="bg-white text-navy"
+                    >
+                        {panelFilters.exportOptions.map((option) => (
+                            // TODO(fase-2): exportar el panel en este formato
+                            <DropdownMenuItem key={option}>
+                                {option}
+                            </DropdownMenuItem>
+                        ))}
+                    </DropdownMenuContent>
+                </DropdownMenu>
             </div>
 
             {/* Indicadores */}
             <div className="grid grid-cols-4 gap-3.5 max-lg:grid-cols-2 max-md:grid-cols-1 max-md:gap-2.5">
                 {panelKpis.map((kpi) => (
-                    <StatCard
+                    <PanelKpiCard
                         key={kpi.label}
                         label={kpi.label}
                         value={kpi.value}
-                        hint={kpi.hint}
-                        hintTone={kpi.hintTone}
+                        tone={kpi.tone}
                         icon={kpiIcons[kpi.icon]}
-                        highlight={kpi.highlight}
-                        className={
-                            kpi.highlight ? undefined : '[&>span]:text-enlace'
-                        }
                     />
                 ))}
             </div>
 
             {/* Gráficos */}
             <div className="flex flex-wrap gap-5 max-md:flex-col">
-                <section className="card min-w-0 flex-[3_1_600px] p-5 max-md:flex-none">
+                <section className="card min-w-0 flex-[3_1_560px] p-5 max-md:flex-none">
                     <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
                         <h2 className="font-display text-lg font-medium">
                             Certificación mensual y acumulada
@@ -188,13 +233,13 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
                     <CertificationChart data={certificationChart} />
                 </section>
 
-                <section className="card min-w-0 flex-[2_1_420px] p-5 max-md:flex-none">
+                <section className="card min-w-0 flex-[2_1_380px] p-5 max-md:flex-none">
                     <h2 className="mb-3 font-display text-lg font-medium">
                         Estado de certificaciones en curso
                     </h2>
                     <div className="flex flex-wrap items-center gap-5">
                         <CertificationDonut data={certificationStates} />
-                        <ul className="flex-[1_1_180px] text-sm">
+                        <ul className="flex-[1_1_180px] text-sm leading-[normal]">
                             {certificationStates.states.map((state) => (
                                 <li
                                     key={state.label}
@@ -219,20 +264,28 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
 
             {/* Avance y actividad */}
             <div className="flex flex-wrap gap-5 max-md:flex-col">
-                <section className="card flex min-w-0 flex-[2_1_404px] flex-col justify-center gap-[22px] p-[22px] max-md:flex-none">
+                <section className="card flex min-w-0 flex-[2_1_360px] flex-col justify-center gap-[22px] p-[22px] max-md:flex-none">
                     <div>
                         <div className="flex items-baseline justify-between">
                             <span className="font-semibold">Avance físico</span>
-                            <span className="num font-display text-[26px] font-bold text-enlace-hover">
+                            <span className="num font-display text-[26px] font-bold text-exito">
                                 {formatPercent(panelProgress.physical)}
                             </span>
                         </div>
-                        <ProgressBar
-                            value={panelProgress.physical}
-                            color="blue"
-                            className="mt-2"
-                            label="Avance físico"
-                        />
+                        {/* Verde del diseño (#22A04B): ProgressBar solo trae el verde de texto. */}
+                        <div
+                            role="progressbar"
+                            aria-valuenow={panelProgress.physical}
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                            aria-label="Avance físico"
+                            className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-hielo"
+                        >
+                            <div
+                                className="h-full rounded-full bg-[#22A04B]"
+                                style={{ width: `${panelProgress.physical}%` }}
+                            />
+                        </div>
                     </div>
                     <div>
                         <div className="flex items-baseline justify-between">
@@ -252,7 +305,7 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
                     </div>
                 </section>
 
-                <section className="card min-w-0 flex-[3_1_600px] p-5 max-md:flex-none">
+                <section className="card min-w-0 flex-[3_1_560px] p-5 max-md:flex-none">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                         <h2 className="font-display text-lg font-medium">
                             Actividad reciente{' '}
@@ -275,7 +328,7 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
                             return (
                                 <li
                                     key={item.title}
-                                    className="flex items-center gap-3 border-b border-hielo py-[11px]"
+                                    className="flex items-center gap-3 border-b border-hielo py-[11px] leading-[normal]"
                                 >
                                     <Icon
                                         className={`size-5 flex-none ${className}`}
@@ -299,6 +352,13 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
                     </ul>
                 </section>
             </div>
+
+            <ProjectFiltersSheet
+                open={filtersOpen}
+                onOpenChange={setFiltersOpen}
+                value={filters}
+                onChange={setFilters}
+            />
         </>
     );
 }

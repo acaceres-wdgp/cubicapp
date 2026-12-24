@@ -4,36 +4,42 @@ const R = 62;
 const CIRCUMFERENCE = 2 * Math.PI * R;
 const GAP = 2;
 
-/** Donut del estado de las certificaciones en curso (SVG en línea). */
+/** Donut del estado de las certificaciones en curso, con el porcentaje sobre cada segmento (SVG en línea). */
 export function CertificationDonut({
     data,
 }: {
     data: DemoCertificationStates;
 }) {
     let offset = 0;
-    const segments = data.states.map((s) => {
-        const length = (s.percent / 100) * CIRCUMFERENCE;
-        const segment = {
-            color: s.color,
-            dash: Math.max(length - GAP, 0),
-            offset,
-        };
-        offset += length;
-        return segment;
-    });
+    const segments = data.states
+        .filter((s) => s.percent > 0)
+        .map((s) => {
+            const length = (s.percent / 100) * CIRCUMFERENCE;
+            // Ángulo del centro del segmento, desde arriba y en sentido horario.
+            const angle = ((offset + length / 2) / CIRCUMFERENCE) * 2 * Math.PI;
+            const segment = {
+                ...s,
+                dash: Math.max(length - GAP, 0),
+                offset,
+                labelX: 90 + R * Math.sin(angle),
+                labelY: 90 - R * Math.cos(angle) + 4,
+            };
+            offset += length;
+            return segment;
+        });
 
     return (
         <svg
             viewBox="0 0 180 180"
-            width={180}
-            height={180}
+            width={200}
+            height={200}
             role="img"
             aria-label={`${data.total} certificaciones en curso por estado`}
             className="flex-none"
         >
             {segments.map((s) => (
                 <circle
-                    key={s.color}
+                    key={s.label}
                     cx={90}
                     cy={90}
                     r={R}
@@ -66,6 +72,20 @@ export function CertificationDonut({
             >
                 certificaciones
             </text>
+            {segments.map((s) => (
+                <text
+                    key={s.label}
+                    x={s.labelX}
+                    y={s.labelY}
+                    textAnchor="middle"
+                    fontFamily="Inter"
+                    fontWeight={700}
+                    fontSize={s.percent < 8 ? 9 : 11}
+                    fill={s.labelColor}
+                >
+                    {Math.round(s.percent)}%
+                </text>
+            ))}
         </svg>
     );
 }

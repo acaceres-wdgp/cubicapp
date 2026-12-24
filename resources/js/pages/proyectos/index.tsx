@@ -22,6 +22,7 @@ import { useState } from 'react';
 import {
     activeFilters,
     defaultProjectFilters,
+    filterSummary,
     ProjectFiltersSheet,
     type ProjectFilters,
 } from '@/components/cubicapp/panel/project-filters-sheet';
@@ -138,6 +139,7 @@ export default function ProyectosIndex() {
         useState<DemoTemplateStateIcon>('all');
 
     const chips = activeFilters(filters);
+    const summary = filterSummary(filters);
     const department = departments.find((d) => d.id === selectedDepartment);
     const toggleExpanded = (id: string) =>
         setExpanded((current) =>
@@ -382,14 +384,13 @@ export default function ProyectosIndex() {
                                 {department.count} proyectos)
                             </span>
                         )}
-                        {chips.length > 0 && (
+                        {summary.length > 0 && (
                             <>
                                 <span className="text-alerta-texto max-md:hidden">
                                     |
                                 </span>
                                 <span>
-                                    <b>Filtros:</b>{' '}
-                                    {chips.map((c) => c.label).join(' · ')}
+                                    <b>Filtros:</b> {summary.join(' · ')}
                                 </span>
                             </>
                         )}
@@ -410,7 +411,7 @@ export default function ProyectosIndex() {
                 open={filtersOpen}
                 onOpenChange={setFiltersOpen}
                 value={filters}
-                onApply={setFilters}
+                onChange={setFilters}
             />
         </>
     );

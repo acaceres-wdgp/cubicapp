@@ -245,7 +245,9 @@ function UserMenu({ size }: { size: 'sm' | 'md' }) {
                     aria-label="Menú de usuario"
                     className={cn(
                         'inline-flex cursor-pointer items-center justify-center rounded-full bg-enlace font-bold text-white data-[state=open]:shadow-[0_0_0_3px_#BFDBFF]',
-                        size === 'md' ? 'ml-2 size-[38px] text-sm' : 'mr-1.5 ml-1 size-[34px] text-[13px]',
+                        size === 'md'
+                            ? 'ml-2 size-[38px] text-sm'
+                            : 'mr-1.5 ml-1 size-[34px] text-[13px]',
                     )}
                 >
                     {user.initials}
@@ -262,7 +264,10 @@ function UserMenu({ size }: { size: 'sm' | 'md' }) {
                 </DropdownMenuLabel>
                 <DropdownMenuItem asChild className={menuItemClass}>
                     <Link href="/perfil">
-                        <UserRound className="size-[18px] text-navy" strokeWidth={1.8} />
+                        <UserRound
+                            className="size-[18px] text-navy"
+                            strokeWidth={1.8}
+                        />
                         Perfil
                     </Link>
                 </DropdownMenuItem>
@@ -274,7 +279,10 @@ function UserMenu({ size }: { size: 'sm' | 'md' }) {
                         onClick={() => router.flushAll()}
                         data-test="logout-button"
                     >
-                        <LogOut className="size-[18px] -scale-x-100 text-navy" strokeWidth={1.8} />
+                        <LogOut
+                            className="size-[18px] -scale-x-100 text-navy"
+                            strokeWidth={1.8}
+                        />
                         Cerrar sesión
                     </Link>
                 </DropdownMenuItem>
@@ -296,15 +304,18 @@ export default function CubicAppLayout({ children }: { children: ReactNode }) {
     return (
         <div className="flex min-h-svh bg-superficie font-sans text-navy max-md:flex-col">
             {/* Escritorio: barra lateral */}
-            <aside className="sticky top-0 flex h-svh w-64 flex-none flex-col gap-[18px] overflow-y-auto bg-navy px-3.5 py-5 text-white max-md:hidden">
-                <Link href={homeUrl} className="px-2 py-1">
-                    <img
-                        src="/brand/cubicapp-horizontal-fondo-oscuro.svg"
-                        alt="CubicApp"
-                        className="block h-8"
-                    />
-                </Link>
-                <SidebarContentBlock />
+            {/* La columna navy ocupa todo el alto de la página; su contenido queda fijo al desplazar. */}
+            <aside className="w-64 flex-none bg-navy text-white max-md:hidden">
+                <div className="sticky top-0 flex h-svh flex-col gap-[18px] overflow-y-auto px-3.5 py-5">
+                    <Link href={homeUrl} className="px-2 py-1">
+                        <img
+                            src="/brand/cubicapp-horizontal-fondo-oscuro.svg"
+                            alt="CubicApp"
+                            className="block h-8"
+                        />
+                    </Link>
+                    <SidebarContentBlock />
+                </div>
             </aside>
 
             {/* Móvil: barra navy única */}
