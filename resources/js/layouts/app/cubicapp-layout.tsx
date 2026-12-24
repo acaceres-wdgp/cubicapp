@@ -4,13 +4,15 @@ import {
     Bell,
     ChevronDown,
     CircleHelp,
-    Database,
+    CreditCard,
     Globe,
     House,
     Layers,
+    LogOut,
     Menu,
     ShoppingCart,
     Sun,
+    UserRound,
     Users,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -19,6 +21,7 @@ import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
+    DropdownMenuLabel,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import {
@@ -29,7 +32,7 @@ import {
 } from '@/components/ui/sheet';
 import { shell } from '@/data/demo';
 import { cn } from '@/lib/utils';
-import { dashboard } from '@/routes';
+import { dashboard, logout } from '@/routes';
 
 interface NavItem {
     title: string;
@@ -51,9 +54,8 @@ function useNavItems(): NavItem[] {
             match: '/dashboard',
         },
         { title: 'Proyectos', href: '/proyectos', icon: Layers },
-        { title: 'Usuarios', href: '#', icon: Users }, // TODO(fase-2): pantalla de usuarios
-        { title: 'Historial de compras', href: '#', icon: ShoppingCart }, // TODO(fase-2): pantalla de historial
-        { title: 'Balance', href: '/balance', icon: Database },
+        { title: 'Usuarios', href: '/usuarios', icon: Users },
+        { title: 'Facturación', href: '/facturacion', icon: CreditCard },
         { title: 'Ayuda', href: '/ayuda', icon: CircleHelp },
         { title: 'Ajustes', href: '/ajustes', icon: Sun },
     ];
@@ -228,6 +230,59 @@ function LanguageButton() {
     );
 }
 
+const menuItemClass =
+    'flex cursor-pointer items-center gap-2.5 rounded-[8px] px-3 py-2.5 text-sm text-navy focus:bg-superficie focus:text-navy';
+
+/** Avatar con menú de usuario: nombre y correo, Perfil y Cerrar sesión. */
+function UserMenu({ size }: { size: 'sm' | 'md' }) {
+    const { user } = shell;
+
+    return (
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <button
+                    type="button"
+                    aria-label="Menú de usuario"
+                    className={cn(
+                        'inline-flex cursor-pointer items-center justify-center rounded-full bg-enlace font-bold text-white data-[state=open]:shadow-[0_0_0_3px_#BFDBFF]',
+                        size === 'md' ? 'ml-2 size-[38px] text-sm' : 'mr-1.5 ml-1 size-[34px] text-[13px]',
+                    )}
+                >
+                    {user.initials}
+                </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+                align="end"
+                sideOffset={8}
+                className="w-[220px] rounded-[12px] border-borde p-1.5 font-sans text-navy shadow-[0_8px_24px_rgba(11,42,91,.14)]"
+            >
+                <DropdownMenuLabel className="mb-1 border-b border-hielo px-3 pt-2.5 pb-3 font-normal">
+                    <b className="block text-sm">{user.name}</b>
+                    <span className="text-xs text-gris">{user.email}</span>
+                </DropdownMenuLabel>
+                <DropdownMenuItem asChild className={menuItemClass}>
+                    <Link href="/perfil">
+                        <UserRound className="size-[18px] text-navy" strokeWidth={1.8} />
+                        Perfil
+                    </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild className={menuItemClass}>
+                    <Link
+                        href={logout()}
+                        as="button"
+                        className="w-full"
+                        onClick={() => router.flushAll()}
+                        data-test="logout-button"
+                    >
+                        <LogOut className="size-[18px] -scale-x-100 text-navy" strokeWidth={1.8} />
+                        Cerrar sesión
+                    </Link>
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
+    );
+}
+
 /**
  * Layout de la plataforma: barra lateral navy y barra superior blanca en escritorio.
  * En móvil hay una sola barra navy con logo, notificaciones, carrito, avatar y menú.
@@ -236,7 +291,7 @@ export default function CubicAppLayout({ children }: { children: ReactNode }) {
     const [menuOpen, setMenuOpen] = useState(false);
     const { currentTeam } = usePage().props;
     const homeUrl = currentTeam ? dashboard(currentTeam.slug).url : '/';
-    const { user, notifications, cartItems } = shell;
+    const { notifications, cartItems } = shell;
 
     return (
         <div className="flex min-h-svh bg-superficie font-sans text-navy max-md:flex-col">
@@ -276,13 +331,7 @@ export default function CubicAppLayout({ children }: { children: ReactNode }) {
                     icon={ShoppingCart}
                     onNavy
                 />
-                <Link
-                    href="/perfil"
-                    aria-label="Mi perfil"
-                    className="mr-1.5 ml-1 inline-flex size-[34px] items-center justify-center rounded-full bg-enlace text-[13px] font-bold text-white no-underline hover:text-white"
-                >
-                    {user.initials}
-                </Link>
+                <UserMenu size="sm" />
                 <button
                     type="button"
                     onClick={() => setMenuOpen(true)}
@@ -337,13 +386,7 @@ export default function CubicAppLayout({ children }: { children: ReactNode }) {
                         count={cartItems}
                         icon={ShoppingCart}
                     />
-                    <Link
-                        href="/perfil"
-                        aria-label="Mi perfil"
-                        className="ml-2 inline-flex size-[38px] items-center justify-center rounded-full bg-enlace text-sm font-bold text-white no-underline hover:text-white"
-                    >
-                        {user.initials}
-                    </Link>
+                    <UserMenu size="md" />
                 </header>
 
                 <main className="flex flex-1 flex-col gap-5 px-8 pt-7 pb-10 max-md:gap-4 max-md:px-4 max-md:pt-5 max-md:pb-8 [&>*]:min-w-0">

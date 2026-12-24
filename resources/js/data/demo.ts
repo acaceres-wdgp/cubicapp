@@ -18,11 +18,11 @@ export interface DemoShell {
 }
 
 export const shell: DemoShell = {
-    organization: { name: 'Constructora OR, SRL', initials: 'OR' },
+    organization: { name: 'Constructora Apólito, S.R.L.', initials: 'CA' },
     user: {
         name: 'Oliver Apólito',
         initials: 'OA',
-        email: 'oliver@constructoraor.com',
+        email: 'oliver@cubicapp.com',
     },
     notifications: 1,
     cartItems: 2,
@@ -1634,3 +1634,10 @@ export const perfilOrganizacion: PerfilOrganizacion = {
 };
 
 export const zonaHoraria = '(UTC−04:00) Santo Domingo';
+
+// ═══ Usuarios y Facturación: contadores de las pestañas ═══════════════════
+
+export const tabCounts = {
+    usuarios: 24,
+    invitaciones: 2,
+};

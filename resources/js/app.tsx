@@ -4,7 +4,9 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme } from '@/hooks/use-appearance';
 import AdminLayout from '@/layouts/admin/admin-layout';
 import AppLayout from '@/layouts/app-layout';
+import FacturacionLayout from '@/layouts/app/facturacion-layout';
 import ProjectLayout from '@/layouts/app/project-layout';
+import UsuariosLayout from '@/layouts/app/usuarios-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import PublicLayout from '@/layouts/public/public-layout';
 import SettingsLayout from '@/layouts/settings/layout';
@@ -27,6 +29,10 @@ void createInertiaApp({
                 return [AppLayout, SettingsLayout];
             case name.startsWith('proyectos/') && name !== 'proyectos/index':
                 return [AppLayout, ProjectLayout];
+            case name.startsWith('usuarios/'):
+                return [AppLayout, UsuariosLayout];
+            case name.startsWith('facturacion/'):
+                return [AppLayout, FacturacionLayout];
             default:
                 return AppLayout;
         }
