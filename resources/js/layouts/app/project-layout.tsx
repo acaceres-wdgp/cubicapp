@@ -26,7 +26,7 @@ export default function ProjectLayout({ children }: { children: ReactNode }) {
     return (
         <>
             <p className="text-sm text-gris">
-                <Link href="/proyectos">Proyectos</Link> › <span className="text-navy">{project.name}</span>
+                <Link href="/proyectos" className="text-enlace underline hover:text-enlace-hover">Proyectos</Link> › <span className="text-navy">{project.name}</span>
             </p>
 
             <div className="flex flex-wrap items-start gap-4 max-md:flex-col max-md:items-stretch">

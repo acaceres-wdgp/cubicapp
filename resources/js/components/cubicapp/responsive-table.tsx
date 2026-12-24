@@ -79,7 +79,7 @@ export function ResponsiveTable<T>({ columns, rows, rowKey, className, rowClassN
                 </table>
             </div>
 
-            <ul className="md:hidden">
+            <ul className="leading-[normal] md:hidden">
                 {rows.map((row, index) => (
                     <li key={rowKey(row, index)} className={cn('border-b border-borde px-1 py-3 last:border-b-0', rowClassName?.(row, index))}>
                         <div className="pb-1.5 text-[15px] [overflow-wrap:anywhere]">{first.render(row, index)}</div>
