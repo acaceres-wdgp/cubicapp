@@ -1,33 +1,45 @@
+import type { LucideIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { IconBox } from '@/components/cubicapp/icon-box';
 import { cn } from '@/lib/utils';
+
+export type StatTone = 'neutral' | 'orange' | 'green' | 'red' | 'blue';
+
+const toneText: Record<StatTone, string> = {
+    neutral: 'text-gris',
+    orange: 'text-naranja-texto',
+    green: 'text-exito',
+    red: 'text-error',
+    blue: 'text-info',
+};
 
 interface StatCardProps {
     label: string;
-    value: string;
-    subtitle?: string;
-    subtitleColor?: string;
-    progress?: { value: number; color: string };
+    value: ReactNode;
+    icon?: LucideIcon;
+    hint?: ReactNode;
+    hintTone?: StatTone;
+    /** Tarjeta navy destacada (la primera de cada fila de indicadores). */
+    highlight?: boolean;
     className?: string;
 }
 
-export function StatCard({ label, value, subtitle, subtitleColor, progress, className }: StatCardProps) {
+/** Indicador: ícono, etiqueta, cifra grande y una línea de contexto. */
+export function StatCard({ label, value, icon, hint, hintTone = 'neutral', highlight = false, className }: StatCardProps) {
     return (
-        <div className={cn('rounded-lg border border-borde bg-white p-4 shadow-card', className)}>
-            <span className="text-[13px] text-gris-tecnico">{label}</span>
-
-            <p className="tabular-nums mt-2 text-2xl font-semibold">{value}</p>
-
-            {subtitle && (
-                <p className={cn('mt-1 text-xs text-gris-tecnico', subtitleColor)}>{subtitle}</p>
+        <div
+            className={cn(
+                'card flex items-start gap-3.5 p-[18px] max-md:p-3.5',
+                highlight && 'border-navy bg-navy text-white',
+                className,
             )}
-
-            {progress && (
-                <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-hielo">
-                    <div
-                        className={cn('h-full rounded-full', progress.color)}
-                        style={{ width: `${progress.value}%` }}
-                    />
-                </div>
-            )}
+        >
+            {icon && <IconBox icon={icon} variant={highlight ? 'on-navy' : 'ice'} />}
+            <div className="min-w-0">
+                <p className={cn('text-[13px]', highlight ? 'text-claro-sobre-navy' : 'text-gris')}>{label}</p>
+                <p className="num mt-1 mb-0.5 text-[22px] font-semibold whitespace-nowrap max-md:text-xl">{value}</p>
+                {hint && <p className={cn('num text-xs', highlight ? 'text-claro-sobre-navy' : toneText[hintTone])}>{hint}</p>}
+            </div>
         </div>
     );
 }

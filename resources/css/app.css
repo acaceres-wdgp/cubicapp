@@ -171,3 +171,101 @@
 .tabular-nums {
     font-variant-numeric: tabular-nums;
 }
+
+/*
+ * Primitivas del diseño v3 (design/html). Mismos nombres que en el HTML de referencia
+ * para que cada pantalla se pueda comparar línea a línea.
+ */
+@layer components {
+    .num {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .card {
+        @apply rounded-lg border border-borde bg-white;
+    }
+
+    /* Botones: .btn + variante */
+    .btn {
+        @apply inline-flex h-[42px] cursor-pointer items-center gap-2 rounded-md px-4 text-sm font-semibold whitespace-nowrap no-underline transition-colors disabled:cursor-not-allowed;
+    }
+    .btn-primary {
+        @apply bg-navy text-white hover:bg-navy-hover hover:text-white;
+    }
+    .btn-orange {
+        @apply bg-naranja text-navy hover:text-navy hover:brightness-105;
+    }
+    .btn-outline {
+        @apply border border-borde bg-white text-navy hover:border-enlace hover:text-navy;
+    }
+    .btn-warning {
+        @apply border border-[#F5D27A] bg-alerta-fondo text-alerta-texto;
+    }
+    .btn-disabled {
+        @apply border border-borde bg-neutro-fondo text-deshabilitado;
+    }
+
+    /* Chip de filtro activo */
+    .chip {
+        @apply inline-flex h-8 items-center gap-1.5 rounded-[8px] bg-info-fondo px-2.5 text-[13px] font-medium whitespace-nowrap text-info;
+    }
+
+    /* Insignia de estado: .st + tono */
+    .st {
+        @apply inline-flex h-6 items-center rounded-sm px-[9px] text-xs font-semibold whitespace-nowrap;
+    }
+    .st-ok {
+        @apply bg-exito-fondo text-exito;
+    }
+    .st-rev {
+        @apply bg-alerta-fondo text-alerta-texto;
+    }
+    .st-info {
+        @apply bg-info-fondo text-info;
+    }
+    .st-err {
+        @apply bg-error-fondo text-error;
+    }
+    .st-neu {
+        @apply bg-neutro-fondo text-neutro;
+    }
+    .st-orange {
+        @apply bg-naranja-fondo text-naranja-texto;
+    }
+    .st-navy {
+        @apply bg-navy text-white;
+    }
+
+    /* Campo de formulario */
+    .fld {
+        @apply h-[42px] rounded-md border border-borde bg-white px-3 text-sm text-navy outline-none focus-visible:border-enlace focus-visible:ring-2 focus-visible:ring-enlace/20;
+    }
+
+    /* Botón de ícono cuadrado (acciones de tabla) */
+    .icon-btn {
+        @apply inline-flex size-[34px] cursor-pointer items-center justify-center rounded-[8px] border border-borde bg-white text-navy hover:border-enlace;
+    }
+
+    /* Botón de la barra superior y su contador */
+    .topbar-btn {
+        @apply relative inline-flex size-10 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-navy no-underline hover:bg-hielo hover:text-navy;
+    }
+    .count-badge {
+        @apply absolute top-1 right-[3px] flex h-4 min-w-4 items-center justify-center rounded-full bg-naranja px-[3px] text-[10px] leading-none font-bold text-navy;
+    }
+
+    /* Pestañas */
+    .tab {
+        @apply -mb-px inline-flex items-center gap-2 border-b-[3px] border-transparent px-1 py-3 text-[15px] font-semibold whitespace-nowrap text-gris no-underline hover:text-navy;
+    }
+    .tab-active {
+        @apply border-naranja text-navy;
+    }
+
+    .no-scrollbar {
+        scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+}

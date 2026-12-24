@@ -1,24 +1,26 @@
+import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
+export type StatusTone = 'ok' | 'rev' | 'info' | 'err' | 'neu' | 'orange' | 'navy';
+
+const toneClass: Record<StatusTone, string> = {
+    ok: 'st-ok',
+    rev: 'st-rev',
+    info: 'st-info',
+    err: 'st-err',
+    neu: 'st-neu',
+    orange: 'st-orange',
+    navy: 'st-navy',
+};
+
 interface StatusBadgeProps {
-    status: string;
-    children?: React.ReactNode;
+    tone: StatusTone;
+    children: ReactNode;
+    size?: 'sm' | 'md';
     className?: string;
 }
 
-const statusStyles: Record<string, string> = {
-    aprobada: 'bg-exito-fondo text-exito',
-    pagada: 'bg-exito-fondo text-exito',
-    'en conciliación': 'bg-alerta-fondo text-alerta-texto',
-    sometida: 'bg-[#E6F1FF] text-[#0052A3]',
-};
-
-export function StatusBadge({ status, children, className }: StatusBadgeProps) {
-    const colors = statusStyles[status] ?? 'bg-hielo text-gris-tecnico';
-
-    return (
-        <span className={cn('inline-block rounded-sm px-2 py-0.5 text-xs font-semibold', colors, className)}>
-            {children ?? status}
-        </span>
-    );
+/** Insignia de estado (`.st` en el diseño). `md` es la variante de 28 px junto a títulos. */
+export function StatusBadge({ tone, children, size = 'sm', className }: StatusBadgeProps) {
+    return <span className={cn('st', toneClass[tone], size === 'md' && 'h-7 text-[13px]', className)}>{children}</span>;
 }

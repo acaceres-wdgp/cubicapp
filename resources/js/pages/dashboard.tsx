@@ -1,9 +1,9 @@
 import { Head } from '@inertiajs/react';
 import { useState } from 'react';
 import { CreditsCard } from '@/components/cubicapp/credits-card';
-import { ResponsiveTable, type TableColumn } from '@/components/cubicapp/responsive-table';
-import { StatCard } from '@/components/cubicapp/stat-card';
-import { StatusBadge } from '@/components/cubicapp/status-badge';
+import { ResponsiveTable, type TableColumn } from '@/components/cubicapp/legacy/responsive-table';
+import { StatCard } from '@/components/cubicapp/legacy/stat-card';
+import { StatusBadge } from '@/components/cubicapp/legacy/status-badge';
 import PendingInvitationsModal from '@/components/pending-invitations-modal';
 import { dashboardStats, projects, type MockProject } from '@/data/mock';
 import { dashboard } from '@/routes';
