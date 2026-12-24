@@ -1,4 +1,12 @@
-import { ChevronDown, Eraser, Filter, Info, Search, X } from 'lucide-react';
+import {
+    Calendar,
+    ChevronDown,
+    Eraser,
+    Filter,
+    Info,
+    Search,
+    X,
+} from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { FilterChip } from '@/components/cubicapp/filter-chip';
 import {
@@ -22,13 +30,18 @@ import {
     SheetDescription,
     SheetTitle,
 } from '@/components/ui/sheet';
-import { generalFilters, parameterFilters, rangeFilters } from '@/data/demo';
+import {
+    generalFilters,
+    parameterFilters,
+    paymentDateFilter,
+} from '@/data/demo';
 
 // ─── Estado de los filtros (solo local) ─────────────────────────────────────
 
 export interface ProjectFilters {
     general: Record<string, string>;
-    ranges: Record<string, { min: string; max: string }>;
+    /** Fecha de pago de las certificaciones («Desde» y «Hasta»); vacío = sin filtro. */
+    paymentDate: { from: string; to: string };
     params: Record<string, string[]>;
 }
 
@@ -36,25 +49,16 @@ export const defaultProjectFilters: ProjectFilters = {
     general: Object.fromEntries(
         generalFilters.map((f) => [f.id, f.options[0]]),
     ),
-    ranges: Object.fromEntries(
-        rangeFilters.map((f) => [f.id, { min: f.min, max: f.max }]),
-    ),
+    paymentDate: { from: paymentDateFilter.from, to: paymentDateFilter.to },
     params: Object.fromEntries(parameterFilters.map((f) => [f.id, f.selected])),
 };
 
-const clearedProjectFilters: ProjectFilters = {
+export const clearedProjectFilters: ProjectFilters = {
     general: Object.fromEntries(
         generalFilters.map((f) => [f.id, f.options[0]]),
     ),
-    ranges: Object.fromEntries(
-        rangeFilters.map((f) => [f.id, { min: '', max: '' }]),
-    ),
+    paymentDate: { from: '', to: '' },
     params: Object.fromEntries(parameterFilters.map((f) => [f.id, []])),
-};
-
-const toNumber = (value: string) => {
-    const n = parseFloat(value.replace(',', '.'));
-    return Number.isFinite(n) ? n : null;
 };
 
 export interface ActiveFilter {
@@ -62,63 +66,70 @@ export interface ActiveFilter {
     clear: (filters: ProjectFilters) => ProjectFilters;
 }
 
-/** Chips de los filtros activos, en el orden del diseño: parámetros y luego rangos. */
-export function activeFilters(filters: ProjectFilters): ActiveFilter[] {
-    const result: ActiveFilter[] = [];
-
-    generalFilters.forEach((f) => {
+const generalSummary = (filters: ProjectFilters) =>
+    generalFilters.flatMap((f) => {
         const value = filters.general[f.id];
-        if (value && value !== f.options[0]) {
-            result.push({
-                label: `${f.label}: ${value}`,
-                clear: (s) => ({
-                    ...s,
-                    general: { ...s.general, [f.id]: f.options[0] },
-                }),
-            });
-        }
+        return value && value !== f.options[0]
+            ? [
+                  {
+                      label: `${f.label}: ${value}`,
+                      clear: (s: ProjectFilters) => ({
+                          ...s,
+                          general: { ...s.general, [f.id]: f.options[0] },
+                      }),
+                  },
+              ]
+            : [];
     });
 
-    parameterFilters.forEach((f) => {
-        (filters.params[f.id] ?? []).forEach((value) => {
-            result.push({
-                label: `${f.chipPrefix}: ${value}`,
-                clear: (s) => ({
-                    ...s,
-                    params: {
-                        ...s.params,
-                        [f.id]: (s.params[f.id] ?? []).filter(
-                            (v) => v !== value,
-                        ),
-                    },
-                }),
-            });
-        });
-    });
-
-    rangeFilters.forEach((f) => {
-        const range = filters.ranges[f.id];
-        const min = toNumber(range?.min ?? '');
-        const max = toNumber(range?.max ?? '');
-        const hasMin = min !== null && min > 0;
-        const hasMax = max !== null && max < 100;
-        if (!hasMin && !hasMax) return;
-        const text =
-            hasMin && hasMax
-                ? `${min}–${max} %`
-                : hasMin
-                  ? `≥ ${min} %`
-                  : `≤ ${max} %`;
-        result.push({
-            label: `${f.label} ${text}`,
-            clear: (s) => ({
+const paramSummary = (filters: ProjectFilters) =>
+    parameterFilters.flatMap((f) =>
+        (filters.params[f.id] ?? []).map((value) => ({
+            label: `${f.chipPrefix}: ${value}`,
+            clear: (s: ProjectFilters) => ({
                 ...s,
-                ranges: { ...s.ranges, [f.id]: { min: '', max: '' } },
+                params: {
+                    ...s.params,
+                    [f.id]: (s.params[f.id] ?? []).filter((v) => v !== value),
+                },
             }),
-        });
-    });
+        })),
+    );
 
-    return result;
+const dateChip = (edge: 'from' | 'to', value: string): ActiveFilter => ({
+    label: `${edge === 'from' ? 'Desde' : 'Hasta'}: ${value}`,
+    clear: (s) => ({ ...s, paymentDate: { ...s.paymentDate, [edge]: '' } }),
+});
+
+/** Chips de los filtros activos, en el orden del diseño: generales, parámetros y fechas de pago. */
+export function activeFilters(filters: ProjectFilters): ActiveFilter[] {
+    const { from, to } = filters.paymentDate;
+    return [
+        ...generalSummary(filters),
+        ...paramSummary(filters),
+        ...(from ? [dateChip('from', from)] : []),
+        ...(to ? [dateChip('to', to)] : []),
+    ];
+}
+
+/**
+ * Resumen de los filtros activos para la franja informativa de Proyectos
+ * («País: RD · Tipo: Edificación · Fecha de pago: 01 sep 2026 – 30 sep 2026»).
+ */
+export function filterSummary(filters: ProjectFilters): string[] {
+    const { from, to } = filters.paymentDate;
+    const dates =
+        from && to
+            ? [`${paymentDateFilter.label}: ${from} – ${to}`]
+            : [
+                  ...(from ? [dateChip('from', from).label] : []),
+                  ...(to ? [dateChip('to', to).label] : []),
+              ];
+    return [
+        ...generalSummary(filters).map((c) => c.label),
+        ...paramSummary(filters).map((c) => c.label),
+        ...dates,
+    ];
 }
 
 // ─── Piezas del panel ───────────────────────────────────────────────────────
@@ -170,28 +181,23 @@ const fieldButton =
 interface ProjectFiltersSheetProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
+    /** Los filtros se aplican al momento: cada cambio llama a `onChange`. */
     value: ProjectFilters;
-    onApply: (filters: ProjectFilters) => void;
+    onChange: (filters: ProjectFilters) => void;
 }
 
 /** Panel lateral «Filtros de proyectos» (05-proyectos-filtros). En móvil ocupa toda la pantalla. */
 export function ProjectFiltersSheet({
     open,
     onOpenChange,
-    value,
-    onApply,
+    value: filters,
+    onChange,
 }: ProjectFiltersSheetProps) {
-    const [draft, setDraft] = useState<ProjectFilters>(value);
     const [paramQuery, setParamQuery] = useState('');
+    const update = (change: (s: ProjectFilters) => ProjectFilters) =>
+        onChange(change(filters));
 
-    // Al abrir, el borrador parte de los filtros aplicados.
-    const [wasOpen, setWasOpen] = useState(open);
-    if (open !== wasOpen) {
-        setWasOpen(open);
-        if (open) setDraft(value);
-    }
-
-    const chips = activeFilters(draft);
+    const chips = activeFilters(filters);
     const visibleParams = parameterFilters.filter((f) =>
         f.label.toLowerCase().includes(paramQuery.trim().toLowerCase()),
     );
@@ -249,7 +255,7 @@ export function ProjectFiltersSheet({
                                         className={fieldButton}
                                     >
                                         <span className="truncate">
-                                            {draft.general[f.id]}
+                                            {filters.general[f.id]}
                                         </span>
                                         <ChevronDown
                                             className="size-4 flex-none"
@@ -262,9 +268,9 @@ export function ProjectFiltersSheet({
                                         className="min-w-(--radix-dropdown-menu-trigger-width) bg-white text-navy"
                                     >
                                         <DropdownMenuRadioGroup
-                                            value={draft.general[f.id]}
+                                            value={filters.general[f.id]}
                                             onValueChange={(v) =>
-                                                setDraft((s) => ({
+                                                update((s) => ({
                                                     ...s,
                                                     general: {
                                                         ...s.general,
@@ -288,43 +294,36 @@ export function ProjectFiltersSheet({
                         ))}
                     </FilterSection>
 
-                    <FilterSection title="Ejecución (rangos)" info>
-                        {rangeFilters.map((f) => (
-                            <div
-                                key={f.id}
-                                className="grid grid-cols-[110px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-2 text-sm"
-                            >
-                                <span>{f.label}</span>
-                                {(['min', 'max'] as const).map((edge) => (
-                                    <div
-                                        key={edge}
-                                        className="flex items-center gap-1.5"
+                    <FilterSection title="Pagos de certificaciones" info>
+                        <p className="text-sm">{paymentDateFilter.label}</p>
+                        <div className="flex flex-wrap gap-3">
+                            {(['from', 'to'] as const).map((edge) => (
+                                <div
+                                    key={edge}
+                                    className="flex min-w-0 flex-[1_1_160px] items-center gap-2"
+                                >
+                                    <label
+                                        htmlFor={`filtro-fecha-${edge}`}
+                                        className="flex-none text-sm"
                                     >
-                                        {edge === 'min' ? '≥' : '≤'}
-                                        <input
-                                            className="fld num w-full min-w-0 text-right"
-                                            value={
-                                                draft.ranges[f.id]?.[edge] ?? ''
-                                            }
-                                            aria-label={`${f.label} ${edge === 'min' ? 'mínima' : 'máxima'}`}
-                                            onChange={(e) =>
-                                                setDraft((s) => ({
-                                                    ...s,
-                                                    ranges: {
-                                                        ...s.ranges,
-                                                        [f.id]: {
-                                                            ...s.ranges[f.id],
-                                                            [edge]: e.target
-                                                                .value,
-                                                        },
-                                                    },
-                                                }))
-                                            }
+                                        {edge === 'from' ? 'Desde' : 'Hasta'}
+                                    </label>
+                                    {/* TODO(fase-2): selector de fecha */}
+                                    <button
+                                        type="button"
+                                        id={`filtro-fecha-${edge}`}
+                                        className="fld num flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 text-left"
+                                    >
+                                        {filters.paymentDate[edge]}
+                                        <Calendar
+                                            className="size-[18px] flex-none text-enlace"
+                                            strokeWidth={1.8}
+                                            aria-hidden="true"
                                         />
-                                    </div>
-                                ))}
-                            </div>
-                        ))}
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
                     </FilterSection>
 
                     <FilterSection title="Etiquetas / parámetros" info>
@@ -343,9 +342,9 @@ export function ProjectFiltersSheet({
                             />
                         </div>
                         {visibleParams.map((f) => {
-                            const selected = draft.params[f.id] ?? [];
+                            const selected = filters.params[f.id] ?? [];
                             const toggle = (option: string, checked: boolean) =>
-                                setDraft((s) => ({
+                                update((s) => ({
                                     ...s,
                                     params: {
                                         ...s.params,
@@ -396,7 +395,7 @@ export function ProjectFiltersSheet({
                                             >
                                                 <DropdownMenuItem
                                                     onSelect={() =>
-                                                        setDraft((s) => ({
+                                                        update((s) => ({
                                                             ...s,
                                                             params: {
                                                                 ...s.params,
@@ -465,7 +464,7 @@ export function ProjectFiltersSheet({
                                     key={chip.label}
                                     label={chip.label}
                                     onRemove={() =>
-                                        setDraft((s) => chip.clear(s))
+                                        update((s) => chip.clear(s))
                                     }
                                 />
                             ))}
@@ -474,11 +473,11 @@ export function ProjectFiltersSheet({
                 </div>
 
                 {/* Pie fijo */}
-                <div className="flex gap-2.5 border-t border-borde bg-white px-6 py-4">
+                <div className="flex items-center gap-3 border-t border-borde bg-white px-6 py-4">
                     <button
                         type="button"
-                        className="btn btn-outline flex-1 justify-center"
-                        onClick={() => setDraft(clearedProjectFilters)}
+                        className="btn btn-outline min-w-[180px] justify-center"
+                        onClick={() => onChange(clearedProjectFilters)}
                     >
                         <Eraser
                             className="size-[18px]"
@@ -487,16 +486,9 @@ export function ProjectFiltersSheet({
                         />
                         Limpiar filtros
                     </button>
-                    <button
-                        type="button"
-                        className="btn btn-primary flex-1 justify-center"
-                        onClick={() => {
-                            onApply(draft);
-                            onOpenChange(false);
-                        }}
-                    >
-                        Aplicar filtros
-                    </button>
+                    <span className="text-[13px] text-gris">
+                        Los filtros se aplican al momento.
+                    </span>
                 </div>
             </SheetContent>
         </Sheet>

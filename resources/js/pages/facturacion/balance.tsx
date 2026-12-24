@@ -1,12 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import {
-    ChevronDown,
-    CircleMinus,
-    CirclePlus,
-    Database,
-    ShoppingCart,
-} from 'lucide-react';
-import { PageTitle } from '@/components/cubicapp/page-title';
+import { ChevronDown, CircleMinus, CirclePlus } from 'lucide-react';
 import { ResponsiveTable } from '@/components/cubicapp/responsive-table';
 import type { Column } from '@/components/cubicapp/responsive-table';
 import {
@@ -17,7 +10,6 @@ import {
 } from '@/data/demo';
 import type { MovimientoBalance } from '@/data/demo';
 import { cn } from '@/lib/utils';
-import { carrito } from '@/routes';
 import proyectos from '@/routes/proyectos';
 
 const columnas: Column<MovimientoBalance>[] = [
@@ -98,62 +90,60 @@ function Filtro({ etiqueta, valor }: { etiqueta: string; valor: string }) {
     );
 }
 
-export default function Balance() {
+function Credito({
+    etiqueta,
+    valor,
+    tipo,
+}: {
+    etiqueta: string;
+    valor: string;
+    tipo: 'credito' | 'debito';
+}) {
+    const Icono = tipo === 'credito' ? CirclePlus : CircleMinus;
+
+    return (
+        <div className="card flex items-center gap-3.5 p-[22px] max-md:p-3.5">
+            <Icono
+                className={cn(
+                    'size-[30px] flex-none',
+                    tipo === 'credito' ? 'text-exito' : 'text-error',
+                )}
+                strokeWidth={1.8}
+                aria-hidden="true"
+            />
+            <div>
+                <p className="font-semibold">{etiqueta}</p>
+                <p className="num mt-1 text-2xl font-bold">{valor}</p>
+            </div>
+        </div>
+    );
+}
+
+export default function FacturacionBalance() {
     return (
         <>
-            <Head title="Balance" />
+            <Head title="Facturación · Balance" />
 
-            <PageTitle
-                icon={Database}
-                title="Balance"
-                subtitle="Saldo a favor y movimientos de tu cuenta en CubicApp."
-                actions={
-                    <Link
-                        href={carrito()}
-                        className="btn btn-orange max-md:basis-full! max-md:justify-start!"
-                    >
-                        <ShoppingCart
-                            className="size-[18px]"
-                            strokeWidth={1.8}
-                            aria-hidden="true"
-                        />
-                        Usar en el carrito
-                    </Link>
-                }
-            />
-
-            <div className="grid grid-cols-[2fr_1fr_1fr] gap-3.5 max-md:grid-cols-1 max-md:gap-2.5">
-                <div className="card border-navy bg-navy p-[22px] text-white max-md:p-3.5">
-                    <p className="text-claro-sobre-navy">Balance disponible</p>
+            <div className="grid grid-cols-[1.3fr_1fr_1fr] gap-3.5 max-md:grid-cols-1 max-md:gap-2.5">
+                <div className="card flex flex-col justify-center border-[#BFE3C9] bg-exito-fondo p-[22px] max-md:p-3.5">
+                    <p className="font-semibold">Balance disponible</p>
                     <p className="num mt-1.5 mb-1 font-display text-[34px] font-bold">
                         {resumenBalance.disponible}
                     </p>
-                    <p className="text-[13px] text-claro-sobre-navy">
+                    <p className="text-[13px] text-exito">
                         Se aplica al activar o renovar cualquier proyecto.
                     </p>
                 </div>
-                <div className="card p-[22px] max-md:p-3.5">
-                    <CirclePlus
-                        className="size-6 text-exito"
-                        strokeWidth={1.8}
-                        aria-hidden="true"
-                    />
-                    <p className="mt-2 text-gris">Saldo generado</p>
-                    <p className="num mt-1 text-2xl font-semibold">
-                        {resumenBalance.generado}
-                    </p>
-                </div>
-                <div className="card p-[22px] max-md:p-3.5">
-                    <CircleMinus
-                        className="size-6 text-error"
-                        strokeWidth={1.8}
-                        aria-hidden="true"
-                    />
-                    <p className="mt-2 text-gris">Saldo utilizado</p>
-                    <p className="num mt-1 text-2xl font-semibold">
-                        {resumenBalance.utilizado}
-                    </p>
-                </div>
+                <Credito
+                    etiqueta="Créditos sin usar"
+                    valor={resumenBalance.creditosSinUsar}
+                    tipo="credito"
+                />
+                <Credito
+                    etiqueta="Créditos utilizados"
+                    valor={resumenBalance.creditosUtilizados}
+                    tipo="debito"
+                />
             </div>
 
             <section className="card p-5">
@@ -171,6 +161,7 @@ export default function Balance() {
                     columns={columnas}
                     rows={movimientosBalance}
                     rowKey={(m) => m.id}
+                    minWidth={760}
                 />
                 <p className="mt-3 text-[13px] text-gris">
                     Mostrando 1–{movimientosBalance.length} de{' '}

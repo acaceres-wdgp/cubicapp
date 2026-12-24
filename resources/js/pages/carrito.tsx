@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head } from '@inertiajs/react';
 import {
     CalendarDays,
     CircleCheck,
@@ -6,6 +6,7 @@ import {
     Gift,
     Info,
     ShoppingCart,
+    Tag,
     Trash2,
     X,
 } from 'lucide-react';
@@ -18,15 +19,9 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import {
-    ahorroPorPeriodo,
-    balanceDisponible,
-    itemsCarrito,
-    periodos,
-} from '@/data/demo';
+import { ahorroPorPeriodo, itemsCarrito, periodos } from '@/data/demo';
 import type { ItemCarrito } from '@/data/demo';
 import { cn } from '@/lib/utils';
-import { balance } from '@/routes';
 
 const MESES = [
     'ene',
@@ -175,7 +170,6 @@ export default function Carrito() {
     const [seleccion, setSeleccion] = useState<Set<string>>(
         () => new Set(itemsCarrito.map((i) => i.id)),
     );
-    const [usarBalance, setUsarBalance] = useState(false);
     const [quitado, setQuitado] = useState<{
         item: ItemCarrito;
         indice: number;
@@ -190,11 +184,7 @@ export default function Carrito() {
     const ahorro = redondear(
         seleccionadas.reduce((suma, l) => suma + l.ahorro, 0),
     );
-    const subtotal = redondear(sinDescuento - ahorro);
-    const balanceAplicado = usarBalance
-        ? Math.min(balanceDisponible, subtotal)
-        : 0;
-    const total = redondear(subtotal - balanceAplicado);
+    const total = redondear(sinDescuento - ahorro);
     const todos = items.length > 0 && items.every((i) => seleccion.has(i.id));
 
     const cambiarPeriodo = (id: string, meses: number) =>
@@ -264,9 +254,9 @@ export default function Carrito() {
                     strokeWidth={1.8}
                     aria-hidden="true"
                 />
-                Selecciona los proyectos que deseas pagar. El total se actualiza
-                según tu selección y el período de suscripción. Mínimo 1
-                trimestre.
+                Puedes seleccionar los proyectos que deseas pagar. El total se
+                actualiza automáticamente según tu selección y el período de
+                suscripción.
             </div>
 
             <section className="card p-5">
@@ -276,9 +266,9 @@ export default function Carrito() {
 
                 {/* Escritorio: tabla */}
                 <div className="overflow-x-auto max-md:hidden">
-                    <table className="w-full border-collapse text-sm">
+                    <table className="w-full min-w-[1080px] border-collapse text-sm">
                         <thead>
-                            <tr className="[&>th]:bg-hielo [&>th]:px-3 [&>th]:py-[11px] [&>th]:text-left [&>th]:text-xs [&>th]:font-semibold [&>th]:whitespace-nowrap [&>th]:text-navy">
+                            <tr className="[&>th]:bg-hielo [&>th]:px-3 [&>th]:py-[11px] [&>th]:text-left [&>th]:align-bottom [&>th]:text-xs [&>th]:leading-tight [&>th]:font-semibold [&>th]:text-navy">
                                 <th className="w-7 rounded-tl-md">
                                     <input
                                         type="checkbox"
@@ -299,17 +289,34 @@ export default function Carrito() {
                                     />
                                 </th>
                                 <th>Proyecto</th>
-                                <th>Período</th>
-                                <th className="text-right!">Tarifa mensual</th>
+                                <th>Período (trimestres)</th>
                                 <th className="text-right!">
-                                    Subtotal sin descuento
+                                    Tarifa mensual (USD)
+                                </th>
+                                <th className="text-right!">
+                                    Subtotal sin descuento (USD)
                                 </th>
                                 <th className="text-right!">Descuento</th>
-                                <th className="text-right!">Ahorro</th>
-                                <th className="text-right!">Subtotal</th>
-                                <th>Nuevo vencimiento</th>
-                                <th className="rounded-tr-md">
-                                    <span className="sr-only">Acciones</span>
+                                <th className="text-right!">
+                                    Monto ahorrado (USD)
+                                </th>
+                                <th className="text-right!">Subtotal (USD)</th>
+                                <th>Nueva fecha de vencimiento</th>
+                                <th className="rounded-tr-md text-center!">
+                                    <span
+                                        title="El descuento depende del plazo de suscripción"
+                                        className="inline-flex"
+                                    >
+                                        <Info
+                                            className="size-[18px] text-enlace"
+                                            strokeWidth={1.8}
+                                            aria-hidden="true"
+                                        />
+                                        <span className="sr-only">
+                                            El descuento depende del plazo de
+                                            suscripción
+                                        </span>
+                                    </span>
                                 </th>
                             </tr>
                         </thead>
@@ -328,7 +335,7 @@ export default function Carrito() {
                                             onChange={() => alternar(linea.id)}
                                         />
                                     </td>
-                                    <td>
+                                    <td className="whitespace-nowrap">
                                         <b>{linea.proyecto}</b>
                                         <br />
                                         <span className="num text-[13px] text-gris">
@@ -344,7 +351,7 @@ export default function Carrito() {
                                             onChange={(meses) =>
                                                 cambiarPeriodo(linea.id, meses)
                                             }
-                                            className="w-[140px] text-center"
+                                            className="w-auto gap-2 whitespace-nowrap"
                                         />
                                     </td>
                                     <td className="num text-right whitespace-nowrap">
@@ -403,7 +410,7 @@ export default function Carrito() {
                             </p>
                             <div>
                                 <span className="text-[13px] text-gris">
-                                    Período
+                                    Período (trimestres)
                                 </span>
                                 <SelectorPeriodo
                                     item={linea}
@@ -414,7 +421,7 @@ export default function Carrito() {
                             </div>
                             <div>
                                 <span className="text-[13px] text-gris">
-                                    Tarifa mensual
+                                    Tarifa mensual (USD)
                                 </span>
                                 <span className="num">
                                     {usd(linea.tarifaMensual)}
@@ -422,7 +429,7 @@ export default function Carrito() {
                             </div>
                             <div>
                                 <span className="text-[13px] text-gris">
-                                    Subtotal sin descuento
+                                    Subtotal sin descuento (USD)
                                 </span>
                                 <span className="num">
                                     {usd(linea.sinDescuento)}
@@ -438,19 +445,21 @@ export default function Carrito() {
                             </div>
                             <div className="font-semibold text-exito">
                                 <span className="text-[13px] text-navy">
-                                    Ahorro
+                                    Monto ahorrado (USD)
                                 </span>
                                 <span className="num">{usd(linea.ahorro)}</span>
                             </div>
                             <div className="font-bold">
-                                <span className="text-[13px]">Subtotal</span>
+                                <span className="text-[13px]">
+                                    Subtotal (USD)
+                                </span>
                                 <span className="num">
                                     {usd(linea.subtotal)}
                                 </span>
                             </div>
                             <div>
                                 <span className="text-[13px] text-gris">
-                                    Nuevo vencimiento
+                                    Nueva fecha de vencimiento
                                 </span>
                                 <span className="num inline-flex items-center gap-1.5">
                                     <CalendarDays
@@ -470,94 +479,82 @@ export default function Carrito() {
                         </li>
                     ))}
                 </ul>
-            </section>
 
-            <div className="flex flex-wrap items-stretch gap-5 max-md:flex-col">
-                <div className="flex min-w-0 flex-[3_1_560px] flex-col gap-3.5 max-md:flex-none">
-                    <div className="card flex flex-wrap items-center gap-3.5 p-[18px]">
-                        <Gift
-                            className="size-[26px] text-naranja"
+                <div className="mt-3.5 flex flex-wrap items-stretch rounded-[12px] border border-hielo bg-superficie max-md:flex-col">
+                    <div className="flex flex-[1.3_1_240px] items-center gap-3 rounded-l-[12px] bg-exito-fondo px-[18px] py-4 font-semibold text-exito max-md:flex-none max-md:rounded-[12px_12px_0_0]">
+                        <Tag
+                            className="size-[26px] flex-none"
                             strokeWidth={1.8}
                             aria-hidden="true"
                         />
-                        <b className="flex-[0_0_170px] font-display">
-                            Ahorro por período de suscripción
-                        </b>
-                        <div className="flex flex-[1_1_360px] flex-wrap">
-                            {ahorroPorPeriodo.map((opcion) => (
-                                <div
-                                    key={opcion.titulo}
-                                    className="flex-[1_1_120px] border-l border-hielo p-1.5 text-center"
-                                >
-                                    <b>{opcion.titulo}</b>
-                                    <p className="text-[13px] text-gris">
-                                        {opcion.meses}
-                                    </p>
-                                    <span className="st st-ok mt-1.5">
-                                        {opcion.ahorro}
-                                    </span>
-                                </div>
-                            ))}
-                        </div>
+                        Ahorro aplicado según el plazo de suscripción.
                     </div>
-                    <label className="card flex cursor-pointer items-center gap-3 px-[18px] py-4">
-                        <input
-                            type="checkbox"
-                            className={casilla}
-                            checked={usarBalance}
-                            onChange={(e) => setUsarBalance(e.target.checked)}
-                        />
-                        <span className="flex-1">
-                            Aplicar balance disponible{' '}
-                            <b className="num">{usd(balanceDisponible)}</b>
-                        </span>
-                        <Link
-                            href={balance()}
-                            className="text-sm text-enlace underline hover:text-enlace-hover"
-                        >
-                            Ver balance
-                        </Link>
-                    </label>
-                </div>
-
-                <div className="card flex min-w-0 flex-[2_1_340px] flex-col gap-2.5 border-navy bg-navy p-[22px] text-white max-md:flex-none">
-                    <div className="num flex justify-between text-claro-sobre-navy">
-                        <span>Subtotal sin descuento</span>
-                        <span className="text-white">{usd(sinDescuento)}</span>
+                    <div className="num flex-[1_1_160px] border-l border-borde px-[18px] py-3.5 text-center max-md:flex-none">
+                        <p className="text-[13px] font-semibold text-gris">
+                            Subtotal sin descuento
+                        </p>
+                        <p className="mt-1 text-[22px] font-bold">
+                            {usd(sinDescuento)}
+                        </p>
                     </div>
-                    <div className="num flex justify-between text-claro-sobre-navy">
-                        <span>Ahorro por plazo</span>
-                        <span className="font-semibold text-[#7FD49B]">
-                            − {usd(ahorro)}
-                        </span>
-                    </div>
-                    {usarBalance && (
-                        <div className="num flex justify-between text-claro-sobre-navy">
-                            <span>Balance aplicado</span>
-                            <span className="font-semibold text-[#7FD49B]">
-                                − {usd(balanceAplicado)}
+                    <div className="num flex-[1_1_160px] border-l border-borde px-[18px] py-3.5 text-center max-md:flex-none">
+                        <p className="text-[13px] font-semibold text-exito">
+                            Ahorro total
+                        </p>
+                        <p className="mt-1">
+                            <span className="inline-block rounded-[8px] bg-exito-fondo px-2.5 py-0.5 text-[22px] font-bold text-exito">
+                                {usd(ahorro)}
                             </span>
-                        </div>
-                    )}
-                    <div className="num flex items-baseline justify-between border-t border-white/15 pt-3">
-                        <span className="font-semibold">Total a pagar</span>
-                        <span className="font-display text-[30px] font-bold">
-                            {usd(total)}
-                        </span>
+                        </p>
                     </div>
-                    {/* TODO(fase-2): iniciar el pago */}
-                    <a
-                        href="#"
-                        className="btn btn-orange mt-1 h-[50px] justify-center text-base"
-                    >
-                        <CreditCard
-                            className="size-5"
-                            strokeWidth={2}
-                            aria-hidden="true"
-                        />
-                        Proceder al pago
-                    </a>
+                    <div className="num flex-[1.2_1_200px] border-l border-borde px-[18px] py-3.5 text-center max-md:flex-none">
+                        <p className="text-[15px] font-bold">Total a pagar</p>
+                        <p className="mt-0.5 font-display text-[30px] font-bold text-enlace">
+                            {usd(total)}
+                        </p>
+                    </div>
                 </div>
+            </section>
+
+            <div className="flex flex-wrap items-center gap-5 max-md:flex-col max-md:items-stretch">
+                <div className="card flex min-w-0 flex-[3_1_640px] flex-wrap items-center gap-3.5 px-[18px] py-4 max-md:flex-none">
+                    <Gift
+                        className="size-7 flex-none text-enlace"
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                    />
+                    <b className="flex-[0_0_180px] font-display max-md:flex-[1_1_0]">
+                        Ahorro por período de suscripción
+                    </b>
+                    <div className="flex flex-[1_1_360px] flex-wrap">
+                        {ahorroPorPeriodo.map((opcion) => (
+                            <div
+                                key={opcion.titulo}
+                                className="flex-[1_1_120px] border-l border-hielo p-1.5 text-center"
+                            >
+                                <b>{opcion.titulo}</b>
+                                <p className="text-[13px] text-gris">
+                                    {opcion.meses}
+                                </p>
+                                <span className="st st-ok mt-1.5">
+                                    {opcion.ahorro}
+                                </span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+                {/* TODO(fase-2): iniciar el pago */}
+                <a
+                    href="#"
+                    className="btn btn-orange h-14 flex-[1_1_280px] justify-center text-[17px] max-md:flex-none"
+                >
+                    <CreditCard
+                        className="size-[22px]"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                    />
+                    Proceder al pago
+                </a>
             </div>
 
             {quitado && (

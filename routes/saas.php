@@ -26,7 +26,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     }
 
     Route::inertia('carrito', 'carrito')->name('carrito');
-    Route::inertia('balance', 'balance')->name('balance');
+    Route::inertia('usuarios', 'usuarios/index')->name('usuarios.index');
+    Route::inertia('usuarios/roles', 'usuarios/roles')->name('usuarios.roles');
+    Route::inertia('usuarios/invitaciones', 'usuarios/invitaciones')->name('usuarios.invitaciones');
+
+    Route::inertia('facturacion', 'facturacion/balance')->name('facturacion.balance');
+    Route::inertia('facturacion/historial', 'facturacion/historial')->name('facturacion.historial');
+    // The v3 balance page became the Balance tab of Facturación.
+    Route::redirect('balance', '/facturacion')->name('balance');
     Route::inertia('ayuda', 'ayuda')->name('ayuda');
     Route::inertia('ajustes', 'ajustes')->name('ajustes');
     Route::inertia('perfil', 'perfil')->name('perfil');

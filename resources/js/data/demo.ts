@@ -18,11 +18,11 @@ export interface DemoShell {
 }
 
 export const shell: DemoShell = {
-    organization: { name: 'Constructora OR, SRL', initials: 'OR' },
+    organization: { name: 'Constructora Apólito, S.R.L.', initials: 'CA' },
     user: {
         name: 'Oliver Apólito',
         initials: 'OA',
-        email: 'oliver@constructoraor.com',
+        email: 'oliver@cubicapp.com',
     },
     notifications: 1,
     cartItems: 2,
@@ -339,7 +339,7 @@ export const faqCategories: FaqCategory[] = [
 // ═══ Panel de control y proyectos ═══════════════════════════════════════════════
 
 // ---------------------------------------------------------------------------
-// Datos de ejemplo del panel de control y de la lista de proyectos (diseño v3).
+// Datos de ejemplo del panel de control y de la lista de proyectos (diseño v4).
 // Se fusionarán en demo.ts. TODO(fase-2): reemplazar por props de Inertia.
 // ---------------------------------------------------------------------------
 
@@ -355,30 +355,30 @@ export type DemoTone =
 // ─── Panel de control ───────────────────────────────────────────────────────
 
 export interface DemoPanelFilterSummary {
-    shown: number;
-    total: number;
-    /** Chips visibles en la barra de filtros. */
-    chips: string[];
-    /** Filtros activos que no caben en la barra («+1 filtro más»). */
-    hiddenCount: number;
+    /**
+     * Chips de filtros activos que se ven en la barra; el resto va en el
+     * desplegable «N filtros más». Los filtros activos salen del panel de filtros.
+     */
+    visibleChips: number;
+    /** Opciones del desplegable «Exportar». */
+    exportOptions: string[];
 }
 
 export const panelFilters: DemoPanelFilterSummary = {
-    shown: 5,
-    total: 11,
-    chips: ['País: RD', 'Tipo: Edificación', 'Ejec. física ≥ 70 %'],
-    hiddenCount: 1,
+    visibleChips: 2,
+    exportOptions: ['PDF', 'Excel'],
 };
 
 export type DemoKpiIcon = 'contract' | 'addendum' | 'total' | 'certified';
+
+/** Color de fondo del indicador: azul, verde, azul claro y naranja. */
+export type DemoKpiTone = 'blue' | 'green' | 'lightblue' | 'orange';
 
 export interface DemoKpi {
     icon: DemoKpiIcon;
     label: string;
     value: string;
-    hint: string;
-    hintTone: 'neutral' | 'orange' | 'green';
-    highlight?: boolean;
+    tone: DemoKpiTone;
 }
 
 export const panelKpis: DemoKpi[] = [
@@ -386,30 +386,25 @@ export const panelKpis: DemoKpi[] = [
         icon: 'contract',
         label: 'Monto contractual',
         value: '$ 52,850,000.00',
-        hint: 'Suma de 5 contratos',
-        hintTone: 'neutral',
-        highlight: true,
+        tone: 'blue',
     },
     {
         icon: 'addendum',
         label: 'Monto adendado',
         value: '$ 6,340,000.00',
-        hint: '12.0 % del contractual',
-        hintTone: 'orange',
+        tone: 'green',
     },
     {
         icon: 'total',
         label: 'Contratado + adendado',
         value: '$ 59,190,000.00',
-        hint: 'Base para el avance financiero',
-        hintTone: 'neutral',
+        tone: 'lightblue',
     },
     {
         icon: 'certified',
         label: 'Certificado',
         value: '$ 40,285,500.00',
-        hint: '68.1 % del contratado',
-        hintTone: 'green',
+        tone: 'orange',
     },
 ];
 
@@ -455,6 +450,8 @@ export interface DemoCertificationState {
     /** Porcentaje del total (0–100). */
     percent: number;
     color: string;
+    /** Color del porcentaje escrito sobre el segmento del donut. */
+    labelColor: string;
 }
 
 export interface DemoCertificationStates {
@@ -465,11 +462,42 @@ export interface DemoCertificationStates {
 export const certificationStates: DemoCertificationStates = {
     total: 47,
     states: [
-        { label: 'En preparación', percent: 40, color: '#0A84FF' },
-        { label: 'En revisión', percent: 15, color: '#F5A000' },
-        { label: 'Aprobadas', percent: 30, color: '#17692F' },
-        { label: 'Con observaciones', percent: 10, color: '#C62828' },
-        { label: 'Certificadas', percent: 5, color: '#0B2A5B' },
+        {
+            label: 'Sin iniciar',
+            percent: 0,
+            color: '#B8C2D1',
+            labelColor: '#0B2A5B',
+        },
+        {
+            label: 'En preparación',
+            percent: 40,
+            color: '#0A84FF',
+            labelColor: '#fff',
+        },
+        {
+            label: 'En revisión',
+            percent: 15,
+            color: '#F5A000',
+            labelColor: '#0B2A5B',
+        },
+        {
+            label: 'Con observaciones',
+            percent: 10,
+            color: '#C62828',
+            labelColor: '#fff',
+        },
+        {
+            label: 'Atendiendo observaciones',
+            percent: 5,
+            color: '#0B2A5B',
+            labelColor: '#fff',
+        },
+        {
+            label: 'Aprobadas',
+            percent: 30,
+            color: '#17692F',
+            labelColor: '#fff',
+        },
     ],
 };
 
@@ -478,7 +506,12 @@ export const panelProgress = {
     financial: 76.3,
 };
 
-export type DemoActivityKind = 'approved' | 'addendum' | 'invited' | 'review';
+export type DemoActivityKind =
+    | 'approved'
+    | 'addendum'
+    | 'invited'
+    | 'review'
+    | 'document';
 
 export interface DemoActivity {
     kind: DemoActivityKind;
@@ -511,6 +544,12 @@ export const recentActivity: DemoActivity[] = [
         title: 'Certificación N.º 6 en revisión',
         project: 'Hospital Municipal Moca',
         when: '29 nov, 4:20 p. m.',
+    },
+    {
+        kind: 'document',
+        title: 'Documento cargado al expediente',
+        project: 'Acueducto Línea Noroeste',
+        when: '28 nov, 9:05 a. m.',
     },
 ];
 
@@ -587,7 +626,7 @@ export const projectRows: DemoProjectRow[] = [
     {
         id: '1',
         name: 'Hospital Municipal Moca',
-        contractor: 'Constructora OR, SRL',
+        contractor: 'Constructora Apólito, S.R.L.',
         contractAmount: '$ 22,600,000.00',
         certified: '$ 15,130,000.00',
         physical: 81.2,
@@ -596,7 +635,7 @@ export const projectRows: DemoProjectRow[] = [
     {
         id: '1',
         name: 'Liceo Técnico La Vega',
-        contractor: 'Constructora OR, SRL',
+        contractor: 'Constructora Apólito, S.R.L.',
         contractAmount: '$ 9,640,000.00',
         certified: '$ 7,120,000.00',
         physical: 76.4,
@@ -614,7 +653,7 @@ export const projectRows: DemoProjectRow[] = [
     {
         id: '1',
         name: 'Escuela Básica Licey',
-        contractor: 'Constructora OR, SRL',
+        contractor: 'Constructora Apólito, S.R.L.',
         contractAmount: '$ 6,420,000.00',
         certified: '$ 4,880,000.00',
         physical: 72.3,
@@ -646,7 +685,7 @@ export const generalFilters: DemoSelectFilter[] = [
         label: 'Contratista',
         options: [
             'Todos',
-            'Constructora OR, SRL',
+            'Constructora Apólito, S.R.L.',
             'EdiCaribe, SRL',
             'Obras del Norte, SRL',
         ],
@@ -667,22 +706,20 @@ export const generalFilters: DemoSelectFilter[] = [
     },
 ];
 
-export interface DemoRangeFilter {
-    id: 'physical' | 'financial';
+export interface DemoPaymentDateFilter {
+    /** Etiqueta del campo y prefijo del resumen («Fecha de pago: … – …»). */
     label: string;
-    min: string;
-    max: string;
+    /** Fechas elegidas por defecto («Desde» y «Hasta»). */
+    from: string;
+    to: string;
 }
 
-export const rangeFilters: DemoRangeFilter[] = [
-    { id: 'physical', label: 'Ejec. física', min: '70.0 %', max: '100.0 %' },
-    {
-        id: 'financial',
-        label: 'Ejec. financiera',
-        min: '60.0 %',
-        max: '90.0 %',
-    },
-];
+/** Sección «Pagos de certificaciones» del panel de filtros. */
+export const paymentDateFilter: DemoPaymentDateFilter = {
+    label: 'Fecha de pago',
+    from: '01 sep 2026',
+    to: '30 sep 2026',
+};
 
 export interface DemoParameterFilter {
     id: string;
@@ -1202,7 +1239,7 @@ export const projectInfo: ProjectInfoField[] = [
 export interface PeriodoSuscripcion {
     /** Duración en meses. */
     meses: number;
-    /** Texto del selector, p. ej. «2 trimestres (6 meses)». */
+    /** Texto del selector, p. ej. «2 (6 meses)». */
     etiqueta: string;
     /** Descuento en porcentaje (0–100). */
     descuento: number;
@@ -1219,15 +1256,11 @@ export interface ItemCarrito {
     meses: number;
 }
 
-/**
- * Períodos de suscripción. El diseño muestra 2, 3 y 4 trimestres con 10, 15 y 20 % de ahorro
- * y advierte «Mínimo 1 trimestre» (1 trimestre, sin descuento).
- */
+/** Períodos de suscripción: 2, 3 y 4 trimestres con 10, 15 y 20 % de ahorro. */
 export const periodos: PeriodoSuscripcion[] = [
-    { meses: 3, etiqueta: '1 trimestre (3 meses)', descuento: 0 },
-    { meses: 6, etiqueta: '2 trimestres (6 meses)', descuento: 10 },
-    { meses: 9, etiqueta: '3 trimestres (9 meses)', descuento: 15 },
-    { meses: 12, etiqueta: '4 trimestres (12 meses)', descuento: 20 },
+    { meses: 6, etiqueta: '2 (6 meses)', descuento: 10 },
+    { meses: 9, etiqueta: '3 (9 meses)', descuento: 15 },
+    { meses: 12, etiqueta: '4 (12 meses)', descuento: 20 },
 ];
 
 /** Tarjeta «Ahorro por período de suscripción». */
@@ -1238,7 +1271,11 @@ export const ahorroPorPeriodo: {
 }[] = [
     { titulo: '2 trimestres', meses: '6 meses', ahorro: '10 % de ahorro' },
     { titulo: '3 trimestres', meses: '9 meses', ahorro: '15 % de ahorro' },
-    { titulo: '4 trimestres', meses: '12 meses', ahorro: '20 % de ahorro' },
+    {
+        titulo: '4 trimestres',
+        meses: '12 meses · 1 año',
+        ahorro: '20 % de ahorro',
+    },
 ];
 
 export const itemsCarrito: ItemCarrito[] = [
@@ -1258,21 +1295,18 @@ export const itemsCarrito: ItemCarrito[] = [
     },
 ];
 
-/** Balance a favor disponible, en USD. */
-export const balanceDisponible = 1200;
-
-/* ------------------------------------------------------------------ Balance */
+/* ------------------------------------------------- Facturación · Balance */
 
 export interface ResumenBalance {
     disponible: string;
-    generado: string;
-    utilizado: string;
+    creditosSinUsar: string;
+    creditosUtilizados: string;
 }
 
 export const resumenBalance: ResumenBalance = {
     disponible: 'USD 1,200.00',
-    generado: 'USD 2,400.00',
-    utilizado: 'USD 600.00',
+    creditosSinUsar: 'USD 2,000.00',
+    creditosUtilizados: 'USD 800.00',
 };
 
 export interface MovimientoBalance {
@@ -1345,16 +1379,16 @@ export const movimientosBalance: MovimientoBalance[] = [
     },
 ];
 
-export const totalMovimientos = 5;
+export const totalMovimientos = 8;
 
 /* -------------------------------------------------------------------- Ayuda */
 
 export const temasPopulares: string[] = [
     '¿Cómo importar un presupuesto desde Excel?',
     '¿Cómo registrar una cubicación?',
-    '¿Cómo gestionar modificaciones y adendas?',
+    '¿Cómo gestionar modificaciones?',
     '¿Cómo activar o reactivar un proyecto?',
-    '¿Cómo funciona el balance?',
+    '¿Cómo funciona la facturación?',
 ];
 
 export interface RecursoAyuda {
@@ -1393,7 +1427,7 @@ export type IconoAviso =
     | 'calendario'
     | 'circulo-x'
     | 'archivo'
-    | 'usuarios'
+    | 'apreton'
     | 'play'
     | 'ojo'
     | 'alerta'
@@ -1443,7 +1477,7 @@ export const gruposNotificaciones: GrupoNotificaciones[] = [
             {
                 id: 'por-vencer',
                 icono: 'calendario',
-                aviso: 'Suscripción próxima a vencer',
+                aviso: 'Suscripción de proyecto próxima a vencer',
                 descripcion:
                     'Aviso previo al vencimiento de la suscripción de un proyecto.',
                 plataforma: true,
@@ -1454,7 +1488,7 @@ export const gruposNotificaciones: GrupoNotificaciones[] = [
                 icono: 'circulo-x',
                 aviso: 'Suscripción vencida y proyecto suspendido',
                 descripcion:
-                    'Aviso cuando vence la suscripción y el proyecto queda en modo consulta.',
+                    'Aviso cuando vence la suscripción y el proyecto queda suspendido.',
                 plataforma: true,
                 correo: true,
                 obligatorio: true,
@@ -1471,7 +1505,7 @@ export const gruposNotificaciones: GrupoNotificaciones[] = [
     },
     {
         id: 'conciliacion',
-        icono: 'usuarios',
+        icono: 'apreton',
         titulo: 'Conciliación',
         avisos: [
             {
@@ -1495,9 +1529,9 @@ export const gruposNotificaciones: GrupoNotificaciones[] = [
             {
                 id: 'devuelta',
                 icono: 'alerta',
-                aviso: 'Devuelta con observaciones',
+                aviso: 'Relación valorada devuelta con observaciones',
                 descripcion:
-                    'Indica el número de veces, por ejemplo «Devuelta con observaciones (2.ª vez)».',
+                    'Aviso cuando se devuelve con observaciones, indicando el número de veces (por ejemplo, «Devuelta con observaciones (2.ª vez)»).',
                 plataforma: true,
                 correo: true,
             },
@@ -1506,8 +1540,8 @@ export const gruposNotificaciones: GrupoNotificaciones[] = [
                 icono: 'mensaje',
                 aviso: 'Atendiendo observaciones',
                 descripcion:
-                    'Aviso cuando se atienden las observaciones de una relación valorada.',
-                plataforma: false,
+                    'Aviso cuando se están atendiendo las observaciones de una relación valorada.',
+                plataforma: true,
                 correo: true,
             },
             {
@@ -1522,9 +1556,9 @@ export const gruposNotificaciones: GrupoNotificaciones[] = [
             {
                 id: 'metrado',
                 icono: 'tabla',
-                aviso: 'Edición de hoja de metrado tras aprobar',
+                aviso: 'Edición en la hoja de metrado de una partida, luego de aprobar',
                 descripcion:
-                    'Aviso al editar la hoja de metrado de una partida ya aprobada (vuelve a revisión).',
+                    'Aviso al editar la hoja de metrado de una partida ya aprobada; en ese caso se somete nuevamente a revisión.',
                 plataforma: true,
                 correo: true,
             },
@@ -1556,7 +1590,7 @@ export const gruposNotificaciones: GrupoNotificaciones[] = [
             {
                 id: 'presupuesto',
                 icono: 'lapiz',
-                aviso: 'Modificación del presupuesto',
+                aviso: 'Modificación en el presupuesto de una relación valorada',
                 descripcion:
                     'Aviso ante cambios en el presupuesto de una relación valorada.',
                 plataforma: true,
@@ -1572,10 +1606,10 @@ export const gruposNotificaciones: GrupoNotificaciones[] = [
             {
                 id: 'documento',
                 icono: 'subir',
-                aviso: 'Documento cargado en el proyecto',
+                aviso: 'Documento cargado en proyecto',
                 descripcion:
                     'Aviso al subir un documento al expediente del proyecto.',
-                plataforma: false,
+                plataforma: true,
                 correo: true,
             },
         ],
@@ -1589,7 +1623,8 @@ export const gruposNotificaciones: GrupoNotificaciones[] = [
                 id: 'novedades',
                 icono: 'megafono',
                 aviso: 'Novedades de CubicApp',
-                descripcion: 'Nuevas funciones, mejoras y actualizaciones.',
+                descripcion:
+                    'Avisos sobre nuevas funciones, mejoras y actualizaciones de la plataforma.',
                 plataforma: true,
                 correo: true,
             },
@@ -1618,19 +1653,441 @@ export const perfilUsuario: PerfilUsuario = {
     nombre: 'Oliver',
     apellido: 'Apólito',
     cargo: 'Ingeniero de proyectos',
-    correo: 'oliver@constructoraor.com',
+    correo: 'oliver@cubicapp.com',
 };
 
 export interface PerfilOrganizacion {
     nombre: string;
     siglas: string;
-    rnc: string;
 }
 
 export const perfilOrganizacion: PerfilOrganizacion = {
-    nombre: 'Constructora OR, SRL',
-    siglas: 'COR',
-    rnc: '[NÚMERO]',
+    nombre: 'Constructora Apólito, S.R.L.',
+    siglas: 'CA, S.R.L.',
 };
 
 export const zonaHoraria = '(UTC−04:00) Santo Domingo';
+
+// ═══ Usuarios y Facturación: contadores de las pestañas ═══════════════════
+
+export const tabCounts = {
+    usuarios: 24,
+    invitaciones: 2,
+};
+
+// ═══ Usuarios ═══════════════════════════════════════════════
+
+// Datos de ejemplo de Usuarios (13-usuarios, 14-usuarios-roles, 15-usuarios-invitaciones).
+// TODO(fase-2): reemplazar por datos reales del backend.
+
+export type DemoUserStatus = 'Activo' | 'Pendiente' | 'Inactivo';
+
+export interface DemoUserRole {
+    name: string;
+    tone: StatusTone;
+}
+
+export interface DemoUserRow {
+    id: string;
+    name: string;
+    initials: string;
+    /** Color del círculo del avatar (hex del diseño). */
+    avatarColor: string;
+    email: string;
+    role: DemoUserRole;
+    projects: string;
+    status: DemoUserStatus;
+    lastAccess: string;
+    selected?: boolean;
+}
+
+export interface DemoUserKpi {
+    label: string;
+    value: number;
+    icon?: 'ok' | 'pending' | 'inactive' | 'expired';
+}
+
+export const userStatusTone: Record<DemoUserStatus, StatusTone> = {
+    Activo: 'ok',
+    Pendiente: 'rev',
+    Inactivo: 'neu',
+};
+
+export const userKpis: DemoUserKpi[] = [
+    { label: 'Usuarios totales', value: 24 },
+    { label: 'Activos', value: 18, icon: 'ok' },
+    { label: 'Pendientes', value: 2, icon: 'pending' },
+    { label: 'Inactivos', value: 4, icon: 'inactive' },
+];
+
+export const userStatusOptions: DemoUserStatus[] = [
+    'Activo',
+    'Pendiente',
+    'Inactivo',
+];
+
+export const userRows: DemoUserRow[] = [
+    {
+        id: 'oa',
+        name: 'Oliver Apólito',
+        initials: 'OA',
+        avatarColor: '#0066CC',
+        email: 'oliver@cubicapp.com',
+        role: { name: 'Administrador', tone: 'navy' },
+        projects: 'Todos (11)',
+        status: 'Activo',
+        lastAccess: 'Hoy, 10:24 a. m.',
+        selected: true,
+    },
+    {
+        id: 'mr',
+        name: 'María Rodríguez',
+        initials: 'MR',
+        avatarColor: '#7A4FD0',
+        email: 'mrodriguez@cubicapp.com',
+        role: { name: 'Gestor de proyectos', tone: 'info' },
+        projects: '5 proyectos',
+        status: 'Activo',
+        lastAccess: 'Ayer, 4:18 p. m.',
+    },
+    {
+        id: 'jp',
+        name: 'José Pérez',
+        initials: 'JP',
+        avatarColor: '#0E8A7A',
+        email: 'jperez@cubicapp.com',
+        role: { name: 'Supervisor', tone: 'rev' },
+        projects: '3 proyectos',
+        status: 'Activo',
+        lastAccess: '29 nov, 9:07 a. m.',
+    },
+    {
+        id: 'as',
+        name: 'Ana Sánchez',
+        initials: 'AS',
+        avatarColor: '#C2410C',
+        email: 'asanchez@cubicapp.com',
+        role: { name: 'Colaborador', tone: 'ok' },
+        projects: '2 proyectos',
+        status: 'Pendiente',
+        lastAccess: '—',
+    },
+    {
+        id: 'cm',
+        name: 'Carlos Méndez',
+        initials: 'CM',
+        avatarColor: '#5B6575',
+        email: 'cmendez@cubicapp.com',
+        role: { name: 'Supervisor', tone: 'rev' },
+        projects: '2 proyectos',
+        status: 'Activo',
+        lastAccess: '27 nov, 2:15 p. m.',
+    },
+];
+
+export const userPagination = {
+    summary: 'Mostrando 1–5 de 24 usuarios · Datos de ejemplo',
+    pages: 5,
+};
+
+// ─── Roles y permisos ───────────────────────────────────────────────────────
+
+export interface DemoRole {
+    id: string;
+    name: string;
+    users: string;
+    system?: boolean;
+}
+
+/** Valor de una celda de la matriz: permitido, no permitido o no aplica. */
+export type DemoPermission = 'yes' | 'no' | 'na';
+
+export interface DemoPermissionGroup {
+    module: string;
+    rows: {
+        name: string;
+        values: [
+            DemoPermission,
+            DemoPermission,
+            DemoPermission,
+            DemoPermission,
+            DemoPermission,
+        ];
+    }[];
+}
+
+export interface DemoRoleDetail {
+    roleId: string;
+    initials: string;
+    avatarColor: string;
+    name: string;
+    badge: string;
+    description: string;
+    notice: string;
+    permissions: DemoPermissionGroup[];
+}
+
+export const rolesSummary = 'Plantillas de acceso · 24 usuarios en total.';
+
+export const roles: DemoRole[] = [
+    {
+        id: 'administrador',
+        name: 'Administrador',
+        users: '5 usuarios',
+        system: true,
+    },
+    { id: 'gestor', name: 'Gestor de proyectos', users: '6 usuarios' },
+    { id: 'supervisor', name: 'Supervisor', users: '4 usuarios' },
+    { id: 'colaborador', name: 'Colaborador', users: '7 usuarios' },
+    { id: 'lectura', name: 'Solo lectura', users: '2 usuarios' },
+];
+
+export const permissionColumns = [
+    'Ver',
+    'Crear',
+    'Editar',
+    'Eliminar',
+    'Administrar',
+] as const;
+
+/** El diseño solo muestra el detalle del Administrador. */
+export const adminRoleDetail: DemoRoleDetail = {
+    roleId: 'administrador',
+    initials: 'AD',
+    avatarColor: '#0066CC',
+    name: 'Administrador',
+    badge: 'Rol del sistema',
+    description:
+        'Acceso total a la organización y al panel de control. No editable.',
+    notice: 'Los permisos de este rol son fijos. Para personalizarlos, pulsa',
+    permissions: [
+        {
+            module: 'Gestión de usuarios',
+            rows: [
+                {
+                    name: 'Usuarios y directorio',
+                    values: ['yes', 'yes', 'yes', 'yes', 'yes'],
+                },
+                {
+                    name: 'Roles y permisos',
+                    values: ['yes', 'yes', 'yes', 'yes', 'yes'],
+                },
+                {
+                    name: 'Invitaciones pendientes',
+                    values: ['yes', 'yes', 'na', 'yes', 'yes'],
+                },
+            ],
+        },
+        {
+            module: 'Proyectos (cartera)',
+            rows: [
+                {
+                    name: 'Todos los proyectos de la empresa',
+                    values: ['yes', 'yes', 'yes', 'yes', 'yes'],
+                },
+            ],
+        },
+        {
+            module: 'Facturación y suscripciones',
+            rows: [
+                {
+                    name: 'Balance, compras y métodos de pago',
+                    values: ['yes', 'no', 'yes', 'no', 'yes'],
+                },
+            ],
+        },
+        {
+            module: 'Configuración de la organización',
+            rows: [
+                {
+                    name: 'Perfil de empresa, logo y catálogos',
+                    values: ['yes', 'yes', 'yes', 'yes', 'yes'],
+                },
+            ],
+        },
+    ],
+};
+
+// ─── Invitaciones ───────────────────────────────────────────────────────────
+
+export interface DemoInvitation {
+    id: string;
+    email: string;
+    name: string;
+    initials: string;
+    avatarColor: string;
+    role: DemoUserRole;
+    department: string;
+    /** El departamento se muestra como enlace (p. ej. «Varios (2)»). */
+    departmentIsLink?: boolean;
+    sentBy: string;
+    sentAt: string;
+    expires: string;
+    status: string;
+    statusTone: StatusTone;
+}
+
+export const invitationKpis: DemoUserKpi[] = [
+    { label: 'Pendientes', value: 2, icon: 'pending' },
+    { label: 'Aceptadas', value: 14, icon: 'ok' },
+    { label: 'Expiradas', value: 1, icon: 'expired' },
+];
+
+export const invitationFilters = {
+    status: 'Pendientes (2)',
+    department: 'Todos',
+};
+
+export const invitations: DemoInvitation[] = [
+    {
+        id: 'asanchez',
+        email: 'asanchez@cubicapp.com',
+        name: 'Ana Sánchez',
+        initials: 'AS',
+        avatarColor: '#C2410C',
+        role: { name: 'Colaborador', tone: 'ok' },
+        department: 'Viales',
+        sentBy: 'Oliver Apólito',
+        sentAt: 'Hoy, 9:15 a. m.',
+        expires: 'Expira en 6 días',
+        status: 'Pendiente',
+        statusTone: 'rev',
+    },
+    {
+        id: 'lramirez',
+        email: 'lramirez@cubicapp.com',
+        name: 'Luis Ramírez',
+        initials: 'LR',
+        avatarColor: '#5B6575',
+        role: { name: 'Supervisor', tone: 'rev' },
+        department: 'Varios (2)',
+        departmentIsLink: true,
+        sentBy: 'Oliver Apólito',
+        sentAt: 'Ayer, 3:40 p. m.',
+        expires: 'Expira en 5 días',
+        status: 'Pendiente',
+        statusTone: 'rev',
+    },
+];
+
+export const invitationsSummary =
+    'Mostrando 1–2 de 2 invitaciones pendientes · Datos de ejemplo';
+
+// ═══ Facturación: historial de compras ═══════════════════════════════════════════════
+
+/**
+ * Datos de ejemplo del área «facturación»: historial de compras.
+ * El resumen del balance, los movimientos y el carrito están en `demo.ts`.
+ * TODO(fase-2): reemplazar por datos reales del backend.
+ */
+
+/* ------------------------------------------------------- Historial de compras */
+
+export interface ResumenCompras {
+    totalComprado: string;
+    comprasCompletadas: number;
+    ahorroAcumulado: string;
+    /** Ahorro como porcentaje aproximado del total, p. ej. «≈ 8.6 %». */
+    ahorroPorcentaje: string;
+}
+
+export const resumenCompras: ResumenCompras = {
+    totalComprado: '$ 14,820.00',
+    comprasCompletadas: 12,
+    ahorroAcumulado: '$ 1,386.00',
+    ahorroPorcentaje: '≈ 8.6 %',
+};
+
+export const filtrosCompras = {
+    periodo: 'Últimos 12 meses',
+    estado: 'Todos',
+};
+
+/** Ícono del método de pago: tarjeta genérica, logotipo de Visa o de Mastercard. */
+export type MarcaPago = 'tarjeta' | 'visa' | 'mastercard';
+
+export type EstadoCompra = 'pagado' | 'pendiente' | 'reembolsado';
+
+export interface Compra {
+    id: string;
+    fecha: string;
+    orden: string;
+    detalle: string;
+    marca: MarcaPago;
+    metodo: string;
+    plazo: string;
+    total: string;
+    estado: EstadoCompra;
+}
+
+export const compras: Compra[] = [
+    {
+        id: 'ORD-2026-014',
+        fecha: '15 dic 2026',
+        orden: 'ORD-2026-014',
+        detalle: 'Lote 1 · Redes Sanitarias (6 m) + 1 más',
+        marca: 'tarjeta',
+        metodo: 'Visa ···· 4417',
+        plazo: 'Semestral',
+        total: '$ 2,880.00',
+        estado: 'pagado',
+    },
+    {
+        id: 'ORD-2026-013',
+        fecha: '10 sep 2026',
+        orden: 'ORD-2026-013',
+        detalle: 'Rehabilitación Camino Vecinal (3 m)',
+        marca: 'mastercard',
+        metodo: 'Mastercard ···· 0921',
+        plazo: 'Trimestral',
+        total: '$ 720.00',
+        estado: 'pagado',
+    },
+    {
+        id: 'ORD-2026-012',
+        fecha: '20 jun 2026',
+        orden: 'ORD-2026-012',
+        detalle: 'Acueducto Línea Noroeste (12 m)',
+        marca: 'visa',
+        metodo: 'Visa ···· 4417',
+        plazo: 'Anual',
+        total: '$ 4,320.00',
+        estado: 'pagado',
+    },
+    {
+        id: 'ORD-2026-011',
+        fecha: '18 abr 2026',
+        orden: 'ORD-2026-011',
+        detalle: 'Hospital Municipal Moca (3 m) + 2 más',
+        marca: 'tarjeta',
+        metodo: 'Balance + tarjeta',
+        plazo: 'Trimestral',
+        total: '$ 2,160.00',
+        estado: 'pendiente',
+    },
+    {
+        id: 'ORD-2026-010',
+        fecha: '28 feb 2026',
+        orden: 'ORD-2026-010',
+        detalle: 'Liceo Técnico La Vega (6 m)',
+        marca: 'visa',
+        metodo: 'Visa ···· 4417',
+        plazo: 'Semestral',
+        total: '$ 1,440.00',
+        estado: 'pagado',
+    },
+    {
+        id: 'ORD-2026-009',
+        fecha: '12 ene 2026',
+        orden: 'ORD-2026-009',
+        detalle: 'Puente Río Yaque (3 m)',
+        marca: 'mastercard',
+        metodo: 'Mastercard ···· 0921',
+        plazo: 'Trimestral',
+        total: '$ 720.00',
+        estado: 'reembolsado',
+    },
+];
+
+export const totalCompras = 12;
+export const paginasCompras = 2;

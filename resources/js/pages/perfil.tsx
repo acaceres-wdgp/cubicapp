@@ -8,6 +8,7 @@ import {
     Info,
     Lock,
     Pencil,
+    Trash2,
     Upload,
     UserRound,
 } from 'lucide-react';
@@ -65,7 +66,7 @@ function Campo({
     accion?: ReactNode;
 }) {
     return (
-        <div className="grid grid-cols-[104px_minmax(0,1fr)_auto] items-center gap-2.5 border-b border-hielo py-2.5">
+        <div className="grid grid-cols-[104px_minmax(0,1fr)_auto] items-center gap-2.5 border-b border-hielo py-2.5 leading-tight">
             <b className="text-sm">{etiqueta}</b>
             <span className="min-w-0 [overflow-wrap:anywhere]">{valor}</span>
             {accion}
@@ -135,27 +136,29 @@ export default function Perfil() {
                             Cambiar foto
                         </a>
                         <p className="mt-0.5 text-xs text-gris">
-                            JPG, PNG o SVG · máx. 2 MB
+                            JPG, PNG o SVG
+                            <br />
+                            Máx. 2 MB
                         </p>
                     </div>
                     <div className="min-w-0 flex-[1_1_280px] max-md:flex-none">
                         <Campo
-                            etiqueta="Nombre"
+                            etiqueta="Nombre:"
                             valor={perfilUsuario.nombre}
                             accion={<Editar campo="Nombre" />}
                         />
                         <Campo
-                            etiqueta="Apellido"
+                            etiqueta="Apellido:"
                             valor={perfilUsuario.apellido}
                             accion={<Editar campo="Apellido" />}
                         />
                         <Campo
-                            etiqueta="Cargo"
+                            etiqueta="Cargo:"
                             valor={perfilUsuario.cargo}
                             accion={<Editar campo="Cargo" />}
                         />
                         <Campo
-                            etiqueta="Correo"
+                            etiqueta="Correo:"
                             valor={perfilUsuario.correo}
                             accion={
                                 <span className="inline-flex gap-1">
@@ -207,23 +210,37 @@ export default function Perfil() {
                             Recomendado 400 × 200 px
                         </p>
                         {esAdmin && (
-                            // TODO(fase-2): subir el logo de la organización
-                            <a
-                                href="#"
-                                className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-enlace underline hover:text-enlace-hover"
-                            >
-                                <Upload
-                                    className="size-4"
-                                    strokeWidth={1.8}
-                                    aria-hidden="true"
-                                />
-                                Subir logo
-                            </a>
+                            <span className="mt-2 flex flex-col items-center gap-1.5">
+                                {/* TODO(fase-2): cambiar el logo de la organización */}
+                                <a
+                                    href="#"
+                                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-enlace underline hover:text-enlace-hover"
+                                >
+                                    <Upload
+                                        className="size-4"
+                                        strokeWidth={2}
+                                        aria-hidden="true"
+                                    />
+                                    Cambiar
+                                </a>
+                                {/* TODO(fase-2): quitar el logo de la organización */}
+                                <a
+                                    href="#"
+                                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-error underline hover:text-error"
+                                >
+                                    <Trash2
+                                        className="size-4"
+                                        strokeWidth={2}
+                                        aria-hidden="true"
+                                    />
+                                    Quitar logo
+                                </a>
+                            </span>
                         )}
                     </div>
                     <div className="min-w-0 flex-[1_1_240px] max-md:flex-none">
                         <Campo
-                            etiqueta="Organización"
+                            etiqueta="Organización:"
                             valor={perfilOrganizacion.nombre}
                             accion={
                                 esAdmin ? (
@@ -232,27 +249,21 @@ export default function Perfil() {
                             }
                         />
                         <Campo
-                            etiqueta="Siglas"
+                            etiqueta="Siglas:"
                             valor={perfilOrganizacion.siglas}
                             accion={
                                 esAdmin ? <Editar campo="Siglas" /> : undefined
                             }
                         />
-                        {esAdmin ? (
-                            <Campo
-                                etiqueta="RNC"
-                                valor={perfilOrganizacion.rnc}
-                                accion={<Editar campo="RNC" />}
-                            />
-                        ) : (
+                        {!esAdmin && (
                             <div className="mt-3.5 flex gap-2.5 rounded-md bg-info-fondo px-3.5 py-3 text-sm leading-[1.45] text-info">
                                 <Info
                                     className="mt-px size-[18px] flex-none"
                                     strokeWidth={1.8}
                                     aria-hidden="true"
                                 />
-                                Solo los administradores pueden editar los datos
-                                de la organización.
+                                La edición de los datos de la organización está
+                                disponible solo para administradores.
                             </div>
                         )}
                     </div>

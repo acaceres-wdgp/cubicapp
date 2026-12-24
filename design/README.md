@@ -1,4 +1,4 @@
-# CubicApp · Material de diseño (propuesta A, v3)
+# CubicApp · Material de diseño (propuesta A, v4)
 
 Este material es el diseño aprobado del sitio web público y de la plataforma de CubicApp. Úsalo como referencia para construir la interfaz en el starter kit de Laravel con React. Todo está en español.
 
@@ -7,7 +7,7 @@ Este material es el diseño aprobado del sitio web público y de la plataforma d
 | Carpeta | Qué contiene |
 | --- | --- |
 | `html/web/` | Las 5 páginas públicas en HTML autónomo. Son la **fuente de verdad** de textos, colores, tamaños, espaciados y estructura. |
-| `html/plataforma/` | Las 18 pantallas de la plataforma en HTML autónomo. |
+| `html/plataforma/` | Las 22 pantallas de la plataforma en HTML autónomo. |
 | `screens/escritorio/` | Capturas de página completa a 1440 px de ancho. |
 | `screens/movil/` | Capturas de página completa a 390 px de ancho, es decir, cómo debe verse en un teléfono. |
 | `assets/` | Logos, símbolo, favicon e íconos de la aplicación web. |
@@ -34,20 +34,21 @@ Los HTML los generó una herramienta de diseño, con estilos en línea. Son para
 | Archivo | Pantalla |
 | --- | --- |
 | `01-login`, `02-registro` | Acceso: iniciar sesión y crear cuenta |
-| `03-panel-de-control` | Panel de control |
+| `03-panel-de-control` | Panel de control. Se muestra con el menú del avatar abierto (Perfil y Cerrar sesión); por defecto va cerrado. |
 | `04-proyectos` | Lista de proyectos |
 | `05-proyectos-filtros` | Lista de proyectos con el panel de filtros abierto |
 | `06` a `11` `proyecto-*` | Pestañas del proyecto: Resumen, Certificaciones, Expediente, Organizaciones, Etiquetas e Información |
-| `12-carrito` | Carrito de renovación de suscripciones |
-| `13-balance` | Balance y movimientos |
-| `14-ayuda` | Ayuda |
-| `15-ajustes` | Ajustes: notificaciones y seguridad |
-| `16-perfil-usuario`, `17-perfil-administrador` | Mi perfil, en la vista de usuario y en la de administrador de la organización |
-| `18-admin-plataforma` | Admin de la plataforma. **Pendiente de actualizar:** todavía habla de créditos. |
+| `12-carrito` | Carrito para activar o renovar suscripciones |
+| `13-usuarios`, `14-usuarios-roles`, `15-usuarios-invitaciones` | Usuarios, con sus pestañas: usuarios, roles y permisos, e invitaciones |
+| `16-facturacion-balance`, `17-facturacion-historial` | Facturación, con sus pestañas: balance e historial de compras |
+| `18-ayuda` | Ayuda |
+| `19-ajustes` | Ajustes: notificaciones y seguridad |
+| `20-perfil-usuario`, `21-perfil-administrador` | Mi perfil, en la vista de usuario y en la de administrador de la organización |
+| `22-admin-plataforma` | Admin de la plataforma. **Pendiente de actualizar:** su modelo de cobro no es el vigente. |
 
 ## Modelo de cobro vigente
 
-No hay créditos. Cada proyecto paga una tarifa mensual en USD, desde USD 24 al mes, con un mínimo de 3 meses. Hay planes Básico y Premium. El usuario tiene un balance a favor que puede usar en el carrito.
+Cada proyecto paga una tarifa mensual en USD, desde USD 24 al mes, con un mínimo de 3 meses, y se compra por trimestres con descuento por plazo (10 %, 15 % y 20 %). Hay planes Básico y Premium. La organización tiene un balance a favor que se muestra en Facturación como «créditos sin usar» y «créditos utilizados».
 
 ## Datos
 

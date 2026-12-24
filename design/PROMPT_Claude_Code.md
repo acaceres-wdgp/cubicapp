@@ -1,4 +1,4 @@
-# Prompt para Claude Code · CubicApp, sitio web y plataforma (diseño v3)
+# Prompt para Claude Code · CubicApp, sitio web y plataforma (diseño v4)
 
 > **Antes de usarlo:** sube la carpeta `design/` a la raíz del repositorio en GitHub, en la rama principal o en la rama donde vaya a trabajar Claude Code. Después abre una sesión de Claude Code sobre ese repositorio y pega todo lo que está debajo de la línea.
 
@@ -21,13 +21,19 @@ Que el sitio web público y la plataforma queden **iguales al diseño aprobado**
 - **Botones y enlaces sin backend:** déjalos visibles, con `href="#"` o sin acción, y un comentario `// TODO(fase-2)`.
 - **Librerías:** no agregues ninguna nueva salvo las fuentes. Usa lo que trae el kit: shadcn/ui, `lucide-react` y Tailwind.
 
-## Si el repositorio ya tiene una fase anterior
+## Si el repositorio ya tiene una versión anterior
 
-Puede que ya exista una versión anterior de este diseño: landing con planes, dashboard con créditos, `proyectos/activar`.
+Puede que ya exista una versión anterior de este diseño. Revisa qué hay antes de empezar y actualízalo a esta versión, sin rehacer lo que ya coincide.
 
-- Reemplaza esas páginas por las de este diseño.
-- Elimina la página `proyectos/activar` y su ruta.
-- Quita del sitio y de la plataforma todo lo que hable de **créditos**. El modelo vigente es una tarifa mensual en USD por proyecto, desde USD 24 al mes con un mínimo de 3 meses, con planes Básico y Premium y un balance a favor.
+- **Fase 1** (landing con planes, dashboard con créditos, `proyectos/activar`): reemplaza esas páginas y elimina `proyectos/activar` y su ruta.
+- **Diseño v3** (con las páginas `balance` y ajustes de la v3 ya construidas), estos son los cambios de la v4:
+  - el menú lateral queda Panel de control, Proyectos, Usuarios, Facturación, Ayuda y Ajustes;
+  - `/balance` desaparece y pasa a ser la pestaña Balance de `/facturacion`; agrega un redirect de `/balance` a `/facturacion`;
+  - Usuarios y Facturación son pantallas nuevas;
+  - el avatar abre un menú con Perfil y Cerrar sesión;
+  - la organización de ejemplo es «Constructora Apólito, S.R.L.» (iniciales CA);
+  - cambian el Panel de control, el panel de filtros, el Carrito, Mi perfil, Ayuda y Ajustes: compáralos con su HTML y ajusta.
+- El modelo de cobro vigente es una tarifa mensual en USD por proyecto, desde USD 24 al mes con un mínimo de 3 meses, comprada por trimestres con descuento por plazo, con planes Básico y Premium. El saldo a favor se llama «créditos» solo dentro de Facturación, como en el diseño; no uses esa palabra en otras pantallas.
 - La excepción es `/admin`: si ya existe, no lo toques en esta fase.
 
 ## Material de referencia: carpeta `design/`
@@ -78,16 +84,21 @@ Las demás pantallas de autenticación del kit (recuperar contraseña, restablec
 | `06-proyecto-resumen` | Nueva: `proyectos/resumen` | `/proyectos/{id}`, que redirige a `/proyectos/{id}/resumen` |
 | `07` a `11` | Nuevas: `proyectos/certificaciones`, `expediente`, `organizaciones`, `etiquetas`, `informacion` | `/proyectos/{id}/<pestaña>` |
 | `12-carrito` | Nueva: `carrito` | `/carrito` |
-| `13-balance` | Nueva: `balance` | `/balance` |
-| `14-ayuda` | Nueva: `ayuda` | `/ayuda` |
-| `15-ajustes` | Nueva: `ajustes` | `/ajustes` |
-| `16` y `17` perfil | Nueva: `perfil` | `/perfil` |
+| `13-usuarios` | Nueva: `usuarios/index` | `/usuarios` |
+| `14-usuarios-roles` | Nueva: `usuarios/roles` | `/usuarios/roles` |
+| `15-usuarios-invitaciones` | Nueva: `usuarios/invitaciones` | `/usuarios/invitaciones` |
+| `16-facturacion-balance` | Nueva: `facturacion/balance` | `/facturacion` |
+| `17-facturacion-historial` | Nueva: `facturacion/historial` | `/facturacion/historial` |
+| `18-ayuda` | Nueva: `ayuda` | `/ayuda` |
+| `19-ajustes` | Nueva: `ajustes` | `/ajustes` |
+| `20` y `21` perfil | Nueva: `perfil` | `/perfil` |
 
+- **Usuarios y Facturación:** cada una comparte un layout con su título y su barra de pestañas, que son enlaces de Inertia, como en el proyecto.
 - **Pestañas del proyecto:** comparten un layout de proyecto (migas, título, insignia de estado, datos del contrato, botón naranja «Ir a Relación Valorada» y la barra de pestañas). Cada pestaña es un enlace de Inertia.
 - **Mi perfil:** las vistas de usuario y de administrador de la organización son la misma página. Muestra la de administrador con una variable `esAdmin` en los datos de ejemplo, con un `TODO(fase-2)` para leerla del rol real.
 - **Ajustes del kit:** conserva funcionando `settings/profile` y `settings/password`. Aplícales el nuevo estilo a través de los layouts y enlaza «Cambiar contraseña», en la sección Seguridad de `/ajustes`, a `settings/password`.
-- **Menú lateral:** «Usuarios» e «Historial de compras» todavía no tienen diseño. Déjalos con `href="#"` y `TODO(fase-2)`.
-- **Admin de la plataforma** (`18-admin-plataforma`): si `/admin` no existe, constrúyelo según el diseño con su propio layout y `// TODO(fase-2): middleware de rol superadmin`. Ese diseño todavía habla de créditos y se va a revisar; no inventes cambios.
+- **Cerrar sesión:** en el menú del avatar usa la acción de logout que ya trae el kit.
+- **Admin de la plataforma** (`22-admin-plataforma`): si `/admin` no existe, constrúyelo según el diseño con su propio layout y `// TODO(fase-2): middleware de rol superadmin`. Ese diseño se va a revisar; no inventes cambios.
 
 ## Sistema de diseño
 
@@ -152,23 +163,26 @@ Antes de las páginas, crea estos componentes reutilizables:
   - mitad derecha con la cuadrícula clara, el símbolo navy grande difuminado, la línea naranja entre las dos mitades y la tarjeta del formulario.
   - En móvil, la mitad navy se compacta arriba.
 - **`AppLayout`**, a partir del layout con barra lateral del kit:
-  - barra lateral navy con logo, selector de organización («Constructora OR, SRL»), menú y la tarjeta de suscripciones por vencer que lleva a `/carrito`;
-  - barra superior blanca con idioma, ayuda, notificaciones (contador), carrito (contador) y avatar, que lleva a `/perfil`.
+  - barra lateral navy con logo, selector de organización («Constructora Apólito, S.R.L.»), menú (Panel de control, Proyectos, Usuarios, Facturación, Ayuda y Ajustes) y la tarjeta de suscripciones por vencer que lleva a `/carrito`;
+  - barra superior blanca con idioma, ayuda, notificaciones (contador), carrito (contador) y avatar. El avatar abre un `DropdownMenu` con el nombre y el correo, «Perfil» (lleva a `/perfil`) y «Cerrar sesión». En `03-panel-de-control` se ve abierto; por defecto va cerrado.
   - **En móvil** hay una sola barra navy con logo, notificaciones, carrito, avatar y botón de menú, y la barra blanca se oculta.
 - **`PageTitle`**: ícono en un cuadro navy, título, subtítulo y acciones a la derecha. En móvil, las acciones bajan.
 - **`StatCard`**, **`StatusBadge`**, **`ProgressBar`**, **`FilterChip`** y **`SectionCard`**: tarjeta con encabezado y acciones. En móvil, las acciones van de dos en dos.
 - **`ResponsiveTable`**: en escritorio es una tabla normal con encabezado hielo. **En móvil cada fila se vuelve una tarjeta**: la primera celda es el título y cada celda siguiente es una fila «etiqueta · valor». Debe permitir ocultar columnas en móvil (en Certificaciones se ocultan las tres columnas de días) y celdas de texto que ocupen todo el ancho.
 - **`ProjectLayout`**: encabezado del proyecto y pestañas. En móvil, las pestañas se desplazan horizontalmente.
+- **`TabbedPage`**: título con ícono y barra de pestañas con subrayado naranja, para Usuarios y Facturación.
+- **`Pagination`**: botones numerados con anterior y siguiente, como en Usuarios e Historial de compras.
 
 ## Comportamiento en móvil (390 px)
 
 Compáralo siempre con `design/screens/movil/`.
 
-- **Indicadores:** van uno por fila.
+- **Indicadores:** van uno por fila, salvo los indicadores pequeños de Usuarios e Invitaciones, que van de dos en dos.
 - **Grillas de tarjetas:** pasan a una columna.
 - **Tablas:** se muestran como tarjetas (`ResponsiveTable`). No debe quedar desplazamiento horizontal en ninguna página, salvo la barra de pestañas del proyecto.
 - **Botones de estado en Proyectos:** se acomodan en filas de tres.
-- **Panel de filtros:** ocupa toda la pantalla, con «Limpiar filtros» y «Aplicar filtros» fijos abajo.
+- **Panel de filtros:** ocupa toda la pantalla, con «Limpiar filtros» fijo abajo.
+- **Matriz de permisos** (Roles y permisos): puede desplazarse en horizontal dentro de su tarjeta; es la otra excepción a la regla de no tener desplazamiento horizontal.
 - **Etiquetas:** el nombre del parámetro y los botones de editar y borrar van en una línea, y el selector de valor debajo, a todo el ancho.
 - **Información del proyecto:** el valor va debajo del nombre del campo.
 
@@ -184,26 +198,32 @@ Construye cada pantalla leyendo su HTML. Estos son los puntos que más importan:
   - videos y espacio de anuncios.
 - **Preguntas frecuentes:** 19 preguntas en un acordeón con buscador que filtra por texto. La primera aparece abierta.
 - **Panel de control:**
-  - barra de filtros con chips y «Filtrado: 5 de 11 proyectos»;
-  - 4 indicadores;
+  - barra de filtros: botón «Filtros», chips de filtros activos, «2 filtros más» desplegable, «Limpiar filtros» y, a la derecha, «Exportar» desplegable;
+  - 4 indicadores, cada uno con su color de fondo (azul, verde, azul claro y naranja) y el ícono a la derecha;
   - gráfico de certificación mensual y acumulada con dos ejes (SVG en línea, como en el diseño; si el kit ya trae el componente de gráficos de shadcn con Recharts puedes usarlo);
-  - donut del estado de las certificaciones;
-  - avance físico y financiero;
+  - donut con 6 estados y sus porcentajes sobre cada segmento;
+  - avance físico (verde) y financiero (naranja);
   - actividad reciente.
 - **Proyectos:** buscador, botones «Filtros (4)», «Nuevo proyecto» y «Exportar», árbol de departamentos, botones de estado con contadores, franja informativa y tabla.
+- **Panel de filtros:** secciones Generales, Pagos de certificaciones (fecha de pago desde y hasta) y Etiquetas / parámetros, con los filtros activos como chips. No hay botón «Aplicar»: los filtros se aplican al momento.
+- **Usuarios:** indicadores, «Invitar usuario» desplegable, buscador, filtros por estado y rol, selector de columnas, descarga, tabla con avatar, rol y estado, y paginación.
+- **Roles y permisos:** lista de roles a la izquierda y, a la derecha, el detalle del rol con la matriz de permisos (Ver, Crear, Editar, Eliminar, Administrar) agrupada por módulo. El Administrador es rol del sistema: Editar y Eliminar van deshabilitados y la matriz es de solo lectura.
+- **Invitaciones:** indicadores, filtros y tabla con Reenviar y Cancelar.
+- **Facturación:** Balance (balance disponible, créditos sin usar y utilizados, y movimientos) e Historial de compras (total comprado, compras completadas, ahorro por plazo y tabla con método de pago, estado y comprobante en PDF).
 - **Pestañas del proyecto:** copia los datos de ejemplo exactos de cada HTML. En Etiquetas, el desplegable de «Tipo de proyecto» muestra opciones bloqueadas por estar en uso.
-- **Carrito:** el período (3, 6 o 12 meses) cambia el descuento (10, 15 y 20 %) y recalcula subtotales, ahorro y total. También tiene la casilla de usar el balance y el aviso «Deshacer».
+- **Carrito:** el período se elige en trimestres (2, 3 o 4 trimestres, es decir 6, 9 o 12 meses) y cambia el descuento (10, 15 y 20 %); recalcula subtotales, ahorro y total. El resumen (subtotal sin descuento, ahorro total y total a pagar) va dentro de la tarjeta del carrito; debajo, la tarjeta de ahorro por período y el botón «Proceder al pago». Incluye el aviso «Deshacer».
+- **Mi perfil:** en la vista de usuario, los datos de la organización son de solo lectura, con el aviso de que solo los administradores pueden editarlos. En la de administrador aparecen los botones de editar y «Cambiar» y «Quitar logo».
 
 ## Forma de trabajo
 
-1. Trabaja en una rama nueva, `diseno-v3`, con un commit por etapa:
+1. Trabaja en una rama nueva, `diseno-v4`, con un commit por etapa:
    1. tokens, fuentes y marca;
    2. layouts y componentes base;
    3. sitio público;
    4. acceso;
    5. panel y proyectos;
    6. pestañas del proyecto;
-   7. carrito, balance, ayuda, ajustes y perfil;
+   7. carrito, usuarios, facturación, ayuda, ajustes y perfil;
    8. revisión en móvil.
 2. Al terminar cada etapa, ejecuta `npm run build`, `npm run types` y `npm run lint` (los scripts que tenga el kit) y corrige los errores.
 3. Si el entorno puede levantar la aplicación (`composer run dev` o `php artisan serve` con `npm run dev`), toma capturas a 1440 px y a 390 px con Playwright y compáralas con `design/screens/`. Corrige lo que difiera en textos, colores, espaciados o estructura. Si no puede, revisa contra el HTML de cada pantalla.

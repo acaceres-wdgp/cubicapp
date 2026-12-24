@@ -14,6 +14,7 @@ import {
     Eye,
     FilePlus,
     Folder,
+    Handshake,
     Layers,
     Lock,
     Mail,
@@ -27,7 +28,6 @@ import {
     Sun,
     Table2,
     Upload,
-    Users,
     X,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -47,7 +47,7 @@ const iconos: Record<IconoAviso, LucideIcon> = {
     calendario: Calendar,
     'circulo-x': CircleX,
     archivo: Archive,
-    usuarios: Users,
+    apreton: Handshake,
     play: CirclePlay,
     ojo: Eye,
     alerta: CircleAlert,
@@ -124,7 +124,7 @@ function OpcionSeguridad({
                 strokeWidth={1.8}
                 aria-hidden="true"
             />
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 leading-tight">
                 <b>{titulo}</b>
                 <p className="mt-0.5 text-[13px] text-gris">{texto}</p>
             </div>
@@ -190,7 +190,7 @@ export default function Ajustes() {
             <PageTitle
                 icon={Sun}
                 title="Ajustes"
-                subtitle="Notificaciones, seguridad y otras preferencias de tu cuenta."
+                subtitle="Configura las notificaciones, la seguridad y otras preferencias de tu cuenta."
             />
 
             <section className="card p-5">
@@ -205,10 +205,10 @@ export default function Ajustes() {
                             Notificaciones
                         </h2>
                         <p className="mt-0.5 text-sm text-gris">
-                            Elige qué avisos recibir y por qué canal.
+                            Elige qué avisos deseas recibir y por qué canal.
                         </p>
                     </div>
-                    <div className="flex flex-wrap gap-2 max-md:flex-col">
+                    <div className="flex flex-wrap gap-2 max-md:w-full max-md:[&>*]:flex-[1_1_calc(50%-4px)] max-md:[&>*:last-child:nth-child(odd)]:basis-full">
                         <button
                             type="button"
                             className="btn btn-outline justify-center"
@@ -243,38 +243,38 @@ export default function Ajustes() {
                                 strokeWidth={1.8}
                                 aria-hidden="true"
                             />
-                            Restablecer
+                            Restablecer predeterminadas
                         </button>
                     </div>
                 </div>
 
                 {/* Escritorio: tabla */}
                 <div className="overflow-x-auto max-md:hidden">
-                    <table className="w-full border-collapse text-sm">
+                    <table className="w-full border-collapse text-sm leading-tight">
                         <thead>
                             <tr className="[&>th]:bg-hielo [&>th]:px-3 [&>th]:py-[11px] [&>th]:text-xs [&>th]:font-semibold [&>th]:whitespace-nowrap [&>th]:text-navy">
                                 <th className="rounded-tl-md text-left">
                                     Aviso
                                 </th>
                                 <th className="text-left">Descripción</th>
-                                <th className="w-[144px] text-center">
+                                <th className="w-[164px] text-center">
                                     <span className="inline-flex items-center gap-1.5">
                                         <Bell
                                             className="size-4"
                                             strokeWidth={1.8}
                                             aria-hidden="true"
                                         />
-                                        Plataforma
+                                        En la plataforma
                                     </span>
                                 </th>
-                                <th className="w-[144px] rounded-tr-md text-center">
+                                <th className="w-[164px] rounded-tr-md text-center">
                                     <span className="inline-flex items-center gap-1.5">
                                         <Mail
                                             className="size-4"
                                             strokeWidth={1.8}
                                             aria-hidden="true"
                                         />
-                                        Correo
+                                        Por correo
                                     </span>
                                 </th>
                             </tr>
@@ -358,13 +358,13 @@ export default function Ajustes() {
                                     </p>
                                     <div className="flex items-center justify-between gap-3 py-1">
                                         <span className="text-[13px] text-gris">
-                                            Plataforma
+                                            En la plataforma
                                         </span>
                                         {interruptor(aviso, 'plataforma')}
                                     </div>
                                     <div className="flex items-center justify-between gap-3 py-1">
                                         <span className="text-[13px] text-gris">
-                                            Correo
+                                            Por correo
                                         </span>
                                         {interruptor(aviso, 'correo')}
                                     </div>
@@ -397,7 +397,7 @@ export default function Ajustes() {
                             Seguridad
                         </h2>
                         <p className="mt-0.5 text-sm text-gris">
-                            Acceso y protección de tu cuenta.
+                            Gestiona el acceso y la protección de tu cuenta.
                         </p>
                     </div>
                 </div>
