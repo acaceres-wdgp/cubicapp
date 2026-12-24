@@ -1,6 +1,17 @@
 import { Head, Link } from '@inertiajs/react';
 import type { LucideIcon } from 'lucide-react';
-import { ChevronDown, CircleAlert, CircleCheck, Database, Eraser, FileText, Filter, Layers, Upload, UserPlus } from 'lucide-react';
+import {
+    ChevronDown,
+    CircleAlert,
+    CircleCheck,
+    Database,
+    Eraser,
+    FileText,
+    Filter,
+    Layers,
+    Upload,
+    UserPlus,
+} from 'lucide-react';
 import { useState } from 'react';
 import { FilterChip } from '@/components/cubicapp/filter-chip';
 import { CertificationChart } from '@/components/cubicapp/panel/certification-chart';
@@ -17,7 +28,7 @@ import {
     recentActivity,
     type DemoActivityKind,
     type DemoKpiIcon,
-} from '@/data/demo-panel';
+} from '@/data/demo';
 import { dashboard } from '@/routes';
 import type { DashboardInvitation } from '@/types';
 
@@ -28,7 +39,10 @@ const kpiIcons: Record<DemoKpiIcon, LucideIcon> = {
     certified: CircleCheck,
 };
 
-const activityIcons: Record<DemoActivityKind, { icon: LucideIcon; className: string }> = {
+const activityIcons: Record<
+    DemoActivityKind,
+    { icon: LucideIcon; className: string }
+> = {
     approved: { icon: CircleCheck, className: 'text-exito' },
     addendum: { icon: FileText, className: 'text-enlace' },
     invited: { icon: UserPlus, className: 'text-enlace' },
@@ -42,7 +56,9 @@ type Props = {
 };
 
 export default function Dashboard({ pendingInvitations = [] }: Props) {
-    const [showInvitations, setShowInvitations] = useState(pendingInvitations.length > 0);
+    const [showInvitations, setShowInvitations] = useState(
+        pendingInvitations.length > 0,
+    );
     const [chips, setChips] = useState(panelFilters.chips);
 
     return (
@@ -57,8 +73,13 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
             {/* Título */}
             <div className="flex flex-wrap items-end gap-4 max-md:flex-col max-md:items-stretch">
                 <div className="flex-[1_1_auto] max-md:flex-none">
-                    <h1 className="font-display text-[30px] leading-tight font-bold max-md:text-2xl">Panel de control</h1>
-                    <p className="mt-0.5 text-gris">Visión consolidada de tu cartera de proyectos · Datos de ejemplo</p>
+                    <h1 className="font-display text-[30px] leading-tight font-bold max-md:text-2xl">
+                        Panel de control
+                    </h1>
+                    <p className="mt-0.5 text-gris">
+                        Visión consolidada de tu cartera de proyectos · Datos de
+                        ejemplo
+                    </p>
                 </div>
                 <span className="num text-sm text-gris">
                     Filtrado:{' '}
@@ -72,27 +93,58 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
             <div className="card flex flex-wrap items-center gap-2 p-2.5">
                 {/* TODO(fase-2): abrir el panel de filtros de proyectos desde el panel de control */}
                 <Link href="/proyectos" className="btn btn-primary">
-                    <Filter className="size-[18px]" strokeWidth={2} aria-hidden="true" />
+                    <Filter
+                        className="size-[18px]"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                    />
                     Filtros
                 </Link>
                 {chips.map((chip) => (
-                    <FilterChip key={chip} label={chip} onRemove={() => setChips((current) => current.filter((c) => c !== chip))} />
+                    <FilterChip
+                        key={chip}
+                        label={chip}
+                        onRemove={() =>
+                            setChips((current) =>
+                                current.filter((c) => c !== chip),
+                            )
+                        }
+                    />
                 ))}
                 {panelFilters.hiddenCount > 0 && (
                     // TODO(fase-2): mostrar los filtros restantes
-                    <button type="button" className="chip cursor-pointer border border-dashed border-icono-sobre-navy bg-white">
+                    <button
+                        type="button"
+                        className="chip cursor-pointer border border-dashed border-icono-sobre-navy bg-white"
+                    >
                         +{panelFilters.hiddenCount} filtro más
-                        <ChevronDown className="size-3.5" strokeWidth={2} aria-hidden="true" />
+                        <ChevronDown
+                            className="size-3.5"
+                            strokeWidth={2}
+                            aria-hidden="true"
+                        />
                     </button>
                 )}
                 <span className="flex-1" />
-                <button type="button" className="btn border-0 bg-transparent px-2 text-enlace hover:text-enlace-hover" onClick={() => setChips([])}>
-                    <Eraser className="size-[18px]" strokeWidth={1.8} aria-hidden="true" />
+                <button
+                    type="button"
+                    className="btn border-0 bg-transparent px-2 text-enlace hover:text-enlace-hover"
+                    onClick={() => setChips([])}
+                >
+                    <Eraser
+                        className="size-[18px]"
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                    />
                     Limpiar filtros
                 </button>
                 {/* TODO(fase-2): exportar */}
                 <button type="button" className="btn btn-outline">
-                    <Upload className="size-[18px]" strokeWidth={2} aria-hidden="true" />
+                    <Upload
+                        className="size-[18px]"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                    />
                     Exportar
                 </button>
             </div>
@@ -108,7 +160,9 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
                         hintTone={kpi.hintTone}
                         icon={kpiIcons[kpi.icon]}
                         highlight={kpi.highlight}
-                        className={kpi.highlight ? undefined : '[&>span]:text-enlace'}
+                        className={
+                            kpi.highlight ? undefined : '[&>span]:text-enlace'
+                        }
                     />
                 ))}
             </div>
@@ -117,7 +171,9 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
             <div className="flex flex-wrap gap-5 max-md:flex-col">
                 <section className="card min-w-0 flex-[3_1_600px] p-5 max-md:flex-none">
                     <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
-                        <h2 className="font-display text-lg font-medium">Certificación mensual y acumulada</h2>
+                        <h2 className="font-display text-lg font-medium">
+                            Certificación mensual y acumulada
+                        </h2>
                         <div className="flex gap-4 text-[13px] text-gris">
                             <span className="flex items-center gap-1.5">
                                 <span className="h-2.5 w-3 rounded-[2px] bg-azul-cubo" />
@@ -133,15 +189,27 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
                 </section>
 
                 <section className="card min-w-0 flex-[2_1_420px] p-5 max-md:flex-none">
-                    <h2 className="mb-3 font-display text-lg font-medium">Estado de certificaciones en curso</h2>
+                    <h2 className="mb-3 font-display text-lg font-medium">
+                        Estado de certificaciones en curso
+                    </h2>
                     <div className="flex flex-wrap items-center gap-5">
                         <CertificationDonut data={certificationStates} />
                         <ul className="flex-[1_1_180px] text-sm">
                             {certificationStates.states.map((state) => (
-                                <li key={state.label} className="flex items-center gap-2.5 border-b border-hielo py-[7px]">
-                                    <span className="size-3 flex-none rounded-[3px]" style={{ background: state.color }} />
-                                    <span className="flex-1">{state.label}</span>
-                                    <b className="num">{formatPercent(state.percent)}</b>
+                                <li
+                                    key={state.label}
+                                    className="flex items-center gap-2.5 border-b border-hielo py-[7px]"
+                                >
+                                    <span
+                                        className="size-3 flex-none rounded-[3px]"
+                                        style={{ background: state.color }}
+                                    />
+                                    <span className="flex-1">
+                                        {state.label}
+                                    </span>
+                                    <b className="num">
+                                        {formatPercent(state.percent)}
+                                    </b>
                                 </li>
                             ))}
                         </ul>
@@ -155,39 +223,76 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
                     <div>
                         <div className="flex items-baseline justify-between">
                             <span className="font-semibold">Avance físico</span>
-                            <span className="num font-display text-[26px] font-bold text-enlace-hover">{formatPercent(panelProgress.physical)}</span>
+                            <span className="num font-display text-[26px] font-bold text-enlace-hover">
+                                {formatPercent(panelProgress.physical)}
+                            </span>
                         </div>
-                        <ProgressBar value={panelProgress.physical} color="blue" className="mt-2" label="Avance físico" />
+                        <ProgressBar
+                            value={panelProgress.physical}
+                            color="blue"
+                            className="mt-2"
+                            label="Avance físico"
+                        />
                     </div>
                     <div>
                         <div className="flex items-baseline justify-between">
-                            <span className="font-semibold">Avance financiero</span>
-                            <span className="num font-display text-[26px] font-bold text-naranja-texto">{formatPercent(panelProgress.financial)}</span>
+                            <span className="font-semibold">
+                                Avance financiero
+                            </span>
+                            <span className="num font-display text-[26px] font-bold text-naranja-texto">
+                                {formatPercent(panelProgress.financial)}
+                            </span>
                         </div>
-                        <ProgressBar value={panelProgress.financial} color="orange" className="mt-2" label="Avance financiero" />
+                        <ProgressBar
+                            value={panelProgress.financial}
+                            color="orange"
+                            className="mt-2"
+                            label="Avance financiero"
+                        />
                     </div>
                 </section>
 
                 <section className="card min-w-0 flex-[3_1_600px] p-5 max-md:flex-none">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                         <h2 className="font-display text-lg font-medium">
-                            Actividad reciente <span className="font-sans text-sm font-normal text-gris">· todas las obras</span>
+                            Actividad reciente{' '}
+                            <span className="font-sans text-sm font-normal text-gris">
+                                · todas las obras
+                            </span>
                         </h2>
                         {/* TODO(fase-2): ver toda la actividad */}
-                        <a href="#" className="text-sm font-semibold text-enlace underline hover:text-enlace-hover">
+                        <a
+                            href="#"
+                            className="text-sm font-semibold text-enlace underline hover:text-enlace-hover"
+                        >
                             Ver todas ›
                         </a>
                     </div>
                     <ul>
                         {recentActivity.map((item) => {
-                            const { icon: Icon, className } = activityIcons[item.kind];
+                            const { icon: Icon, className } =
+                                activityIcons[item.kind];
                             return (
-                                <li key={item.title} className="flex items-center gap-3 border-b border-hielo py-[11px]">
-                                    <Icon className={`size-5 flex-none ${className}`} strokeWidth={1.8} aria-hidden="true" />
+                                <li
+                                    key={item.title}
+                                    className="flex items-center gap-3 border-b border-hielo py-[11px]"
+                                >
+                                    <Icon
+                                        className={`size-5 flex-none ${className}`}
+                                        strokeWidth={1.8}
+                                        aria-hidden="true"
+                                    />
                                     <div className="min-w-0 flex-1">
-                                        <b className="font-semibold">{item.title}</b> <span className="text-gris">· {item.project}</span>
+                                        <b className="font-semibold">
+                                            {item.title}
+                                        </b>{' '}
+                                        <span className="text-gris">
+                                            · {item.project}
+                                        </span>
                                     </div>
-                                    <span className="num text-[13px] whitespace-nowrap text-gris">{item.when}</span>
+                                    <span className="num text-[13px] whitespace-nowrap text-gris">
+                                        {item.when}
+                                    </span>
                                 </li>
                             );
                         })}

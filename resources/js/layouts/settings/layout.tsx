@@ -21,9 +21,16 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
 
     return (
         <>
-            <PageTitle title="Cuenta" subtitle="Datos de acceso, seguridad y equipos de tu cuenta." icon={UserCog} />
+            <PageTitle
+                title="Cuenta"
+                subtitle="Datos de acceso, seguridad y equipos de tu cuenta."
+                icon={UserCog}
+            />
 
-            <nav aria-label="Ajustes de la cuenta" className="no-scrollbar flex gap-[26px] overflow-x-auto overflow-y-hidden border-b border-borde">
+            <nav
+                aria-label="Ajustes de la cuenta"
+                className="no-scrollbar flex gap-[26px] overflow-x-auto overflow-y-hidden border-b border-borde"
+            >
                 {sidebarNavItems.map((item) => {
                     const active = isCurrentOrParentUrl(item.href);
 

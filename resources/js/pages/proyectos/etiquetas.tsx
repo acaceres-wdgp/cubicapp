@@ -2,10 +2,14 @@ import { Head } from '@inertiajs/react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { TabCard } from '@/components/cubicapp/proyecto/tab-card';
 import { TagSelect } from '@/components/cubicapp/proyecto/tag-select';
-import { projectTagOpenByDefault, projectTags } from '@/data/demo-proyecto';
+import { projectTagOpenByDefault, projectTags } from '@/data/demo';
 
 // TODO(fase-2): cargar los parámetros del proyecto `projectId`.
-export default function ProyectoEtiquetas({ projectId: _projectId }: { projectId: string }) {
+export default function ProyectoEtiquetas({
+    projectId: _projectId,
+}: {
+    projectId: string;
+}) {
     return (
         <>
             <Head title="Etiquetas del proyecto" />
@@ -17,7 +21,11 @@ export default function ProyectoEtiquetas({ projectId: _projectId }: { projectId
                 actions={
                     // TODO(fase-2): agregar parámetro
                     <button type="button" className="btn btn-primary">
-                        <Plus className="size-[18px]" strokeWidth={2} aria-hidden="true" />
+                        <Plus
+                            className="size-[18px]"
+                            strokeWidth={2}
+                            aria-hidden="true"
+                        />
                         Agregar parámetro
                     </button>
                 }
@@ -26,13 +34,19 @@ export default function ProyectoEtiquetas({ projectId: _projectId }: { projectId
                 <table className="w-full border-collapse text-sm max-md:block">
                     <thead className="max-md:hidden">
                         <tr>
-                            <th scope="col" className="rounded-tl-md bg-hielo px-3 py-[11px] text-left text-xs font-semibold whitespace-nowrap text-navy">
+                            <th
+                                scope="col"
+                                className="rounded-tl-md bg-hielo px-3 py-[11px] text-left text-xs font-semibold whitespace-nowrap text-navy"
+                            >
                                 Parámetro
                             </th>
                             <th scope="col" className="bg-hielo px-3 py-[11px]">
                                 <span className="sr-only">Acciones</span>
                             </th>
-                            <th scope="col" className="rounded-tr-md bg-hielo px-3 py-[11px] text-left text-xs font-semibold whitespace-nowrap text-navy">
+                            <th
+                                scope="col"
+                                className="rounded-tr-md bg-hielo px-3 py-[11px] text-left text-xs font-semibold whitespace-nowrap text-navy"
+                            >
                                 Valor
                             </th>
                         </tr>
@@ -49,16 +63,39 @@ export default function ProyectoEtiquetas({ projectId: _projectId }: { projectId
                                 <td className="w-[114px] border-b border-hielo p-3 align-middle max-md:w-auto max-md:border-0 max-md:p-0 max-md:py-1">
                                     <div className="flex gap-1.5">
                                         {/* TODO(fase-2): editar y eliminar el parámetro */}
-                                        <button type="button" className="icon-btn" aria-label={`Editar ${tag.name}`}>
-                                            <Pencil className="size-4 text-enlace" strokeWidth={1.8} aria-hidden="true" />
+                                        <button
+                                            type="button"
+                                            className="icon-btn"
+                                            aria-label={`Editar ${tag.name}`}
+                                        >
+                                            <Pencil
+                                                className="size-4 text-enlace"
+                                                strokeWidth={1.8}
+                                                aria-hidden="true"
+                                            />
                                         </button>
-                                        <button type="button" className="icon-btn" aria-label={`Eliminar ${tag.name}`}>
-                                            <Trash2 className="size-4 text-error" strokeWidth={1.8} aria-hidden="true" />
+                                        <button
+                                            type="button"
+                                            className="icon-btn"
+                                            aria-label={`Eliminar ${tag.name}`}
+                                        >
+                                            <Trash2
+                                                className="size-4 text-error"
+                                                strokeWidth={1.8}
+                                                aria-hidden="true"
+                                            />
                                         </button>
                                     </div>
                                 </td>
                                 <td className="relative w-[48%] border-b border-hielo p-3 align-middle max-md:col-span-2 max-md:block max-md:w-auto max-md:border-0 max-md:p-0 max-md:py-1">
-                                    <TagSelect label={tag.name} value={tag.value} options={tag.options} defaultOpen={tag.name === projectTagOpenByDefault} />
+                                    <TagSelect
+                                        label={tag.name}
+                                        value={tag.value}
+                                        options={tag.options}
+                                        defaultOpen={
+                                            tag.name === projectTagOpenByDefault
+                                        }
+                                    />
                                 </td>
                             </tr>
                         ))}

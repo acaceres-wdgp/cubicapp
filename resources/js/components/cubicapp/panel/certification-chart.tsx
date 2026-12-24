@@ -1,4 +1,4 @@
-import type { DemoCertificationChart } from '@/data/demo-panel';
+import type { DemoCertificationChart } from '@/data/demo';
 
 // Geometría del gráfico (igual que el SVG de design/html/plataforma/03-panel-de-control.html).
 const VIEW_W = 720;
@@ -49,14 +49,28 @@ export function CertificationChart({ data }: { data: DemoCertificationChart }) {
                     );
                 })}
                 {data.months.map((m, i) => (
-                    <text key={m.month} x={PLOT_LEFT + step * (i + 0.5)} y={248} textAnchor="middle">
+                    <text
+                        key={m.month}
+                        x={PLOT_LEFT + step * (i + 0.5)}
+                        y={248}
+                        textAnchor="middle"
+                    >
                         {m.month}
                     </text>
                 ))}
             </g>
             {ticks.map((i) => {
                 const y = PLOT_BOTTOM - (plotH / TICKS) * i;
-                return <line key={i} x1={PLOT_LEFT} x2={PLOT_RIGHT} y1={y} y2={y} stroke={i === 0 ? '#D9E0EA' : '#EAF1FA'} />;
+                return (
+                    <line
+                        key={i}
+                        x1={PLOT_LEFT}
+                        x2={PLOT_RIGHT}
+                        y1={y}
+                        y2={y}
+                        stroke={i === 0 ? '#D9E0EA' : '#EAF1FA'}
+                    />
+                );
             })}
             {data.months.map((m, i) => {
                 const y = yLeft(m.amount);
@@ -72,9 +86,22 @@ export function CertificationChart({ data }: { data: DemoCertificationChart }) {
                     />
                 );
             })}
-            <polyline points={points.map((p) => `${p.x},${p.y}`).join(' ')} fill="none" stroke="#0B2A5B" strokeWidth={2.5} />
+            <polyline
+                points={points.map((p) => `${p.x},${p.y}`).join(' ')}
+                fill="none"
+                stroke="#0B2A5B"
+                strokeWidth={2.5}
+            />
             {points.map((p, i) => (
-                <circle key={i} cx={p.x} cy={p.y} r={3.5} fill="#fff" stroke="#0B2A5B" strokeWidth={2} />
+                <circle
+                    key={i}
+                    cx={p.x}
+                    cy={p.y}
+                    r={3.5}
+                    fill="#fff"
+                    stroke="#0B2A5B"
+                    strokeWidth={2}
+                />
             ))}
         </svg>
     );

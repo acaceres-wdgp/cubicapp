@@ -12,7 +12,12 @@ export function FilterChip({ label, onRemove, className }: FilterChipProps) {
         <span className={cn('chip', className)}>
             {label}
             {onRemove && (
-                <button type="button" onClick={onRemove} aria-label={`Quitar filtro ${label}`} className="inline-flex cursor-pointer text-info">
+                <button
+                    type="button"
+                    onClick={onRemove}
+                    aria-label={`Quitar filtro ${label}`}
+                    className="inline-flex cursor-pointer text-info"
+                >
                     <X className="size-3.5" strokeWidth={2.2} />
                 </button>
             )}

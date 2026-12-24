@@ -23,9 +23,21 @@ const sizes = {
 };
 
 /** Cuadro de ícono del sitio público (en el diseño: svg con padding y fondo de color). */
-export function FeatureIcon({ icon: Icon, tone = 'navy', size = 'lg', className }: FeatureIconProps) {
+export function FeatureIcon({
+    icon: Icon,
+    tone = 'navy',
+    size = 'lg',
+    className,
+}: FeatureIconProps) {
     return (
-        <span className={cn('inline-flex shrink-0 items-center justify-center', tones[tone], sizes[size], className)}>
+        <span
+            className={cn(
+                'inline-flex shrink-0 items-center justify-center',
+                tones[tone],
+                sizes[size],
+                className,
+            )}
+        >
             <Icon strokeWidth={1.8} aria-hidden="true" />
         </span>
     );

@@ -1,7 +1,11 @@
 import { ChevronDown, Eraser, Filter, Info, Search, X } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { FilterChip } from '@/components/cubicapp/filter-chip';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import {
+    Collapsible,
+    CollapsibleContent,
+    CollapsibleTrigger,
+} from '@/components/ui/collapsible';
 import {
     DropdownMenu,
     DropdownMenuCheckboxItem,
@@ -11,8 +15,14 @@ import {
     DropdownMenuRadioItem,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
-import { generalFilters, parameterFilters, rangeFilters } from '@/data/demo-panel';
+import {
+    Sheet,
+    SheetClose,
+    SheetContent,
+    SheetDescription,
+    SheetTitle,
+} from '@/components/ui/sheet';
+import { generalFilters, parameterFilters, rangeFilters } from '@/data/demo';
 
 // ─── Estado de los filtros (solo local) ─────────────────────────────────────
 
@@ -23,14 +33,22 @@ export interface ProjectFilters {
 }
 
 export const defaultProjectFilters: ProjectFilters = {
-    general: Object.fromEntries(generalFilters.map((f) => [f.id, f.options[0]])),
-    ranges: Object.fromEntries(rangeFilters.map((f) => [f.id, { min: f.min, max: f.max }])),
+    general: Object.fromEntries(
+        generalFilters.map((f) => [f.id, f.options[0]]),
+    ),
+    ranges: Object.fromEntries(
+        rangeFilters.map((f) => [f.id, { min: f.min, max: f.max }]),
+    ),
     params: Object.fromEntries(parameterFilters.map((f) => [f.id, f.selected])),
 };
 
 const clearedProjectFilters: ProjectFilters = {
-    general: Object.fromEntries(generalFilters.map((f) => [f.id, f.options[0]])),
-    ranges: Object.fromEntries(rangeFilters.map((f) => [f.id, { min: '', max: '' }])),
+    general: Object.fromEntries(
+        generalFilters.map((f) => [f.id, f.options[0]]),
+    ),
+    ranges: Object.fromEntries(
+        rangeFilters.map((f) => [f.id, { min: '', max: '' }]),
+    ),
     params: Object.fromEntries(parameterFilters.map((f) => [f.id, []])),
 };
 
@@ -51,7 +69,13 @@ export function activeFilters(filters: ProjectFilters): ActiveFilter[] {
     generalFilters.forEach((f) => {
         const value = filters.general[f.id];
         if (value && value !== f.options[0]) {
-            result.push({ label: `${f.label}: ${value}`, clear: (s) => ({ ...s, general: { ...s.general, [f.id]: f.options[0] } }) });
+            result.push({
+                label: `${f.label}: ${value}`,
+                clear: (s) => ({
+                    ...s,
+                    general: { ...s.general, [f.id]: f.options[0] },
+                }),
+            });
         }
     });
 
@@ -59,7 +83,15 @@ export function activeFilters(filters: ProjectFilters): ActiveFilter[] {
         (filters.params[f.id] ?? []).forEach((value) => {
             result.push({
                 label: `${f.chipPrefix}: ${value}`,
-                clear: (s) => ({ ...s, params: { ...s.params, [f.id]: (s.params[f.id] ?? []).filter((v) => v !== value) } }),
+                clear: (s) => ({
+                    ...s,
+                    params: {
+                        ...s.params,
+                        [f.id]: (s.params[f.id] ?? []).filter(
+                            (v) => v !== value,
+                        ),
+                    },
+                }),
             });
         });
     });
@@ -71,8 +103,19 @@ export function activeFilters(filters: ProjectFilters): ActiveFilter[] {
         const hasMin = min !== null && min > 0;
         const hasMax = max !== null && max < 100;
         if (!hasMin && !hasMax) return;
-        const text = hasMin && hasMax ? `${min}–${max} %` : hasMin ? `≥ ${min} %` : `≤ ${max} %`;
-        result.push({ label: `${f.label} ${text}`, clear: (s) => ({ ...s, ranges: { ...s.ranges, [f.id]: { min: '', max: '' } } }) });
+        const text =
+            hasMin && hasMax
+                ? `${min}–${max} %`
+                : hasMin
+                  ? `≥ ${min} %`
+                  : `≤ ${max} %`;
+        result.push({
+            label: `${f.label} ${text}`,
+            clear: (s) => ({
+                ...s,
+                ranges: { ...s.ranges, [f.id]: { min: '', max: '' } },
+            }),
+        });
     });
 
     return result;
@@ -80,22 +123,47 @@ export function activeFilters(filters: ProjectFilters): ActiveFilter[] {
 
 // ─── Piezas del panel ───────────────────────────────────────────────────────
 
-function FilterSection({ title, info, children }: { title: string; info?: boolean; children: ReactNode }) {
+function FilterSection({
+    title,
+    info,
+    children,
+}: {
+    title: string;
+    info?: boolean;
+    children: ReactNode;
+}) {
     const [open, setOpen] = useState(true);
 
     return (
-        <Collapsible open={open} onOpenChange={setOpen} className="border-t border-hielo py-4">
+        <Collapsible
+            open={open}
+            onOpenChange={setOpen}
+            className="border-t border-hielo py-4"
+        >
             <CollapsibleTrigger className="flex cursor-pointer items-center gap-2 font-display text-base font-bold">
-                <ChevronDown className={`size-4 transition-transform ${open ? '' : '-rotate-90'}`} strokeWidth={2} aria-hidden="true" />
+                <ChevronDown
+                    className={`size-4 transition-transform ${open ? '' : '-rotate-90'}`}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                />
                 {title}
-                {info && <Info className="size-4 text-enlace" strokeWidth={1.8} aria-hidden="true" />}
+                {info && (
+                    <Info
+                        className="size-4 text-enlace"
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                    />
+                )}
             </CollapsibleTrigger>
-            <CollapsibleContent className="mt-3 flex flex-col gap-3">{children}</CollapsibleContent>
+            <CollapsibleContent className="mt-3 flex flex-col gap-3">
+                {children}
+            </CollapsibleContent>
         </Collapsible>
     );
 }
 
-const fieldButton = 'fld flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 text-left';
+const fieldButton =
+    'fld flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 text-left';
 
 // ─── Panel ──────────────────────────────────────────────────────────────────
 
@@ -107,7 +175,12 @@ interface ProjectFiltersSheetProps {
 }
 
 /** Panel lateral «Filtros de proyectos» (05-proyectos-filtros). En móvil ocupa toda la pantalla. */
-export function ProjectFiltersSheet({ open, onOpenChange, value, onApply }: ProjectFiltersSheetProps) {
+export function ProjectFiltersSheet({
+    open,
+    onOpenChange,
+    value,
+    onApply,
+}: ProjectFiltersSheetProps) {
     const [draft, setDraft] = useState<ProjectFilters>(value);
     const [paramQuery, setParamQuery] = useState('');
 
@@ -119,23 +192,40 @@ export function ProjectFiltersSheet({ open, onOpenChange, value, onApply }: Proj
     }
 
     const chips = activeFilters(draft);
-    const visibleParams = parameterFilters.filter((f) => f.label.toLowerCase().includes(paramQuery.trim().toLowerCase()));
+    const visibleParams = parameterFilters.filter((f) =>
+        f.label.toLowerCase().includes(paramQuery.trim().toLowerCase()),
+    );
 
     return (
         <Sheet open={open} onOpenChange={onOpenChange}>
             <SheetContent
                 side="right"
-                className="w-[460px] max-w-full gap-0 border-l-0 bg-white text-navy shadow-[-12px_0_32px_rgba(11,42,91,0.2)] sm:max-w-[460px] max-md:w-full [&>button:last-child]:hidden [[data-slot=sheet-overlay]:has(+&)]:bg-navy/45"
+                className="w-[460px] max-w-full gap-0 border-l-0 bg-white text-navy shadow-[-12px_0_32px_rgba(11,42,91,0.2)] max-md:w-full sm:max-w-[460px] [&>button:last-child]:hidden [[data-slot=sheet-overlay]:has(+&)]:bg-navy/45"
             >
                 {/* Encabezado */}
                 <div className="flex items-start gap-3 px-6 pt-[22px] pb-3.5">
-                    <Filter className="size-[26px] flex-none text-enlace" strokeWidth={1.8} aria-hidden="true" />
+                    <Filter
+                        className="size-[26px] flex-none text-enlace"
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                    />
                     <div className="min-w-0 flex-1">
-                        <SheetTitle className="font-display text-[22px] leading-tight font-bold text-navy">Filtros de proyectos</SheetTitle>
-                        <SheetDescription className="mt-0.5 text-sm text-gris">Selecciona los criterios para filtrar los proyectos.</SheetDescription>
+                        <SheetTitle className="font-display text-[22px] leading-tight font-bold text-navy">
+                            Filtros de proyectos
+                        </SheetTitle>
+                        <SheetDescription className="mt-0.5 text-sm text-gris">
+                            Selecciona los criterios para filtrar los proyectos.
+                        </SheetDescription>
                     </div>
-                    <SheetClose className="icon-btn" aria-label="Cerrar filtros">
-                        <X className="size-[18px]" strokeWidth={2} aria-hidden="true" />
+                    <SheetClose
+                        className="icon-btn"
+                        aria-label="Cerrar filtros"
+                    >
+                        <X
+                            className="size-[18px]"
+                            strokeWidth={2}
+                            aria-hidden="true"
+                        />
                     </SheetClose>
                 </div>
 
@@ -143,22 +233,51 @@ export function ProjectFiltersSheet({ open, onOpenChange, value, onApply }: Proj
                 <div className="flex-1 overflow-y-auto px-6">
                     <FilterSection title="Generales">
                         {generalFilters.map((f) => (
-                            <div key={f.id} className="grid grid-cols-[150px_minmax(0,1fr)] items-center gap-3">
-                                <label htmlFor={`filtro-${f.id}`} className="text-sm">
+                            <div
+                                key={f.id}
+                                className="grid grid-cols-[150px_minmax(0,1fr)] items-center gap-3"
+                            >
+                                <label
+                                    htmlFor={`filtro-${f.id}`}
+                                    className="text-sm"
+                                >
                                     {f.label}
                                 </label>
                                 <DropdownMenu modal={false}>
-                                    <DropdownMenuTrigger id={`filtro-${f.id}`} className={fieldButton}>
-                                        <span className="truncate">{draft.general[f.id]}</span>
-                                        <ChevronDown className="size-4 flex-none" strokeWidth={2} aria-hidden="true" />
+                                    <DropdownMenuTrigger
+                                        id={`filtro-${f.id}`}
+                                        className={fieldButton}
+                                    >
+                                        <span className="truncate">
+                                            {draft.general[f.id]}
+                                        </span>
+                                        <ChevronDown
+                                            className="size-4 flex-none"
+                                            strokeWidth={2}
+                                            aria-hidden="true"
+                                        />
                                     </DropdownMenuTrigger>
-                                    <DropdownMenuContent align="end" className="min-w-(--radix-dropdown-menu-trigger-width) bg-white text-navy">
+                                    <DropdownMenuContent
+                                        align="end"
+                                        className="min-w-(--radix-dropdown-menu-trigger-width) bg-white text-navy"
+                                    >
                                         <DropdownMenuRadioGroup
                                             value={draft.general[f.id]}
-                                            onValueChange={(v) => setDraft((s) => ({ ...s, general: { ...s.general, [f.id]: v } }))}
+                                            onValueChange={(v) =>
+                                                setDraft((s) => ({
+                                                    ...s,
+                                                    general: {
+                                                        ...s.general,
+                                                        [f.id]: v,
+                                                    },
+                                                }))
+                                            }
                                         >
                                             {f.options.map((option) => (
-                                                <DropdownMenuRadioItem key={option} value={option}>
+                                                <DropdownMenuRadioItem
+                                                    key={option}
+                                                    value={option}
+                                                >
                                                     {option}
                                                 </DropdownMenuRadioItem>
                                             ))}
@@ -171,19 +290,34 @@ export function ProjectFiltersSheet({ open, onOpenChange, value, onApply }: Proj
 
                     <FilterSection title="Ejecución (rangos)" info>
                         {rangeFilters.map((f) => (
-                            <div key={f.id} className="grid grid-cols-[110px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-2 text-sm">
+                            <div
+                                key={f.id}
+                                className="grid grid-cols-[110px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-2 text-sm"
+                            >
                                 <span>{f.label}</span>
                                 {(['min', 'max'] as const).map((edge) => (
-                                    <div key={edge} className="flex items-center gap-1.5">
+                                    <div
+                                        key={edge}
+                                        className="flex items-center gap-1.5"
+                                    >
                                         {edge === 'min' ? '≥' : '≤'}
                                         <input
                                             className="fld num w-full min-w-0 text-right"
-                                            value={draft.ranges[f.id]?.[edge] ?? ''}
+                                            value={
+                                                draft.ranges[f.id]?.[edge] ?? ''
+                                            }
                                             aria-label={`${f.label} ${edge === 'min' ? 'mínima' : 'máxima'}`}
                                             onChange={(e) =>
                                                 setDraft((s) => ({
                                                     ...s,
-                                                    ranges: { ...s.ranges, [f.id]: { ...s.ranges[f.id], [edge]: e.target.value } },
+                                                    ranges: {
+                                                        ...s.ranges,
+                                                        [f.id]: {
+                                                            ...s.ranges[f.id],
+                                                            [edge]: e.target
+                                                                .value,
+                                                        },
+                                                    },
                                                 }))
                                             }
                                         />
@@ -195,7 +329,11 @@ export function ProjectFiltersSheet({ open, onOpenChange, value, onApply }: Proj
 
                     <FilterSection title="Etiquetas / parámetros" info>
                         <div className="relative">
-                            <Search className="pointer-events-none absolute top-3 left-3 size-[18px] text-gris" strokeWidth={1.8} aria-hidden="true" />
+                            <Search
+                                className="pointer-events-none absolute top-3 left-3 size-[18px] text-gris"
+                                strokeWidth={1.8}
+                                aria-hidden="true"
+                            />
                             <input
                                 className="fld w-full pl-[38px]"
                                 placeholder="Buscar parámetro..."
@@ -211,31 +349,82 @@ export function ProjectFiltersSheet({ open, onOpenChange, value, onApply }: Proj
                                     ...s,
                                     params: {
                                         ...s.params,
-                                        [f.id]: checked ? [...(s.params[f.id] ?? []), option] : (s.params[f.id] ?? []).filter((v) => v !== option),
+                                        [f.id]: checked
+                                            ? [
+                                                  ...(s.params[f.id] ?? []),
+                                                  option,
+                                              ]
+                                            : (s.params[f.id] ?? []).filter(
+                                                  (v) => v !== option,
+                                              ),
                                     },
                                 }));
 
                             return (
-                                <div key={f.id} className="grid grid-cols-[150px_minmax(0,1fr)] items-center gap-3">
-                                    <label htmlFor={`filtro-${f.id}`} className="text-sm">
+                                <div
+                                    key={f.id}
+                                    className="grid grid-cols-[150px_minmax(0,1fr)] items-center gap-3"
+                                >
+                                    <label
+                                        htmlFor={`filtro-${f.id}`}
+                                        className="text-sm"
+                                    >
                                         {f.label}
                                     </label>
                                     <div className="relative">
                                         <DropdownMenu modal={false}>
-                                            <DropdownMenuTrigger id={`filtro-${f.id}`} className={fieldButton}>
-                                                {selected.length === 0 ? <span className="truncate">{f.empty}</span> : <span />}
-                                                <ChevronDown className="size-4 flex-none" strokeWidth={2} aria-hidden="true" />
+                                            <DropdownMenuTrigger
+                                                id={`filtro-${f.id}`}
+                                                className={fieldButton}
+                                            >
+                                                {selected.length === 0 ? (
+                                                    <span className="truncate">
+                                                        {f.empty}
+                                                    </span>
+                                                ) : (
+                                                    <span />
+                                                )}
+                                                <ChevronDown
+                                                    className="size-4 flex-none"
+                                                    strokeWidth={2}
+                                                    aria-hidden="true"
+                                                />
                                             </DropdownMenuTrigger>
-                                            <DropdownMenuContent align="end" className="min-w-(--radix-dropdown-menu-trigger-width) bg-white text-navy">
-                                                <DropdownMenuItem onSelect={() => setDraft((s) => ({ ...s, params: { ...s.params, [f.id]: [] } }))}>
+                                            <DropdownMenuContent
+                                                align="end"
+                                                className="min-w-(--radix-dropdown-menu-trigger-width) bg-white text-navy"
+                                            >
+                                                <DropdownMenuItem
+                                                    onSelect={() =>
+                                                        setDraft((s) => ({
+                                                            ...s,
+                                                            params: {
+                                                                ...s.params,
+                                                                [f.id]: [],
+                                                            },
+                                                        }))
+                                                    }
+                                                >
                                                     {f.empty}
                                                 </DropdownMenuItem>
                                                 {f.options.map((option) => (
                                                     <DropdownMenuCheckboxItem
                                                         key={option}
-                                                        checked={selected.includes(option)}
-                                                        onCheckedChange={(checked) => toggle(option, checked === true)}
-                                                        onSelect={(e) => e.preventDefault()}
+                                                        checked={selected.includes(
+                                                            option,
+                                                        )}
+                                                        onCheckedChange={(
+                                                            checked,
+                                                        ) =>
+                                                            toggle(
+                                                                option,
+                                                                checked ===
+                                                                    true,
+                                                            )
+                                                        }
+                                                        onSelect={(e) =>
+                                                            e.preventDefault()
+                                                        }
                                                     >
                                                         {option}
                                                     </DropdownMenuCheckboxItem>
@@ -249,7 +438,12 @@ export function ProjectFiltersSheet({ open, onOpenChange, value, onApply }: Proj
                                                     <FilterChip
                                                         key={option}
                                                         label={option}
-                                                        onRemove={() => toggle(option, false)}
+                                                        onRemove={() =>
+                                                            toggle(
+                                                                option,
+                                                                false,
+                                                            )
+                                                        }
                                                         className="pointer-events-auto h-[26px] [&_svg]:size-3"
                                                     />
                                                 ))}
@@ -262,10 +456,18 @@ export function ProjectFiltersSheet({ open, onOpenChange, value, onApply }: Proj
                     </FilterSection>
 
                     <div className="border-t border-hielo py-4">
-                        <p className="mb-2.5 font-bold">Filtros activos ({chips.length})</p>
+                        <p className="mb-2.5 font-bold">
+                            Filtros activos ({chips.length})
+                        </p>
                         <div className="flex flex-wrap gap-1.5">
                             {chips.map((chip) => (
-                                <FilterChip key={chip.label} label={chip.label} onRemove={() => setDraft((s) => chip.clear(s))} />
+                                <FilterChip
+                                    key={chip.label}
+                                    label={chip.label}
+                                    onRemove={() =>
+                                        setDraft((s) => chip.clear(s))
+                                    }
+                                />
                             ))}
                         </div>
                     </div>
@@ -273,8 +475,16 @@ export function ProjectFiltersSheet({ open, onOpenChange, value, onApply }: Proj
 
                 {/* Pie fijo */}
                 <div className="flex gap-2.5 border-t border-borde bg-white px-6 py-4">
-                    <button type="button" className="btn btn-outline flex-1 justify-center" onClick={() => setDraft(clearedProjectFilters)}>
-                        <Eraser className="size-[18px]" strokeWidth={1.8} aria-hidden="true" />
+                    <button
+                        type="button"
+                        className="btn btn-outline flex-1 justify-center"
+                        onClick={() => setDraft(clearedProjectFilters)}
+                    >
+                        <Eraser
+                            className="size-[18px]"
+                            strokeWidth={1.8}
+                            aria-hidden="true"
+                        />
                         Limpiar filtros
                     </button>
                     <button

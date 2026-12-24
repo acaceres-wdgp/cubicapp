@@ -26,20 +26,36 @@ interface ResponsiveTableProps<T> {
     minWidth?: number;
 }
 
-const alignClass = { left: 'text-left', right: 'text-right', center: 'text-center' };
+const alignClass = {
+    left: 'text-left',
+    right: 'text-right',
+    center: 'text-center',
+};
 
 /**
  * Tabla con encabezado hielo en escritorio. En móvil cada fila se vuelve una tarjeta:
  * la primera celda es el título y las demás se muestran como «etiqueta · valor».
  */
-export function ResponsiveTable<T>({ columns, rows, rowKey, className, rowClassName, minWidth }: ResponsiveTableProps<T>) {
+export function ResponsiveTable<T>({
+    columns,
+    rows,
+    rowKey,
+    className,
+    rowClassName,
+    minWidth,
+}: ResponsiveTableProps<T>) {
     const [first, ...rest] = columns;
-    const labelOf = (column: Column<T>) => column.mobileLabel ?? (typeof column.header === 'string' ? column.header : '');
+    const labelOf = (column: Column<T>) =>
+        column.mobileLabel ??
+        (typeof column.header === 'string' ? column.header : '');
 
     return (
         <div className={className}>
             <div className="overflow-x-auto max-md:hidden">
-                <table className="w-full border-collapse text-sm" style={minWidth ? { minWidth } : undefined}>
+                <table
+                    className="w-full border-collapse text-sm"
+                    style={minWidth ? { minWidth } : undefined}
+                >
                     <thead>
                         <tr>
                             {columns.map((column) => (
@@ -59,14 +75,18 @@ export function ResponsiveTable<T>({ columns, rows, rowKey, className, rowClassN
                     </thead>
                     <tbody>
                         {rows.map((row, index) => (
-                            <tr key={rowKey(row, index)} className={rowClassName?.(row, index)}>
+                            <tr
+                                key={rowKey(row, index)}
+                                className={rowClassName?.(row, index)}
+                            >
                                 {columns.map((column) => (
                                     <td
                                         key={column.key}
                                         className={cn(
                                             'border-b border-hielo p-3 align-middle',
                                             alignClass[column.align ?? 'left'],
-                                            column.align === 'right' && 'num whitespace-nowrap',
+                                            column.align === 'right' &&
+                                                'num whitespace-nowrap',
                                             column.className,
                                         )}
                                     >
@@ -81,20 +101,44 @@ export function ResponsiveTable<T>({ columns, rows, rowKey, className, rowClassN
 
             <ul className="leading-[normal] md:hidden">
                 {rows.map((row, index) => (
-                    <li key={rowKey(row, index)} className={cn('border-b border-borde px-1 py-3 last:border-b-0', rowClassName?.(row, index))}>
-                        <div className="pb-1.5 text-[15px] [overflow-wrap:anywhere]">{first.render(row, index)}</div>
+                    <li
+                        key={rowKey(row, index)}
+                        className={cn(
+                            'border-b border-borde px-1 py-3 last:border-b-0',
+                            rowClassName?.(row, index),
+                        )}
+                    >
+                        <div className="pb-1.5 text-[15px] [overflow-wrap:anywhere]">
+                            {first.render(row, index)}
+                        </div>
                         {rest
                             .filter((column) => !column.hideOnMobile)
                             .map((column) =>
                                 column.mobileFullWidth ? (
-                                    <div key={column.key} className="py-1 text-sm">
-                                        {labelOf(column) && <span className="mb-1 block text-[13px] text-gris">{labelOf(column)}</span>}
-                                        <div className="[overflow-wrap:anywhere]">{column.render(row, index)}</div>
+                                    <div
+                                        key={column.key}
+                                        className="py-1 text-sm"
+                                    >
+                                        {labelOf(column) && (
+                                            <span className="mb-1 block text-[13px] text-gris">
+                                                {labelOf(column)}
+                                            </span>
+                                        )}
+                                        <div className="[overflow-wrap:anywhere]">
+                                            {column.render(row, index)}
+                                        </div>
                                     </div>
                                 ) : (
-                                    <div key={column.key} className="flex items-center justify-between gap-3 py-1 text-sm">
-                                        <span className="max-w-[48%] flex-none text-left text-[13px] text-gris">{labelOf(column)}</span>
-                                        <span className="num min-w-0 text-right [overflow-wrap:anywhere]">{column.render(row, index)}</span>
+                                    <div
+                                        key={column.key}
+                                        className="flex items-center justify-between gap-3 py-1 text-sm"
+                                    >
+                                        <span className="max-w-[48%] flex-none text-left text-[13px] text-gris">
+                                            {labelOf(column)}
+                                        </span>
+                                        <span className="num min-w-0 text-right [overflow-wrap:anywhere]">
+                                            {column.render(row, index)}
+                                        </span>
                                     </div>
                                 ),
                             )}

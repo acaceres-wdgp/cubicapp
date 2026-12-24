@@ -20,8 +20,13 @@ export default function Register({ passwordRules, teamInvitation }: Props) {
         <>
             <Head title="Crear cuenta" />
 
-            <h2 className="mb-2 font-display text-[28px] font-bold">Crea tu cuenta gratis</h2>
-            <p className="mb-7 text-gris">Sin tarjeta ni suscripción. Pagas solo cuando actives un proyecto.</p>
+            <h2 className="mb-2 font-display text-[28px] font-bold">
+                Crea tu cuenta gratis
+            </h2>
+            <p className="mb-7 text-gris">
+                Sin tarjeta ni suscripción. Pagas solo cuando actives un
+                proyecto.
+            </p>
 
             <Form
                 {...store.form()}
@@ -47,7 +52,12 @@ export default function Register({ passwordRules, teamInvitation }: Props) {
 
                         <div className="flex gap-3">
                             <div className="flex-1">
-                                <Label htmlFor="first_name" className="mb-1.5 block text-sm font-medium">Nombre</Label>
+                                <Label
+                                    htmlFor="first_name"
+                                    className="mb-1.5 block text-sm font-medium"
+                                >
+                                    Nombre
+                                </Label>
                                 <Input
                                     id="first_name"
                                     name="first_name"
@@ -60,7 +70,12 @@ export default function Register({ passwordRules, teamInvitation }: Props) {
                                 />
                             </div>
                             <div className="flex-1">
-                                <Label htmlFor="last_name" className="mb-1.5 block text-sm font-medium">Apellido</Label>
+                                <Label
+                                    htmlFor="last_name"
+                                    className="mb-1.5 block text-sm font-medium"
+                                >
+                                    Apellido
+                                </Label>
                                 <Input
                                     id="last_name"
                                     name="last_name"
@@ -75,7 +90,12 @@ export default function Register({ passwordRules, teamInvitation }: Props) {
                         <InputError message={errors.name} />
 
                         <div className="grid gap-1.5">
-                            <Label htmlFor="email" className="text-sm font-medium">Correo electrónico</Label>
+                            <Label
+                                htmlFor="email"
+                                className="text-sm font-medium"
+                            >
+                                Correo electrónico
+                            </Label>
                             <Input
                                 id="email"
                                 type="email"
@@ -90,7 +110,12 @@ export default function Register({ passwordRules, teamInvitation }: Props) {
                         </div>
 
                         <div className="grid gap-1.5">
-                            <Label htmlFor="password" className="text-sm font-medium">Contraseña</Label>
+                            <Label
+                                htmlFor="password"
+                                className="text-sm font-medium"
+                            >
+                                Contraseña
+                            </Label>
                             <PasswordInput
                                 id="password"
                                 required
@@ -105,8 +130,14 @@ export default function Register({ passwordRules, teamInvitation }: Props) {
                         </div>
 
                         <div className="grid gap-1.5">
-                            <Label htmlFor="organization" className="text-sm font-medium">
-                                Organización <span className="font-normal text-gris">(opcional)</span>
+                            <Label
+                                htmlFor="organization"
+                                className="text-sm font-medium"
+                            >
+                                Organización{' '}
+                                <span className="font-normal text-gris">
+                                    (opcional)
+                                </span>
                             </Label>
                             <Input
                                 id="organization"
@@ -120,7 +151,20 @@ export default function Register({ passwordRules, teamInvitation }: Props) {
                         <label className="flex items-start gap-2 text-sm leading-relaxed text-gris">
                             <Checkbox className="mt-0.5" tabIndex={6} />
                             <span>
-                                Acepto los <a href="#" className="text-enlace hover:text-enlace-hover">términos</a> y la <a href="#" className="text-enlace hover:text-enlace-hover">política de privacidad</a>
+                                Acepto los{' '}
+                                <a
+                                    href="#"
+                                    className="text-enlace hover:text-enlace-hover"
+                                >
+                                    términos
+                                </a>{' '}
+                                y la{' '}
+                                <a
+                                    href="#"
+                                    className="text-enlace hover:text-enlace-hover"
+                                >
+                                    política de privacidad
+                                </a>
                             </span>
                         </label>
 
@@ -142,5 +186,6 @@ export default function Register({ passwordRules, teamInvitation }: Props) {
 
 Register.layout = {
     title: 'Crear cuenta',
-    description: 'Sin tarjeta ni suscripción. Pagas solo cuando actives un proyecto.',
+    description:
+        'Sin tarjeta ni suscripción. Pagas solo cuando actives un proyecto.',
 };

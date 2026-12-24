@@ -26,40 +26,68 @@ export default function ProjectLayout({ children }: { children: ReactNode }) {
     return (
         <>
             <p className="text-sm text-gris">
-                <Link href="/proyectos" className="text-enlace underline hover:text-enlace-hover">Proyectos</Link> › <span className="text-navy">{project.name}</span>
+                <Link
+                    href="/proyectos"
+                    className="text-enlace underline hover:text-enlace-hover"
+                >
+                    Proyectos
+                </Link>{' '}
+                › <span className="text-navy">{project.name}</span>
             </p>
 
             <div className="flex flex-wrap items-start gap-4 max-md:flex-col max-md:items-stretch">
                 <div className="min-w-0 flex-[1_1_480px] max-md:flex-none">
                     <div className="flex flex-wrap items-center gap-3">
-                        <h1 className="font-display text-[30px] leading-tight font-bold max-md:text-2xl">{project.name}</h1>
+                        <h1 className="font-display text-[30px] leading-tight font-bold max-md:text-2xl">
+                            {project.name}
+                        </h1>
                         <StatusBadge tone={project.status.tone} size="md">
                             {project.status.label}
                         </StatusBadge>
                     </div>
                     <p className="num mt-1.5 text-sm text-gris">
-                        ID: {project.id} <span className="text-borde">|</span> Contratista:{' '}
-                        <b className="font-semibold text-navy">{project.contractor}</b> <span className="text-borde">|</span> Contratante:{' '}
-                        <b className="font-semibold text-navy">{project.client}</b>
+                        ID: {project.id} <span className="text-borde">|</span>{' '}
+                        Contratista:{' '}
+                        <b className="font-semibold text-navy">
+                            {project.contractor}
+                        </b>{' '}
+                        <span className="text-borde">|</span> Contratante:{' '}
+                        <b className="font-semibold text-navy">
+                            {project.client}
+                        </b>
                     </p>
                 </div>
                 {/* TODO(fase-2): Relación Valorada */}
                 <a href="#" className="btn btn-orange max-md:justify-center">
-                    <Sheet className="size-[18px]" strokeWidth={1.8} aria-hidden="true" />
+                    <Sheet
+                        className="size-[18px]"
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                    />
                     Ir a Relación Valorada
                 </a>
             </div>
 
-            <nav aria-label="Secciones del proyecto" className="no-scrollbar flex gap-[26px] overflow-x-auto overflow-y-hidden border-b border-borde">
+            <nav
+                aria-label="Secciones del proyecto"
+                className="no-scrollbar flex gap-[26px] overflow-x-auto overflow-y-hidden border-b border-borde"
+            >
                 {tabs.map(({ segment, label, icon: Icon }) => (
                     <Link
                         key={segment}
                         href={`/proyectos/${id}/${segment}`}
                         aria-current={current === segment ? 'page' : undefined}
-                        className={cn('tab', current === segment && 'tab-active')}
+                        className={cn(
+                            'tab',
+                            current === segment && 'tab-active',
+                        )}
                         preserveScroll
                     >
-                        <Icon className="size-[18px]" strokeWidth={1.8} aria-hidden="true" />
+                        <Icon
+                            className="size-[18px]"
+                            strokeWidth={1.8}
+                            aria-hidden="true"
+                        />
                         {label}
                     </Link>
                 ))}

@@ -13,7 +13,8 @@ export default function VerifyEmail({ status }: { status?: string }) {
 
             {status === 'verification-link-sent' && (
                 <div className="mb-4 text-center text-sm font-medium text-green-600">
-                    Te enviamos un nuevo enlace de verificación al correo con el que te registraste.
+                    Te enviamos un nuevo enlace de verificación al correo con el
+                    que te registraste.
                 </div>
             )}
 
@@ -40,6 +41,5 @@ export default function VerifyEmail({ status }: { status?: string }) {
 
 VerifyEmail.layout = {
     title: 'Verifica tu correo',
-    description:
-        'Confirma tu correo con el enlace que te acabamos de enviar.',
+    description: 'Confirma tu correo con el enlace que te acabamos de enviar.',
 };

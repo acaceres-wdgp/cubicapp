@@ -1,10 +1,32 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import type { LucideIcon } from 'lucide-react';
-import { Bell, ChevronDown, CircleHelp, Database, Globe, House, Layers, Menu, ShoppingCart, Sun, Users } from 'lucide-react';
+import {
+    Bell,
+    ChevronDown,
+    CircleHelp,
+    Database,
+    Globe,
+    House,
+    Layers,
+    Menu,
+    ShoppingCart,
+    Sun,
+    Users,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+    Sheet,
+    SheetContent,
+    SheetDescription,
+    SheetTitle,
+} from '@/components/ui/sheet';
 import { shell } from '@/data/demo';
 import { cn } from '@/lib/utils';
 import { dashboard } from '@/routes';
@@ -22,7 +44,12 @@ function useNavItems(): NavItem[] {
     const dashboardUrl = currentTeam ? dashboard(currentTeam.slug).url : '/';
 
     return [
-        { title: 'Panel de control', href: dashboardUrl, icon: House, match: '/dashboard' },
+        {
+            title: 'Panel de control',
+            href: dashboardUrl,
+            icon: House,
+            match: '/dashboard',
+        },
         { title: 'Proyectos', href: '/proyectos', icon: Layers },
         { title: 'Usuarios', href: '#', icon: Users }, // TODO(fase-2): pantalla de usuarios
         { title: 'Historial de compras', href: '#', icon: ShoppingCart }, // TODO(fase-2): pantalla de historial
@@ -39,7 +66,9 @@ function isActive(url: string, item: NavItem) {
 
     const path = url.split('?')[0];
 
-    return item.match ? path.endsWith(item.match) : path === item.href || path.startsWith(`${item.href}/`);
+    return item.match
+        ? path.endsWith(item.match)
+        : path === item.href || path.startsWith(`${item.href}/`);
 }
 
 function SidebarContentBlock({ onNavigate }: { onNavigate?: () => void }) {
@@ -58,10 +87,17 @@ function SidebarContentBlock({ onNavigate }: { onNavigate?: () => void }) {
                     {organization.initials}
                 </span>
                 <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold">{organization.name}</span>
-                    <span className="text-xs text-claro-sobre-navy">Cambiar organización</span>
+                    <span className="block text-sm font-semibold">
+                        {organization.name}
+                    </span>
+                    <span className="text-xs text-claro-sobre-navy">
+                        Cambiar organización
+                    </span>
                 </span>
-                <ChevronDown className="size-4 text-claro-sobre-navy" strokeWidth={2} />
+                <ChevronDown
+                    className="size-4 text-claro-sobre-navy"
+                    strokeWidth={2}
+                />
             </button>
 
             <nav className="flex flex-col gap-0.5" aria-label="Menú principal">
@@ -80,7 +116,16 @@ function SidebarContentBlock({ onNavigate }: { onNavigate?: () => void }) {
                                 active && 'bg-enlace hover:bg-enlace',
                             )}
                         >
-                            <Icon className={cn('size-5', active ? 'text-white' : 'text-icono-sobre-navy')} strokeWidth={1.8} aria-hidden="true" />
+                            <Icon
+                                className={cn(
+                                    'size-5',
+                                    active
+                                        ? 'text-white'
+                                        : 'text-icono-sobre-navy',
+                                )}
+                                strokeWidth={1.8}
+                                aria-hidden="true"
+                            />
                             {item.title}
                         </Link>
                     );
@@ -91,8 +136,13 @@ function SidebarContentBlock({ onNavigate }: { onNavigate?: () => void }) {
                 <b className="mb-1 block text-white">
                     {expiringSubscription.count} suscripción por vencer
                 </b>
-                {expiringSubscription.project} vence el {expiringSubscription.date}.{' '}
-                <Link href="/carrito" onClick={onNavigate} className="mt-2.5 inline-flex font-semibold text-naranja no-underline hover:text-naranja">
+                {expiringSubscription.project} vence el{' '}
+                {expiringSubscription.date}.{' '}
+                <Link
+                    href="/carrito"
+                    onClick={onNavigate}
+                    className="mt-2.5 inline-flex font-semibold text-naranja no-underline hover:text-naranja"
+                >
                     Renovar ›
                 </Link>
             </div>
@@ -100,10 +150,34 @@ function SidebarContentBlock({ onNavigate }: { onNavigate?: () => void }) {
     );
 }
 
-function CountButton({ href, label, count, icon: Icon, onNavy = false }: { href: string; label: string; count?: number; icon: LucideIcon; onNavy?: boolean }) {
+function CountButton({
+    href,
+    label,
+    count,
+    icon: Icon,
+    onNavy = false,
+}: {
+    href: string;
+    label: string;
+    count?: number;
+    icon: LucideIcon;
+    onNavy?: boolean;
+}) {
     return (
-        <Link href={href} aria-label={label} className={cn('topbar-btn', onNavy && 'size-[38px] text-white hover:bg-white/10 hover:text-white')}>
-            <Icon className="size-[21px]" strokeWidth={1.8} aria-hidden="true" />
+        <Link
+            href={href}
+            aria-label={label}
+            className={cn(
+                'topbar-btn',
+                onNavy &&
+                    'size-[38px] text-white hover:bg-white/10 hover:text-white',
+            )}
+        >
+            <Icon
+                className="size-[21px]"
+                strokeWidth={1.8}
+                aria-hidden="true"
+            />
             {count ? <span className="count-badge">{count}</span> : null}
         </Link>
     );
@@ -121,14 +195,31 @@ function LanguageButton() {
                     aria-label={`Idioma: ${names[locale] ?? locale}`}
                     className="topbar-btn h-9 w-auto gap-1.5 border border-borde px-2.5 text-[13px] font-semibold"
                 >
-                    <Globe className="size-[18px]" strokeWidth={1.8} aria-hidden="true" />
+                    <Globe
+                        className="size-[18px]"
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                    />
                     {locale.toUpperCase()}
-                    <ChevronDown className="size-3.5" strokeWidth={2} aria-hidden="true" />
+                    <ChevronDown
+                        className="size-3.5"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                    />
                 </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
                 {supportedLocales.map((code) => (
-                    <DropdownMenuItem key={code} onSelect={() => router.put('/locale', { locale: code }, { preserveScroll: true })}>
+                    <DropdownMenuItem
+                        key={code}
+                        onSelect={() =>
+                            router.put(
+                                '/locale',
+                                { locale: code },
+                                { preserveScroll: true },
+                            )
+                        }
+                    >
                         {code.toUpperCase()} · {names[code] ?? code}
                     </DropdownMenuItem>
                 ))}
@@ -152,7 +243,11 @@ export default function CubicAppLayout({ children }: { children: ReactNode }) {
             {/* Escritorio: barra lateral */}
             <aside className="sticky top-0 flex h-svh w-64 flex-none flex-col gap-[18px] overflow-y-auto bg-navy px-3.5 py-5 text-white max-md:hidden">
                 <Link href={homeUrl} className="px-2 py-1">
-                    <img src="/brand/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp" className="block h-8" />
+                    <img
+                        src="/brand/cubicapp-horizontal-fondo-oscuro.svg"
+                        alt="CubicApp"
+                        className="block h-8"
+                    />
                 </Link>
                 <SidebarContentBlock />
             </aside>
@@ -160,11 +255,27 @@ export default function CubicAppLayout({ children }: { children: ReactNode }) {
             {/* Móvil: barra navy única */}
             <header className="sticky top-0 z-30 flex items-center gap-0.5 bg-navy px-4 py-3 md:hidden">
                 <Link href={homeUrl} className="mr-auto">
-                    <img src="/brand/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp" className="block h-7" />
+                    <img
+                        src="/brand/cubicapp-horizontal-fondo-oscuro.svg"
+                        alt="CubicApp"
+                        className="block h-7"
+                    />
                 </Link>
                 {/* TODO(fase-2): centro de notificaciones */}
-                <CountButton href="#" label={`Notificaciones, ${notifications} nueva`} count={notifications} icon={Bell} onNavy />
-                <CountButton href="/carrito" label={`Carrito, ${cartItems} proyectos`} count={cartItems} icon={ShoppingCart} onNavy />
+                <CountButton
+                    href="#"
+                    label={`Notificaciones, ${notifications} nueva`}
+                    count={notifications}
+                    icon={Bell}
+                    onNavy
+                />
+                <CountButton
+                    href="/carrito"
+                    label={`Carrito, ${cartItems} proyectos`}
+                    count={cartItems}
+                    icon={ShoppingCart}
+                    onNavy
+                />
                 <Link
                     href="/perfil"
                     aria-label="Mi perfil"
@@ -184,12 +295,23 @@ export default function CubicAppLayout({ children }: { children: ReactNode }) {
             </header>
 
             <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-                <SheetContent side="left" className="w-[290px] gap-[18px] border-0 bg-navy px-3.5 py-5 text-white [&>button:last-child]:text-white">
+                <SheetContent
+                    side="left"
+                    className="w-[290px] gap-[18px] border-0 bg-navy px-3.5 py-5 text-white [&>button:last-child]:text-white"
+                >
                     <SheetTitle className="px-2 py-1">
-                        <img src="/brand/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp" className="block h-8" />
+                        <img
+                            src="/brand/cubicapp-horizontal-fondo-oscuro.svg"
+                            alt="CubicApp"
+                            className="block h-8"
+                        />
                     </SheetTitle>
-                    <SheetDescription className="sr-only">Menú principal de CubicApp</SheetDescription>
-                    <SidebarContentBlock onNavigate={() => setMenuOpen(false)} />
+                    <SheetDescription className="sr-only">
+                        Menú principal de CubicApp
+                    </SheetDescription>
+                    <SidebarContentBlock
+                        onNavigate={() => setMenuOpen(false)}
+                    />
                 </SheetContent>
             </Sheet>
 
@@ -197,10 +319,24 @@ export default function CubicAppLayout({ children }: { children: ReactNode }) {
                 {/* Escritorio: barra superior */}
                 <header className="flex h-16 items-center justify-end gap-1.5 border-b border-borde bg-white px-7 max-md:hidden">
                     <LanguageButton />
-                    <CountButton href="/ayuda" label="Ayuda" icon={CircleHelp} />
+                    <CountButton
+                        href="/ayuda"
+                        label="Ayuda"
+                        icon={CircleHelp}
+                    />
                     {/* TODO(fase-2): centro de notificaciones */}
-                    <CountButton href="#" label={`Notificaciones, ${notifications} nueva`} count={notifications} icon={Bell} />
-                    <CountButton href="/carrito" label={`Carrito, ${cartItems} proyectos`} count={cartItems} icon={ShoppingCart} />
+                    <CountButton
+                        href="#"
+                        label={`Notificaciones, ${notifications} nueva`}
+                        count={notifications}
+                        icon={Bell}
+                    />
+                    <CountButton
+                        href="/carrito"
+                        label={`Carrito, ${cartItems} proyectos`}
+                        count={cartItems}
+                        icon={ShoppingCart}
+                    />
                     <Link
                         href="/perfil"
                         aria-label="Mi perfil"
@@ -210,7 +346,9 @@ export default function CubicAppLayout({ children }: { children: ReactNode }) {
                     </Link>
                 </header>
 
-                <main className="flex flex-1 flex-col gap-5 px-8 pt-7 pb-10 max-md:gap-4 max-md:px-4 max-md:pt-5 max-md:pb-8 [&>*]:min-w-0">{children}</main>
+                <main className="flex flex-1 flex-col gap-5 px-8 pt-7 pb-10 max-md:gap-4 max-md:px-4 max-md:pt-5 max-md:pb-8 [&>*]:min-w-0">
+                    {children}
+                </main>
             </div>
         </div>
     );

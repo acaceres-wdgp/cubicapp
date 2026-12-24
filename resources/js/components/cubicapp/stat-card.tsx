@@ -25,7 +25,15 @@ interface StatCardProps {
 }
 
 /** Indicador: ícono, etiqueta, cifra grande y una línea de contexto. */
-export function StatCard({ label, value, icon, hint, hintTone = 'neutral', highlight = false, className }: StatCardProps) {
+export function StatCard({
+    label,
+    value,
+    icon,
+    hint,
+    hintTone = 'neutral',
+    highlight = false,
+    className,
+}: StatCardProps) {
     return (
         <div
             className={cn(
@@ -34,11 +42,33 @@ export function StatCard({ label, value, icon, hint, hintTone = 'neutral', highl
                 className,
             )}
         >
-            {icon && <IconBox icon={icon} variant={highlight ? 'on-navy' : 'ice'} />}
+            {icon && (
+                <IconBox icon={icon} variant={highlight ? 'on-navy' : 'ice'} />
+            )}
             <div className="min-w-0">
-                <p className={cn('text-[13px]', highlight ? 'text-claro-sobre-navy' : 'text-gris')}>{label}</p>
-                <p className="num mt-1 mb-0.5 text-[22px] font-semibold whitespace-nowrap max-md:text-xl">{value}</p>
-                {hint && <p className={cn('num text-xs', highlight ? 'text-claro-sobre-navy' : toneText[hintTone])}>{hint}</p>}
+                <p
+                    className={cn(
+                        'text-[13px]',
+                        highlight ? 'text-claro-sobre-navy' : 'text-gris',
+                    )}
+                >
+                    {label}
+                </p>
+                <p className="num mt-1 mb-0.5 text-[22px] font-semibold whitespace-nowrap max-md:text-xl">
+                    {value}
+                </p>
+                {hint && (
+                    <p
+                        className={cn(
+                            'num text-xs',
+                            highlight
+                                ? 'text-claro-sobre-navy'
+                                : toneText[hintTone],
+                        )}
+                    >
+                        {hint}
+                    </p>
+                )}
             </div>
         </div>
     );

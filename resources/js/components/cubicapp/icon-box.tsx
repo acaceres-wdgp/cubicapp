@@ -22,9 +22,21 @@ const sizes = {
 };
 
 /** Ícono dentro de un cuadro de color, como en los indicadores y títulos del diseño. */
-export function IconBox({ icon: Icon, variant = 'ice', size = 'md', className }: IconBoxProps) {
+export function IconBox({
+    icon: Icon,
+    variant = 'ice',
+    size = 'md',
+    className,
+}: IconBoxProps) {
     return (
-        <span className={cn('inline-flex shrink-0 items-center justify-center', variants[variant], sizes[size], className)}>
+        <span
+            className={cn(
+                'inline-flex shrink-0 items-center justify-center',
+                variants[variant],
+                sizes[size],
+                className,
+            )}
+        >
             <Icon strokeWidth={1.8} aria-hidden="true" />
         </span>
     );

@@ -14,12 +14,20 @@ interface TabCardProps {
  * Tarjeta de una pestaña del proyecto: título Poppins de 22 px, descripción y acciones a la derecha
  * (como `.card` + `.m-stack` + `.m-btns` del diseño). `SectionCard` usa un título de 18 px, por eso es local.
  */
-export function TabCard({ title, description, actions, children, className }: TabCardProps) {
+export function TabCard({
+    title,
+    description,
+    actions,
+    children,
+    className,
+}: TabCardProps) {
     return (
         <section className={cn('card p-5', className)}>
             <div className="mb-3.5 flex flex-wrap items-end gap-3 max-md:flex-col max-md:items-stretch">
                 <div className="min-w-0 flex-[1_1_320px] leading-[normal] max-md:flex-none">
-                    <h2 className="font-display text-[22px] leading-tight font-bold">{title}</h2>
+                    <h2 className="font-display text-[22px] leading-tight font-bold">
+                        {title}
+                    </h2>
                     <p className="mt-0.5 text-sm text-gris">{description}</p>
                 </div>
                 {actions && (
