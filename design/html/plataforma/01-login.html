@@ -1,0 +1,55 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;700&display=swap" rel="stylesheet"><title>CubicApp · 01-login</title>
+
+<style>
+body{margin:0}
+a{color:#0066CC}a:hover{color:#0052A3}
+.grid-navy{background-color:#0B2A5B;background-image:linear-gradient(rgba(77,178,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(77,178,255,.10) 1px,transparent 1px);background-size:32px 32px}
+.grid-bg{background-color:#F6F9FD;background-image:linear-gradient(#E3EAF4 1px,transparent 1px),linear-gradient(90deg,#E3EAF4 1px,transparent 1px);background-size:32px 32px}
+.fld{width:100%;box-sizing:border-box;height:48px;border:1px solid #D9E0EA;border-radius:10px;padding:0 14px;font:15px Inter,sans-serif;color:#0B2A5B;background:#fff}
+.lbl{display:block;font-size:14px;font-weight:500;margin:0 0 6px}
+@media (max-width:760px){.m-hide{display:none!important}.m-root{min-height:100vh!important}.m-side{padding:20px 16px 24px!important;gap:16px!important;flex:1 1 100%!important}.m-side h1{font-size:26px!important;margin:0!important}.m-form{padding:28px 16px 40px!important;align-items:flex-start!important;flex:1 1 100%!important}.m-wm{width:300px!important;right:-90px!important;bottom:-60px!important}.m-stripe{width:auto!important;right:0!important;height:5px!important;bottom:auto!important}.m-cardf{padding:24px 20px!important;border-radius:20px!important}.m-cardf h2{font-size:24px!important}.m-two{flex-direction:column!important}}
+</style>
+</head><body style="margin:0">
+
+<div class="m-root" style="font-family: Inter, system-ui, sans-serif; color: #0B2A5B; min-height: 900px; display: flex; flex-wrap: wrap">
+  <div class="grid-navy m-side" style="color: #fff; flex: 1 1 520px; min-width: 0; padding: 48px 64px; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; box-sizing: border-box">
+    <a href="../web/01-inicio.html"><img src="../../assets/logos/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp, volver al inicio" style="height: 36px"></a>
+    <div style="max-width: 480px">
+      <h1 style="font-family: Poppins, sans-serif; font-size: 40px; line-height: 1.15; margin: 0 0 16px; color: #fff">Cada cubicación, <span style="color: #4DB2FF">trazable de punta a punta.</span></h1>
+      <p class="m-hide" style="margin: 0 0 32px; color: #C9D6EA; font-size: 17px; line-height: 1.6">Un solo usuario para todos tus proyectos, aunque representes a distintas empresas en cada uno.</p>
+      <div class="m-hide" style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.08); border: 1px solid rgba(77,178,255,.3); border-radius: 10px; padding: 12px 16px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #4DB2FF"></span><span>Constructora Hidalgo · <b>Contratista</b> en 4 proyectos</span></div>
+        <div style="display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.08); border: 1px solid rgba(77,178,255,.3); border-radius: 10px; padding: 12px 16px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FF8A00"></span><span>Supervisora Norte · <b>Supervisión</b> en 2 proyectos</span></div>
+      </div>
+      <p class="m-hide" style="margin: 12px 0 0; font-size: 13px; color: #C9D6EA">Datos de ejemplo</p>
+    </div>
+    <p class="m-hide" style="margin: 0; font-size: 13px; color: #C9D6EA">De la medición a la certificación</p>
+  </div>
+
+  <div class="grid-bg m-form" style="flex: 1 1 480px; min-width: 0; padding: 48px 24px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; position: relative; overflow: hidden">
+    <img src="../../assets/simbolo/cubicapp-simbolo-navy.svg" alt="" aria-hidden="true" class="m-wm" style="position: absolute; right: -140px; bottom: -120px; width: 560px; opacity: 0.07; filter: blur(1.5px); pointer-events: none">
+    <img src="../../assets/simbolo/cubicapp-simbolo-navy.svg" alt="" aria-hidden="true" style="position: absolute; left: -60px; top: -70px; width: 220px; opacity: 0.05; filter: blur(3px); pointer-events: none">
+    <div class="m-stripe" style="position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #FF8A00"></div>
+    <div class="m-cardf" style="position: relative; width: 100%; max-width: 460px; background: #fff; border: 1px solid #D9E0EA; border-radius: 24px; padding: 36px; box-sizing: border-box; box-shadow: 0 24px 60px rgba(11,42,91,0.14)">
+      <div style="display: flex; background: #F6F9FD; border: 1px solid #D9E0EA; border-radius: 10px; padding: 4px; margin-bottom: 32px">
+        <button style="flex: 1; height: 44px; border: 0; border-radius: 8px; font: 600 15px Inter, sans-serif; cursor: pointer; background: #fff; color: #0B2A5B; box-shadow: 0 1px 3px rgba(11,42,91,0.12)">Iniciar sesión</button>
+        <button style="flex: 1; height: 44px; border: 0; border-radius: 8px; font: 600 15px Inter, sans-serif; cursor: pointer; background: transparent; color: #0B2A5B; box-shadow: none">Crear cuenta</button>
+      </div>
+
+      
+        <h2 style="font-family: Poppins, sans-serif; font-size: 28px; margin: 0 0 8px">Bienvenido de vuelta</h2>
+        <p style="margin: 0 0 28px; color: #5B6575">Entra a tu panel de control.</p>
+        <div style="display: flex; flex-direction: column; gap: 18px">
+          <div><label class="lbl" for="a-email">Correo electrónico</label><input id="a-email" class="fld" type="email" placeholder="nombre@empresa.com"></div>
+          <div><div style="display: flex; justify-content: space-between"><label class="lbl" for="a-pass">Contraseña</label><a href="#" style="font-size: 14px">¿La olvidaste?</a></div><input id="a-pass" class="fld" type="password" placeholder="••••••••"></div>
+          <label style="display: flex; gap: 8px; align-items: center; font-size: 14px; color: #5B6575"><input type="checkbox"> Mantener la sesión iniciada</label>
+          <a href="03-panel-de-control.html" style="display: block; text-align: center; background: #0B2A5B; color: #fff; font-weight: 600; text-decoration: none; padding: 14px; border-radius: 10px">Entrar</a>
+          <a href="18-admin-plataforma.html" style="text-align: center; font-size: 14px">Entrar como administrador de la plataforma (demo)</a>
+        </div>
+      
+
+      
+    </div>
+  </div>
+</div>
+</body></html>

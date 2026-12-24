@@ -1,193 +1,215 @@
-# Prompt para Claude Code · CubicApp, fase 1: diseño y contenido
+# Prompt para Claude Code · CubicApp, sitio web y plataforma (diseño v3)
 
-> Antes de usarlo: copia la carpeta `design/` a la raíz del proyecto Laravel. Después pega en Claude Code todo lo que está debajo de la línea.
+> **Antes de usarlo:** sube la carpeta `design/` a la raíz del repositorio en GitHub, en la rama principal o en la rama donde vaya a trabajar Claude Code. Después abre una sesión de Claude Code sobre ese repositorio y pega todo lo que está debajo de la línea.
 
 ---
 
-Vamos a construir la interfaz de **CubicApp**, una plataforma web multitenant para gestionar cubicaciones de obras de construcción: partidas, metrados, adendas, aprobaciones y pagos. Participan contratistas, supervisión y entidades contratantes.
-
-El proyecto parte del **starter kit oficial de Laravel con React** (Inertia + React + TypeScript + Tailwind CSS 4 + shadcn/ui).
+Vamos a construir la interfaz de **CubicApp**. Es una plataforma web multitenant para gestionar cubicaciones de obras de construcción: proyectos, certificaciones, adendas, expediente, organizaciones participantes y pagos. El proyecto parte del **starter kit oficial de Laravel con React**: Inertia, React, TypeScript, Tailwind CSS 4 y shadcn/ui.
 
 ## Objetivo de esta fase
 
-Que cada página del starter kit quede **igual al diseño aprobado**, en diseño y en contenido. **No implementes funcionalidad nueva.** La lógica de negocio (proyectos, créditos, multitenancy, roles, importación de Excel) la haremos después, poco a poco.
+Que el sitio web público y la plataforma queden **iguales al diseño aprobado** en diseño y en contenido, en escritorio y en móvil. **No implementes lógica de negocio nueva**: proyectos reales, cobros, multitenancy, roles o importación de Excel vienen después.
 
-- Usa datos de ejemplo estáticos, desde un solo archivo de datos de prueba.
-- El login y el registro del starter kit ya funcionan. **Conserva su lógica** (formularios, validación, rutas, Inertia) y cambia solo la presentación.
-- Botones y enlaces sin backend: déjalos visibles, con `href="#"` o sin acción, y un comentario `// TODO(fase-2)`.
+- **Datos de ejemplo:** todos salen de un solo archivo, `resources/js/data/demo.ts`, con tipos de TypeScript, para cambiarlos fácilmente por datos reales más adelante.
+- **Login y registro:** ya funcionan en el kit. **Conserva su lógica** (formularios, validación, rutas, Inertia) y cambia solo la presentación.
+- **Comportamiento permitido**, solo en estado local de React:
+  - abrir y cerrar el menú móvil, los desplegables y el panel de filtros;
+  - cambiar pestañas;
+  - el acordeón y el buscador de preguntas frecuentes;
+  - marcar y desmarcar casillas e interruptores;
+  - en el carrito, cambiar el período y recalcular los totales.
+- **Botones y enlaces sin backend:** déjalos visibles, con `href="#"` o sin acción, y un comentario `// TODO(fase-2)`.
+- **Librerías:** no agregues ninguna nueva salvo las fuentes. Usa lo que trae el kit: shadcn/ui, `lucide-react` y Tailwind.
 
-## Material de referencia (carpeta `design/` en la raíz)
+## Si el repositorio ya tiene una fase anterior
 
-Lee primero `design/README.md`. Para cada pantalla tienes dos referencias:
+Puede que ya exista una versión anterior de este diseño: landing con planes, dashboard con créditos, `proyectos/activar`.
 
-1. **`design/html/<pantalla>.html`**: la fuente de verdad para textos (copia el español literal), colores hex, tamaños de letra, espaciados, radios, sombras y estructura. Léelo completo antes de construir cada página.
-2. **`design/screens/<pantalla>.png`**: cómo debe verse. La landing también viene en 4 capturas, una por sección (`01-landing-1-hero.png`, etc.).
+- Reemplaza esas páginas por las de este diseño.
+- Elimina la página `proyectos/activar` y su ruta.
+- Quita del sitio y de la plataforma todo lo que hable de **créditos**. El modelo vigente es una tarifa mensual en USD por proyecto, desde USD 24 al mes con un mínimo de 3 meses, con planes Básico y Premium y un balance a favor.
+- La excepción es `/admin`: si ya existe, no lo toques en esta fase.
 
-Los logos y el favicon están en `design/assets/`, y los tokens del sistema de diseño en `design/tokens/cubicapp-tokens.json`.
+## Material de referencia: carpeta `design/`
 
-## Qué página del starter kit corresponde a cada diseño
+Lee primero `design/README.md`. Para cada pantalla tienes tres referencias:
 
-Revisa la estructura real del kit (`resources/js/pages`, `resources/js/layouts`, `resources/js/components`, `routes/web.php`) y aplica esto:
+1. **`design/html/<web|plataforma>/<pantalla>.html`**: la fuente de verdad para textos (copia el español literal, con tildes y signos), colores hex, tamaños de letra, pesos, espaciados, radios, sombras, íconos (SVG en línea) y estructura. **Léelo completo antes de construir cada pantalla.**
+2. **`design/screens/escritorio/...jpg`**: cómo debe verse a 1440 px.
+3. **`design/screens/movil/...jpg`**: cómo debe verse a 390 px.
 
-| Diseño | Página del kit | Ruta |
+El comportamiento móvil está descrito en el bloque `@media (max-width:760px)` de cada HTML, con las clases `m-*`. Tradúcelo a utilidades responsivas de Tailwind (`max-md:` o el orden `md:` habitual). El punto de corte es 760 px; usa `md` (768 px), que está suficientemente cerca.
+
+Los logos, el favicon y los íconos de la aplicación web están en `design/assets/`. Los colores están en `design/tokens/`.
+
+## Rutas y páginas
+
+Revisa la estructura real del kit (`resources/js/pages`, `resources/js/layouts`, `resources/js/components`, `routes/web.php`, `routes/auth.php`, `routes/settings.php`) antes de crear archivos.
+
+### Sitio web público (sin autenticación, layout público)
+
+| Diseño | Página | Ruta |
 | --- | --- | --- |
-| `01-landing` | La página de bienvenida (`welcome`) | `/` |
-| `02-login` | `auth/login` | `/login` |
-| `03-registro` | `auth/register` | `/register` |
-| `04-dashboard` | `dashboard` | `/dashboard` |
-| `05-activar-proyectos-planes` | **Nueva**: `proyectos/activar` | `/proyectos/activar` (con `auth`) |
-| `06-admin` | **Nueva**: `admin/dashboard`, con su propio layout | `/admin` (con `auth` por ahora; deja `// TODO(fase-2): middleware de rol superadmin`) |
+| `web/01-inicio` | `welcome` (reemplázala) | `/` |
+| `web/02-nosotros` | Nueva: `public/nosotros` | `/nosotros` |
+| `web/03-como-funciona` | Nueva: `public/como-funciona` | `/como-funciona` |
+| `web/04-contacto` | Nueva: `public/contacto` | `/contacto` |
+| `web/05-faqs` | Nueva: `public/preguntas-frecuentes` | `/preguntas-frecuentes` |
 
-Las demás pantallas del kit (recuperar contraseña, verificar correo, ajustes del perfil) deben heredar el nuevo estilo a través de los layouts y los tokens, para que no queden con el aspecto por defecto. No hace falta rediseñarlas a mano.
+### Acceso
+
+| Diseño | Página | Ruta |
+| --- | --- | --- |
+| `plataforma/01-login` | `auth/login` | `/login` |
+| `plataforma/02-registro` | `auth/register` | `/register` |
+
+Las pestañas «Iniciar sesión» y «Crear cuenta» son enlaces entre `/login` y `/register`.
+
+**Registro:** el kit trae un solo campo `name`. Por ahora junta nombre y apellido en `name` al enviar y no agregues migraciones. Deja la organización solo en el formulario, con un `TODO(fase-2)`.
+
+Las demás pantallas de autenticación del kit (recuperar contraseña, restablecerla, verificar correo, confirmar contraseña) usan el mismo layout dividido, para que no queden con el aspecto por defecto.
+
+### Plataforma (con `auth`, layout de la aplicación)
+
+| Diseño | Página | Ruta |
+| --- | --- | --- |
+| `03-panel-de-control` | `dashboard` | `/dashboard` |
+| `04-proyectos` y `05-proyectos-filtros` | Nueva: `proyectos/index`. El panel de filtros es un `Sheet` lateral que abre el botón «Filtros». | `/proyectos` |
+| `06-proyecto-resumen` | Nueva: `proyectos/resumen` | `/proyectos/{id}`, que redirige a `/proyectos/{id}/resumen` |
+| `07` a `11` | Nuevas: `proyectos/certificaciones`, `expediente`, `organizaciones`, `etiquetas`, `informacion` | `/proyectos/{id}/<pestaña>` |
+| `12-carrito` | Nueva: `carrito` | `/carrito` |
+| `13-balance` | Nueva: `balance` | `/balance` |
+| `14-ayuda` | Nueva: `ayuda` | `/ayuda` |
+| `15-ajustes` | Nueva: `ajustes` | `/ajustes` |
+| `16` y `17` perfil | Nueva: `perfil` | `/perfil` |
+
+- **Pestañas del proyecto:** comparten un layout de proyecto (migas, título, insignia de estado, datos del contrato, botón naranja «Ir a Relación Valorada» y la barra de pestañas). Cada pestaña es un enlace de Inertia.
+- **Mi perfil:** las vistas de usuario y de administrador de la organización son la misma página. Muestra la de administrador con una variable `esAdmin` en los datos de ejemplo, con un `TODO(fase-2)` para leerla del rol real.
+- **Ajustes del kit:** conserva funcionando `settings/profile` y `settings/password`. Aplícales el nuevo estilo a través de los layouts y enlaza «Cambiar contraseña», en la sección Seguridad de `/ajustes`, a `settings/password`.
+- **Menú lateral:** «Usuarios» e «Historial de compras» todavía no tienen diseño. Déjalos con `href="#"` y `TODO(fase-2)`.
+- **Admin de la plataforma** (`18-admin-plataforma`): si `/admin` no existe, constrúyelo según el diseño con su propio layout y `// TODO(fase-2): middleware de rol superadmin`. Ese diseño todavía habla de créditos y se va a revisar; no inventes cambios.
 
 ## Sistema de diseño
 
-**Colores.** Defínelos como variables en `resources/css/app.css`, dentro de `@theme` de Tailwind 4, y conecta las variables de shadcn (`--primary`, `--sidebar`, etc.) a la marca:
+### Colores
+
+Defínelos en `resources/css/app.css`, dentro de `@theme` de Tailwind 4, y conecta las variables de shadcn (`--primary`, `--sidebar`, `--ring`, etc.) a la marca. Solo hay tema claro: desactiva o ignora el modo oscuro del kit.
 
 | Token | Hex | Uso |
 | --- | --- | --- |
-| `navy` | `#0B2A5B` | Color principal: barras laterales, encabezado de la landing, texto de títulos, botones primarios dentro de la app |
-| `azul-cubo` | `#0A84FF` | Gráficos, barras de progreso e íconos. **No** como fondo de botón con texto blanco (no cumple el contraste) |
-| `naranja-volumen` | `#FF8A00` | Llamados a la acción sobre navy (texto `#0B2A5B` encima), insignias y el mes en curso en los gráficos |
-| `gris-tecnico` | `#5B6575` | Texto secundario |
+| `navy` | `#0B2A5B` | Color principal: barra lateral, encabezado y pie del sitio, títulos, botones primarios |
+| `azul-cubo` | `#0A84FF` | Gráficos, barras de progreso e íconos. **Nunca** como fondo de botón con texto blanco |
+| `naranja` | `#FF8A00` | Llamados a la acción, con texto `#0B2A5B` encima; contadores |
+| `gris` | `#5B6575` | Texto secundario |
 | `hielo` | `#EAF1FA` | Secciones suaves y encabezados de tabla |
 | `superficie` | `#F6F9FD` | Fondo de las páginas internas |
 | `borde` | `#D9E0EA` | Bordes de tarjetas y campos |
-| `enlace` | `#0066CC` (hover `#0052A3`) | Enlaces y el ítem activo de la barra lateral |
+| `enlace` | `#0066CC` (hover `#0052A3`) | Enlaces y el ítem activo del menú lateral |
 | `azul-sobre-oscuro` | `#4DB2FF` | Texto e íconos azules sobre navy |
-| `texto-claro-sobre-navy` | `#C9D6EA` | Texto secundario sobre navy |
-| Estados | éxito `#17692F` / `#E6F4EA` · alerta `#8A5A00` / `#FFF4D6` · error `#C62828` / `#FDECEC` · naranja texto `#9A5200` / `#FFF1DE` | Insignias de estado |
+| `claro-sobre-navy` | `#C9D6EA` | Texto secundario sobre navy |
 
-**Tipografía.** Poppins (500 y 700) para títulos y cifras grandes de la landing; Inter (400, 500 y 600) para toda la interfaz. Cárgalas con `@fontsource` o Google Fonts. Usa `font-variant-numeric: tabular-nums` en montos, porcentajes y tablas. Formato de cifras: `RD$ 184.5 M`, `58.4 %`.
+**Estados** (texto y fondo):
+- éxito `#17692F` / `#E6F4EA`;
+- alerta `#8A5A00` / `#FFF4D6`;
+- error `#C62828` / `#FDECEC`;
+- naranja `#9A5200` / `#FFF1DE`.
 
-**Forma.** Radios de 6 (insignias), 10 (botones y campos), 16 (tarjetas) y 24 px (bloques grandes). Grilla de 4 px. Sombra de tarjeta `0 1px 2px rgba(11,42,91,.06), 0 1px 3px rgba(11,42,91,.08)`; sombra elevada `0 8px 24px rgba(11,42,91,.12)`.
+### Tipografía, forma y motivo
 
-**Motivo.** La cuadrícula de plano: líneas de 1 px cada 32 px, `rgba(77,178,255,.10)` sobre navy y `#E3EAF4` sobre `#F6F9FD`. Créala como una utilidad reutilizable.
+**Tipografía:**
+- **Poppins** (500 y 700) para títulos y cifras grandes.
+- **Inter** (400, 500, 600 y 700) para toda la interfaz.
+- Reemplaza la fuente que trae el kit; cárgalas con `@fontsource` o con Google Fonts.
+- Usa `font-variant-numeric: tabular-nums` en montos, porcentajes y tablas.
+- Formato de cifras: `$ 52,850,000.00`, `USD 1,200.00`, `78.9 %`.
 
-**Marca.** Copia los SVG a `public/brand/`. Reemplaza `AppLogo` y `AppLogoIcon` del kit: usa el logotipo horizontal para fondo oscuro en las barras navy y el símbolo cuando la barra está colapsada. Reemplaza el favicon, `apple-touch-icon` y los íconos de la app web con los de `design/assets/`. El nombre de la app es `CubicApp` (en `.env` y en `config/app.php`), en español, con `lang="es"`.
+**Forma:**
+- Radios de 6 px (insignias), 10 px (botones y campos), 16 px (tarjetas) y 24 px (bloques grandes).
+- Sombra de tarjeta: `0 1px 2px rgba(11,42,91,.06), 0 1px 3px rgba(11,42,91,.08)`.
+- Sombra elevada: `0 8px 24px rgba(11,42,91,.12)`.
 
-**Íconos.** Usa `lucide-react`, que ya viene en el kit, con trazo de 1.8 a 2.
+**Motivo:** la cuadrícula de plano, con líneas de 1 px cada 32 px: `rgba(77,178,255,.10)` sobre navy y `#E3EAF4` sobre `#F6F9FD`. Hazla una utilidad reutilizable (`.grid-navy` y `.grid-bg`).
+
+**Marca:**
+- Copia los SVG a `public/brand/`.
+- Reemplaza `AppLogo` y `AppLogoIcon` del kit: logotipo horizontal para fondo oscuro sobre navy y logotipo a color sobre fondos claros.
+- Reemplaza el favicon, el `apple-touch-icon` y los íconos de la aplicación web con los de `design/assets/`.
+- El nombre de la app es `CubicApp` (en `.env.example` y en `config/app.php`), con `lang="es"`.
+
+**Íconos:** usa `lucide-react` con trazo de 1.8 a 2, eligiendo el equivalente más cercano al SVG del diseño.
+
+## Componentes que conviene crear
+
+Antes de las páginas, crea estos componentes reutilizables:
+
+- **`PublicLayout`**:
+  - encabezado blanco con logo y menú (Inicio, Nosotros, Recursos ▾ con ¿Cómo funciona?, Videos y Contacto, y FAQs);
+  - botones «Iniciar sesión» y «Crear cuenta»;
+  - menú hamburguesa en móvil;
+  - pie navy con Enlaces, Recursos, Contáctanos y Síguenos, más la línea legal.
+- **`AuthSplitLayout`**:
+  - mitad izquierda navy con la cuadrícula;
+  - mitad derecha con la cuadrícula clara, el símbolo navy grande difuminado, la línea naranja entre las dos mitades y la tarjeta del formulario.
+  - En móvil, la mitad navy se compacta arriba.
+- **`AppLayout`**, a partir del layout con barra lateral del kit:
+  - barra lateral navy con logo, selector de organización («Constructora OR, SRL»), menú y la tarjeta de suscripciones por vencer que lleva a `/carrito`;
+  - barra superior blanca con idioma, ayuda, notificaciones (contador), carrito (contador) y avatar, que lleva a `/perfil`.
+  - **En móvil** hay una sola barra navy con logo, notificaciones, carrito, avatar y botón de menú, y la barra blanca se oculta.
+- **`PageTitle`**: ícono en un cuadro navy, título, subtítulo y acciones a la derecha. En móvil, las acciones bajan.
+- **`StatCard`**, **`StatusBadge`**, **`ProgressBar`**, **`FilterChip`** y **`SectionCard`**: tarjeta con encabezado y acciones. En móvil, las acciones van de dos en dos.
+- **`ResponsiveTable`**: en escritorio es una tabla normal con encabezado hielo. **En móvil cada fila se vuelve una tarjeta**: la primera celda es el título y cada celda siguiente es una fila «etiqueta · valor». Debe permitir ocultar columnas en móvil (en Certificaciones se ocultan las tres columnas de días) y celdas de texto que ocupen todo el ancho.
+- **`ProjectLayout`**: encabezado del proyecto y pestañas. En móvil, las pestañas se desplazan horizontalmente.
+
+## Comportamiento en móvil (390 px)
+
+Compáralo siempre con `design/screens/movil/`.
+
+- **Indicadores:** van uno por fila.
+- **Grillas de tarjetas:** pasan a una columna.
+- **Tablas:** se muestran como tarjetas (`ResponsiveTable`). No debe quedar desplazamiento horizontal en ninguna página, salvo la barra de pestañas del proyecto.
+- **Botones de estado en Proyectos:** se acomodan en filas de tres.
+- **Panel de filtros:** ocupa toda la pantalla, con «Limpiar filtros» y «Aplicar filtros» fijos abajo.
+- **Etiquetas:** el nombre del parámetro y los botones de editar y borrar van en una línea, y el selector de valor debajo, a todo el ancho.
+- **Información del proyecto:** el valor va debajo del nombre del campo.
 
 ## Página por página
 
-### 01 · Landing (`/`)
+Construye cada pantalla leyendo su HTML. Estos son los puntos que más importan:
 
-Secciones en este orden:
+- **Inicio:**
+  - héroe «Gestión y control de cubicaciones de obras»;
+  - 6 funcionalidades;
+  - banda de la relación valorada;
+  - bloque «Empieza gratis» con la tarifa «Desde USD 24 al mes por proyecto»;
+  - videos y espacio de anuncios.
+- **Preguntas frecuentes:** 19 preguntas en un acordeón con buscador que filtra por texto. La primera aparece abierta.
+- **Panel de control:**
+  - barra de filtros con chips y «Filtrado: 5 de 11 proyectos»;
+  - 4 indicadores;
+  - gráfico de certificación mensual y acumulada con dos ejes (SVG en línea, como en el diseño; si el kit ya trae el componente de gráficos de shadcn con Recharts puedes usarlo);
+  - donut del estado de las certificaciones;
+  - avance físico y financiero;
+  - actividad reciente.
+- **Proyectos:** buscador, botones «Filtros (4)», «Nuevo proyecto» y «Exportar», árbol de departamentos, botones de estado con contadores, franja informativa y tabla.
+- **Pestañas del proyecto:** copia los datos de ejemplo exactos de cada HTML. En Etiquetas, el desplegable de «Tipo de proyecto» muestra opciones bloqueadas por estar en uso.
+- **Carrito:** el período (3, 6 o 12 meses) cambia el descuento (10, 15 y 20 %) y recalcula subtotales, ahorro y total. También tiene la casilla de usar el balance y el aviso «Deshacer».
 
-1. **Encabezado navy:** logo para fondo oscuro; enlaces Funcionalidades, Cómo empezar y Videos; botón «Iniciar sesión» y botón naranja «Crear cuenta gratis».
-2. **Héroe navy** con la cuadrícula de plano:
-   - insignia naranja clara;
-   - el título «De la medición a la certificación, en un solo lugar.», con la segunda parte en `#4DB2FF`;
-   - un párrafo y dos botones;
-   - una línea sobre el registro sin suscripción;
-   - a la derecha, una tarjeta blanca con el proyecto de ejemplo: 3 indicadores y la curva de ejecución física y financiera en SVG.
-3. **Funcionalidades:** 6 tarjetas, cada una con el ícono dentro de un cuadro navy.
-4. **Empieza gratis**, sobre fondo hielo: los 3 pasos (el tercero en una tarjeta navy) y una franja navy con un campo de correo y el botón naranja. **La landing no muestra planes ni precios.**
-5. **Videos**, sobre navy: el texto y un espacio de video 16:9 con el botón de reproducir naranja.
-6. Espacio para anuncios (borde discontinuo).
-7. **Pie de página navy.**
+## Forma de trabajo
 
-Los enlaces del menú hacen scroll a cada sección. Los botones de registro llevan a `/register`.
+1. Trabaja en una rama nueva, `diseno-v3`, con un commit por etapa:
+   1. tokens, fuentes y marca;
+   2. layouts y componentes base;
+   3. sitio público;
+   4. acceso;
+   5. panel y proyectos;
+   6. pestañas del proyecto;
+   7. carrito, balance, ayuda, ajustes y perfil;
+   8. revisión en móvil.
+2. Al terminar cada etapa, ejecuta `npm run build`, `npm run types` y `npm run lint` (los scripts que tenga el kit) y corrige los errores.
+3. Si el entorno puede levantar la aplicación (`composer run dev` o `php artisan serve` con `npm run dev`), toma capturas a 1440 px y a 390 px con Playwright y compáralas con `design/screens/`. Corrige lo que difiera en textos, colores, espaciados o estructura. Si no puede, revisa contra el HTML de cada pantalla.
+4. Al final, abre un pull request con:
+   - la lista de páginas y rutas creadas;
+   - lo que quedó con `TODO(fase-2)`;
+   - cualquier diferencia con el diseño que no hayas podido resolver.
 
-### 02 · Login y 03 · Registro (`/login`, `/register`)
-
-Crea un layout de autenticación dividido en dos mitades:
-
-- **Mitad izquierda, navy** con la cuadrícula:
-  - el logo para fondo oscuro;
-  - el título «Cada cubicación, trazable de punta a punta.» (la segunda parte en azul claro);
-  - un párrafo;
-  - 2 filas de ejemplo de organizaciones y roles;
-  - el eslogan abajo.
-- **Mitad derecha:**
-  - fondo con la cuadrícula clara;
-  - el **símbolo navy grande, difuminado y casi transparente** en la esquina inferior derecha, y otro pequeño arriba a la izquierda;
-  - una **línea naranja de 6 px** en el borde que separa las dos mitades;
-  - el formulario dentro de una **tarjeta blanca** con radio de 24 px y sombra.
-- **Pestañas** en la tarjeta: «Iniciar sesión» y «Crear cuenta». Son enlaces entre `/login` y `/register`.
-- **Campos del login:** correo, contraseña con «¿La olvidaste?», «Mantener la sesión iniciada» y el botón navy «Entrar».
-- **Campos del registro:** nombre y apellido en una fila, correo, contraseña, organización (opcional), aceptación de términos y el botón navy «Crear cuenta».
-
-**Ojo con el registro:** el kit trae un solo campo `name`. Por ahora junta nombre y apellido en `name` al enviar, y no agregues migraciones. Guarda la organización solo en el formulario, con un `TODO(fase-2)`. En móvil, la mitad navy se oculta o se compacta arriba.
-
-### 04 · Dashboard (`/dashboard`)
-
-Personaliza el layout de la app (con la barra lateral del kit).
-
-**Barra lateral navy:**
-- el logo;
-- un selector de organización (avatar naranja con iniciales y «3 más»);
-- la navegación: Panel (activo, fondo `#0066CC`), Notificaciones (contador naranja), Créditos, Perfil y ajustes;
-- la sección PROYECTOS con un botón «+», los grupos desplegables y sus proyectos (punto azul);
-- «Pendientes de activación» (contador) y «Archivados».
-
-**Contenido**, sobre fondo `#F6F9FD`:
-- el título y una línea de contexto;
-- los botones Filtros, Importar desde Excel y Nueva plantilla (navy);
-- etiquetas de los filtros activos;
-- **5 indicadores**: monto contractual, cubicado, adendado, ejecución física (barra azul) y financiera (barra naranja);
-- el gráfico de barras «Cubicado acumulado vs. programado», en SVG o con Recharts si ya está en el kit (no agregues librerías de gráficos);
-- la **tarjeta navy de Créditos**: saldo, barra de uso, aviso de pendientes y el botón naranja «Activar 2 proyectos», que lleva a `/proyectos/activar`;
-- la tabla de proyectos con encabezado hielo e insignias de estado.
-
-Los breadcrumbs del kit pueden quedarse si no estorban al diseño.
-
-### 05 · Activar proyectos y planes (`/proyectos/activar`)
-
-Usa el mismo layout que el dashboard, con «Pendientes de activación» activo en la barra lateral.
-
-- Breadcrumb, título y una línea explicativa.
-- **3 tarjetas:** Básico (blanca), Premium (navy, con insignia «Recomendado») y «¿Cómo se calculan?» (hielo). Los beneficios por definir se quedan como `[Funcionalidad premium a definir]`.
-- **Tabla de proyectos importados**, cada uno con un selector Básico/Premium y sus créditos. El selector puede cambiar el plan en estado local de React y recalcular el resumen: es el único comportamiento que permitimos en esta fase.
-- **Resumen navy:** créditos necesarios, saldo y saldo después de activar. Botón naranja «Activar 2 proyectos», sin acción, y un enlace «Comprar más créditos».
-
-### 06 · Admin (`/admin`)
-
-Crea un layout propio para el admin, con barra lateral navy:
-- el logo;
-- la etiqueta naranja «Administración de la plataforma»;
-- la navegación: Resumen, Organizaciones, Usuarios, Proyectos, Créditos y pagos, Planes y tarifas, Anuncios, Unidades y hojas de soporte, Auditoría, Ajustes;
-- el usuario abajo.
-
-**Contenido:**
-- título, buscador y botón navy «Asignar créditos»;
-- 5 indicadores (el primero en tarjeta navy);
-- la tabla «Organizaciones (tenants)», con encabezado hielo, filtros Todas / Con saldo bajo / Suspendidas e insignias de estado;
-- la tarjeta navy «Compras de créditos recientes»;
-- la tarjeta «Espacios de anuncio».
-
-## Cómo organizar el código
-
-- **Componentes reutilizables** en `resources/js/components/cubicapp/`, por ejemplo `StatCard`, `StatusBadge`, `CreditsCard`, `BlueprintGrid`, `PlanCard`, `SectionEyebrow` y `BrandLogo`. Usa los componentes de shadcn del kit (Button, Input, Card, Table, Badge) con variantes de la marca antes de crear componentes nuevos.
-- **Datos de ejemplo** en `resources/js/data/mock.ts`, tipados: proyectos, organizaciones, indicadores, compras de créditos y proyectos pendientes. Ningún dato quemado dentro de los componentes de página.
-- **Diseño adaptable a móvil**: la barra lateral se colapsa (el kit ya lo soporta), las grillas pasan a una columna y las tablas anchas se desplazan dentro de su caja.
-- **Accesibilidad**: contraste AA (sigue las reglas de color de arriba), `label` en cada campo, `aria-label` en los botones que solo tienen ícono y `alt` en los logos.
-- No agregues dependencias salvo las fuentes (`@fontsource/*`) si hacen falta.
-
-## Forma de trabajar
-
-1. Inspecciona el kit y propónme un plan corto: archivos que vas a crear o modificar, y cómo vas a mapear los tokens a las variables de shadcn. **Espera mi visto bueno.**
-2. Implementa en este orden, con un commit por paso:
-   1. tokens, fuentes, logos y favicon;
-   2. la landing;
-   3. el layout de autenticación, el login y el registro;
-   4. el layout de la app y el dashboard;
-   5. activar proyectos;
-   6. el layout del admin y el admin.
-3. Al terminar cada página, ejecuta `npm run types` (o `tsc --noEmit`), `npm run lint` y `npm run build`, compara contra la captura y la referencia HTML, y dime qué diferencias quedaron.
-4. Si algo del kit choca con el diseño, prevalece el diseño, salvo que rompa la autenticación. En ese caso pregúntame.
-
-## Criterios de aceptación
-
-- `/`, `/login`, `/register`, `/dashboard`, `/proyectos/activar` y `/admin` se ven como sus capturas a 1440 px, con los textos en español idénticos a los del HTML de referencia.
-- El login y el registro siguen autenticando como en el kit original.
-- No queda ningún rastro visual del kit por defecto: logo de Laravel, colores neutros por defecto, textos en inglés en estas pantallas.
-- Las 6 páginas funcionan a 390 px de ancho sin desbordes horizontales.
-- La compilación, la verificación de tipos y el linter pasan sin errores.
-
-## Fuera de alcance (fase 2)
-
-- Modelos y migraciones de proyectos, organizaciones (tenants) y créditos.
-- Roles y el middleware del admin.
-- Importación de Excel, pagos y notificaciones reales.
-- Tema oscuro.
+**No inventes textos, secciones ni pantallas que no estén en el diseño.** Si algo del diseño choca con el kit, conserva el diseño y explícalo en el pull request.

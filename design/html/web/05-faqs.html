@@ -1,0 +1,311 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;700&display=swap" rel="stylesheet"><title>CubicApp · 05-faqs</title>
+
+
+<style>
+body{margin:0;background:#fff}
+a{color:#0066CC}a:hover{color:#0052A3}
+.num{font-variant-numeric:tabular-nums}
+.grid-navy{background-color:#0B2A5B;background-image:linear-gradient(rgba(77,178,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(77,178,255,.10) 1px,transparent 1px);background-size:32px 32px}
+.grid-bg{background-color:#F6F9FD;background-image:linear-gradient(#E3EAF4 1px,transparent 1px),linear-gradient(90deg,#E3EAF4 1px,transparent 1px);background-size:32px 32px}
+.nl{color:#fff;text-decoration:none;padding:9px 14px;border-radius:8px;display:inline-flex;align-items:center;gap:6px}
+.nl:hover{color:#fff;background:rgba(255,255,255,.08)}
+.dd{position:relative}.dd-menu{display:none}.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}
+.ddi{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:8px;color:#0B2A5B;text-decoration:none;font-weight:500}
+.ddi:hover{background:#EAF1FA;color:#0B2A5B}
+.fl{color:#C9D6EA;text-decoration:none;display:block;padding:3px 0}.fl:hover{color:#fff}
+.m-show{display:none}
+@media (max-width:760px){.m-hide{display:none!important}.m-show{display:inline-flex!important}.m-nav{gap:12px!important;padding:12px 16px!important}.m-logo{height:28px!important}.m-cta{margin-left:auto;padding:10px 14px!important;font-size:14px}.m-sec{padding:48px 16px!important}.m-ph{padding:32px 16px 28px!important}.m-ph h1{font-size:32px!important}.m-h1{font-size:34px!important;line-height:1.1!important}.m-h2{font-size:26px!important}.m-card{padding:20px!important}.m-btn{flex:1 1 100%;justify-content:center;text-align:center}.m-stack{flex-direction:column!important;align-items:stretch!important}.m-stack>*{flex:0 0 auto!important}.m-stack>svg{align-self:flex-start}.m-foot{gap:24px!important}.m-foot>div{flex:1 1 40%!important;border:0!important;padding:0!important}.m-feat{display:grid!important;grid-template-columns:48px 1fr;column-gap:14px;padding:18px!important}.m-feat svg{grid-row:span 2}.m-feat>div{border:0!important;padding:0!important}}
+</style>
+</head><body style="margin:0">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #0B2A5B; width: 100%">
+<header style="background: #0B2A5B; border-bottom: 1px solid rgba(77,178,255,.18); position: relative; z-index: 10">
+  <nav class="m-nav" style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 24px">
+    <a href="01-inicio.html" style="flex: 0 0 auto"><img class="m-logo" src="../../assets/logos/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp, inicio" style="height: 34px; display: block"></a>
+    <div class="m-hide" style="display: flex; gap: 4px; flex: 1 1 auto; justify-content: center; align-items: center; font-size: 15px; font-weight: 500">
+      <a class="nl" href="01-inicio.html">Inicio</a>
+      <a class="nl" href="02-nosotros.html">Nosotros</a>
+      <div class="dd"><button class="nl" style="background: transparent; border: 0; font: inherit; cursor: pointer">Recursos <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu" style="position: absolute; top: 100%; left: 0; padding-top: 8px; z-index: 20"><div style="background: #fff; border-radius: 12px; box-shadow: 0 8px 24px rgba(11,42,91,0.18); padding: 6px; min-width: 220px; font-size: 15px"><a class="ddi" href="03-como-funciona.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg>¿Cómo funciona?</a><a class="ddi" href="01-inicio.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>Videos</a><a class="ddi" href="04-contacto.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contacto</a></div></div></div>
+      <a class="nl" href="05-faqs.html" style="background: #0066CC; color: #fff">FAQs</a>
+    </div>
+    <span class="m-hide" style="width: 1px; height: 28px; background: rgba(255,255,255,.2)"></span>
+    <a class="m-hide" href="../plataforma/01-login.html" style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.45); color: #fff; font-weight: 600; text-decoration: none; padding: 10px 16px; border-radius: 10px; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Iniciar sesión</a>
+    <a class="m-cta" href="../plataforma/01-login.html" style="background: #FF8A00; color: #0B2A5B; font-weight: 600; text-decoration: none; padding: 11px 18px; border-radius: 10px; white-space: nowrap">Crear cuenta</a>
+    <button class="m-show" aria-label="Abrir menú" style="width: 44px; height: 44px; flex: 0 0 44px; align-items: center; justify-content: center; border: 1px solid rgba(77,178,255,.4); border-radius: 10px; background: transparent; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </nav>
+</header>
+<section class="grid-navy m-ph" style="padding: 52px 24px 48px; color: #fff; position: relative; overflow: hidden">
+  <img src="../../assets/simbolo/cubicapp-simbolo-fondo-oscuro.svg" alt="" aria-hidden="true" style="position: absolute; right: 6%; top: -50px; width: 300px; opacity: 0.12; pointer-events: none">
+  <div style="max-width: 1200px; margin: 0 auto; position: relative">
+    <h1 style="font-family: Poppins, sans-serif; font-size: 44px; line-height: 1.1; margin: 0; color: #fff">Preguntas frecuentes</h1>
+    <div style="width: 64px; height: 6px; border-radius: 999px; background: #FF8A00; margin: 16px 0 14px"></div>
+    <p style="margin: 0; color: #C9D6EA; font-size: 17px; max-width: 640px">Resolvemos las dudas más comunes sobre el uso, las tarifas y el funcionamiento de CubicApp.</p>
+  </div>
+</section>
+<div style="background: #EAF1FA; padding: 12px 24px">
+  <nav aria-label="Ruta" style="max-width: 1200px; margin: 0 auto; display: flex; gap: 8px; align-items: center; font-size: 14px; color: #0B2A5B; flex-wrap: wrap"><a href="01-inicio.html" aria-label="Inicio" style="display: inline-flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a><span style="display: inline-flex; align-items: center; gap: 8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B6575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>FAQs</span></nav>
+</div>
+<section class="m-sec" style="padding: 40px 24px 56px">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+    <div style="position: relative; max-width: 640px; width: 100%; margin: 0 auto 12px">
+      <span style="position: absolute; left: 16px; top: 14px; display: flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B6575" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+      <label for="faq-q" style="position: absolute; left: -9999px">Buscar una pregunta</label>
+      <input id="faq-q" value="" placeholder="Buscar una pregunta..." style="width: 100%; box-sizing: border-box; height: 52px; border: 1px solid #D9E0EA; border-radius: 12px; padding: 0 16px 0 52px; font: 16px Inter, sans-serif; color: #0B2A5B; box-shadow: 0 1px 3px rgba(11,42,91,0.08)">
+    </div>
+    
+    
+      <div class="m-stack" style="display: flex; gap: 20px; align-items: stretch; flex-wrap: wrap">
+        <div style="flex: 0 1 260px; min-width: 0; background: #EAF1FA; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; justify-content: center">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4DB2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="background: #0B2A5B; border-radius: 14px; padding: 12px; flex: 0 0 auto"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+          <p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25">Tarifas y pagos</p>
+          <span style="width: 36px; height: 4px; border-radius: 999px; background: #FF8A00"></span>
+        </div>
+        <div style="flex: 1 1 520px; min-width: 0; background: #fff; border: 1px solid #D9E0EA; border-radius: 16px; padding: 6px 20px">
+          
+            <div style="border-bottom: 1px solid #EAF1FA">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">1</span>
+                <span style="flex: 1">¿Cómo se calcula el precio de CubicApp?</span>
+                <span style="display: flex; transform: rotate(180deg)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+                <p style="margin: 0 0 16px 44px; color: #5B6575; line-height: 1.65">El precio se calcula según el monto contractual de la obra y la cantidad de partidas del presupuesto. CubicApp define una tarifa mensual ajustada a las características de cada proyecto, desde USD 24 mensuales por proyecto.</p>
+              
+            </div>
+          
+            <div style="border-bottom: 1px solid #EAF1FA">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">2</span>
+                <span style="flex: 1">¿Cuál es el período mínimo de contratación?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+            <div style="border-bottom: 1px solid #EAF1FA">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">3</span>
+                <span style="flex: 1">¿Puedo agregar partidas o aumentar el monto contractual sin pagar más?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+            <div style="border-bottom: 1px solid #EAF1FA">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">4</span>
+                <span style="flex: 1">¿Quién puede realizar el pago de un proyecto?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+            <div style="border-bottom: 0">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">5</span>
+                <span style="flex: 1">¿Qué pasa si pago por adelantado y la obra termina o se paraliza antes?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+        </div>
+      </div>
+    
+      <div class="m-stack" style="display: flex; gap: 20px; align-items: stretch; flex-wrap: wrap">
+        <div style="flex: 0 1 260px; min-width: 0; background: #EAF1FA; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; justify-content: center">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4DB2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="background: #0B2A5B; border-radius: 14px; padding: 12px; flex: 0 0 auto"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+          <p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25">Presupuestos y proyectos</p>
+          <span style="width: 36px; height: 4px; border-radius: 999px; background: #FF8A00"></span>
+        </div>
+        <div style="flex: 1 1 520px; min-width: 0; background: #fff; border: 1px solid #D9E0EA; border-radius: 16px; padding: 6px 20px">
+          
+            <div style="border-bottom: 1px solid #EAF1FA">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">6</span>
+                <span style="flex: 1">¿Qué formato debe tener el presupuesto para crear un proyecto?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+            <div style="border-bottom: 1px solid #EAF1FA">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">7</span>
+                <span style="flex: 1">¿Puedo adaptar la plantilla a la forma de trabajo de mi empresa?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+            <div style="border-bottom: 1px solid #EAF1FA">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">8</span>
+                <span style="flex: 1">¿Puedo modificar el presupuesto después de crear el proyecto?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+            <div style="border-bottom: 0">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">9</span>
+                <span style="flex: 1">¿Puedo gestionar varios proyectos desde una misma cuenta?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+        </div>
+      </div>
+    
+      <div class="m-stack" style="display: flex; gap: 20px; align-items: stretch; flex-wrap: wrap">
+        <div style="flex: 0 1 260px; min-width: 0; background: #EAF1FA; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; justify-content: center">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4DB2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="background: #0B2A5B; border-radius: 14px; padding: 12px; flex: 0 0 auto"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.4.2 4 1.8 4.5 4.5"/></svg>
+          <p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25">Colaboración y permisos</p>
+          <span style="width: 36px; height: 4px; border-radius: 999px; background: #FF8A00"></span>
+        </div>
+        <div style="flex: 1 1 520px; min-width: 0; background: #fff; border: 1px solid #D9E0EA; border-radius: 16px; padding: 6px 20px">
+          
+            <div style="border-bottom: 1px solid #EAF1FA">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">10</span>
+                <span style="flex: 1">¿Cuántos usuarios pueden entrar a un proyecto y se cobra por usuario?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+            <div style="border-bottom: 1px solid #EAF1FA">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">11</span>
+                <span style="flex: 1">¿Pueden trabajar varias empresas o profesionales en un mismo proyecto?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+            <div style="border-bottom: 1px solid #EAF1FA">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">12</span>
+                <span style="flex: 1">¿Cada empresa necesita una suscripción para participar en un proyecto?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+            <div style="border-bottom: 1px solid #EAF1FA">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">13</span>
+                <span style="flex: 1">¿Quién controla los permisos de un proyecto?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+            <div style="border-bottom: 0">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">14</span>
+                <span style="flex: 1">¿Las empresas invitadas pueden invitar a su propio equipo?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+        </div>
+      </div>
+    
+      <div class="m-stack" style="display: flex; gap: 20px; align-items: stretch; flex-wrap: wrap">
+        <div style="flex: 0 1 260px; min-width: 0; background: #EAF1FA; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; justify-content: center">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4DB2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="background: #0B2A5B; border-radius: 14px; padding: 12px; flex: 0 0 auto"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          <p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25">Suscripción y continuidad del servicio</p>
+          <span style="width: 36px; height: 4px; border-radius: 999px; background: #FF8A00"></span>
+        </div>
+        <div style="flex: 1 1 520px; min-width: 0; background: #fff; border: 1px solid #D9E0EA; border-radius: 16px; padding: 6px 20px">
+          
+            <div style="border-bottom: 1px solid #EAF1FA">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">15</span>
+                <span style="flex: 1">¿Qué ocurre si la obra se detiene o vence la suscripción? ¿Se borra la información?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+            <div style="border-bottom: 1px solid #EAF1FA">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">16</span>
+                <span style="flex: 1">¿Cómo reactivo un proyecto tras suspender la suscripción?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+            <div style="border-bottom: 1px solid #EAF1FA">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">17</span>
+                <span style="flex: 1">¿Qué pasa cuando finaliza el proyecto?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+            <div style="border-bottom: 0">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">18</span>
+                <span style="flex: 1">¿Qué sucede si una empresa sale del proyecto?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+        </div>
+      </div>
+    
+      <div class="m-stack" style="display: flex; gap: 20px; align-items: stretch; flex-wrap: wrap">
+        <div style="flex: 0 1 260px; min-width: 0; background: #EAF1FA; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; justify-content: center">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4DB2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="background: #0B2A5B; border-radius: 14px; padding: 12px; flex: 0 0 auto"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>
+          <p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25">Ayuda y recursos</p>
+          <span style="width: 36px; height: 4px; border-radius: 999px; background: #FF8A00"></span>
+        </div>
+        <div style="flex: 1 1 520px; min-width: 0; background: #fff; border: 1px solid #D9E0EA; border-radius: 16px; padding: 6px 20px">
+          
+            <div style="border-bottom: 0">
+              <button aria-expanded="" style="width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 14px 0; font: 600 16px Inter, sans-serif; color: #0B2A5B; text-align: left; cursor: pointer">
+                <span class="num" style="flex: 0 0 30px; height: 30px; border-radius: 8px; background: #EAF1FA; color: #0052A3; display: flex; align-items: center; justify-content: center; font-size: 14px">19</span>
+                <span style="flex: 1">¿Dónde puedo encontrar manuales y videos tutoriales sobre el uso de CubicApp?</span>
+                <span style="display: flex; transform: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              
+            </div>
+          
+        </div>
+      </div>
+    
+  </div>
+</section>
+<section class="m-sec" style="padding: 0 24px 80px">
+  <div class="m-card m-stack" style="max-width: 1200px; margin: 0 auto; background: #EAF1FA; border-radius: 20px; padding: 26px 32px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; box-sizing: border-box">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4DB2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="background: #0B2A5B; border-radius: 12px; padding: 11px; flex: 0 0 auto"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>
+    <div style="flex: 1 1 380px; min-width: 0"><p style="margin: 0; font-family: Poppins, sans-serif; font-size: 22px; font-weight: 700">¿No encontraste la respuesta que buscabas?</p><p style="margin: 4px 0 0; color: #5B6575">Escríbenos por correo o WhatsApp, o completa el formulario de contacto. Te responderemos a la mayor brevedad.</p></div>
+    <a class="m-btn" href="04-contacto.html" style="display: inline-flex; align-items: center; gap: 8px; background: #FF8A00; color: #0B2A5B; font-weight: 600; text-decoration: none; padding: 14px 22px; border-radius: 10px">Ir a Contacto<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+<footer style="background: #0B2A5B; color: #C9D6EA; padding: 48px 24px 28px; font-size: 15px">
+  <div style="max-width: 1200px; margin: 0 auto">
+    <div class="m-foot" style="display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start">
+      <div style="flex: 1 1 230px"><img src="../../assets/logos/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp" style="height: 34px; display: block"><p style="margin: 14px 0 0; font-size: 14px; max-width: 240px">De la medición a la certificación.</p></div>
+      <div style="flex: 1 1 150px; border-left: 1px solid rgba(255,255,255,.12); padding-left: 28px"><p style="margin: 0 0 10px; color: #fff; font-weight: 600">Enlaces</p><a class="fl" href="01-inicio.html">Inicio</a><a class="fl" href="02-nosotros.html">Nosotros</a><a class="fl" href="05-faqs.html">FAQs</a></div>
+      <div style="flex: 1 1 150px; border-left: 1px solid rgba(255,255,255,.12); padding-left: 28px"><p style="margin: 0 0 10px; color: #fff; font-weight: 600">Recursos</p><a class="fl" href="03-como-funciona.html">¿Cómo funciona?</a><a class="fl" href="01-inicio.html">Videos</a><a class="fl" href="04-contacto.html">Contacto</a></div>
+      <div style="flex: 1 1 150px; border-left: 1px solid rgba(255,255,255,.12); padding-left: 28px"><p style="margin: 0 0 10px; color: #fff; font-weight: 600">Contáctanos</p><a class="fl" href="https://wa.me/" style="display: flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4DB2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg>Escríbenos por WhatsApp</a><a class="fl" href="mailto:info@cubicapp.com" style="display: flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4DB2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>info@cubicapp.com</a></div>
+      <div style="flex: 1 1 150px; border-left: 1px solid rgba(255,255,255,.12); padding-left: 28px"><p style="margin: 0 0 10px; color: #fff; font-weight: 600">Síguenos</p><div style="display: flex; gap: 8px"><a href="#" aria-label="LinkedIn" style="width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.08); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a><a href="#" aria-label="YouTube" style="width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.08); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9v6l5-3z"/></svg></a><a href="#" aria-label="Instagram" style="width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.08); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a></div></div>
+    </div>
+    <div style="border-top: 1px solid rgba(255,255,255,.12); margin-top: 36px; padding-top: 20px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; font-size: 13px">
+      <span>© 2026 CubicApp. Todos los derechos reservados.</span>
+      <span style="display: flex; gap: 20px"><a class="fl" href="#" style="padding: 0">Términos de uso</a><a class="fl" href="#" style="padding: 0">Política de privacidad</a></span>
+    </div>
+  </div>
+</footer>
+</div>
+</body></html>

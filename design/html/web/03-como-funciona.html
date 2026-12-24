@@ -1,0 +1,139 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;700&display=swap" rel="stylesheet"><title>CubicApp · 03-como-funciona</title>
+
+
+<style>
+body{margin:0;background:#fff}
+a{color:#0066CC}a:hover{color:#0052A3}
+.num{font-variant-numeric:tabular-nums}
+.grid-navy{background-color:#0B2A5B;background-image:linear-gradient(rgba(77,178,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(77,178,255,.10) 1px,transparent 1px);background-size:32px 32px}
+.grid-bg{background-color:#F6F9FD;background-image:linear-gradient(#E3EAF4 1px,transparent 1px),linear-gradient(90deg,#E3EAF4 1px,transparent 1px);background-size:32px 32px}
+.nl{color:#fff;text-decoration:none;padding:9px 14px;border-radius:8px;display:inline-flex;align-items:center;gap:6px}
+.nl:hover{color:#fff;background:rgba(255,255,255,.08)}
+.dd{position:relative}.dd-menu{display:none}.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}
+.ddi{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:8px;color:#0B2A5B;text-decoration:none;font-weight:500}
+.ddi:hover{background:#EAF1FA;color:#0B2A5B}
+.fl{color:#C9D6EA;text-decoration:none;display:block;padding:3px 0}.fl:hover{color:#fff}
+.m-show{display:none}
+@media (max-width:760px){.m-hide{display:none!important}.m-show{display:inline-flex!important}.m-nav{gap:12px!important;padding:12px 16px!important}.m-logo{height:28px!important}.m-cta{margin-left:auto;padding:10px 14px!important;font-size:14px}.m-sec{padding:48px 16px!important}.m-ph{padding:32px 16px 28px!important}.m-ph h1{font-size:32px!important}.m-h1{font-size:34px!important;line-height:1.1!important}.m-h2{font-size:26px!important}.m-card{padding:20px!important}.m-btn{flex:1 1 100%;justify-content:center;text-align:center}.m-stack{flex-direction:column!important;align-items:stretch!important}.m-stack>*{flex:0 0 auto!important}.m-stack>svg{align-self:flex-start}.m-foot{gap:24px!important}.m-foot>div{flex:1 1 40%!important;border:0!important;padding:0!important}.m-feat{display:grid!important;grid-template-columns:48px 1fr;column-gap:14px;padding:18px!important}.m-feat svg{grid-row:span 2}.m-feat>div{border:0!important;padding:0!important}}
+</style>
+</head><body style="margin:0">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #0B2A5B; width: 100%">
+<header style="background: #0B2A5B; border-bottom: 1px solid rgba(77,178,255,.18); position: relative; z-index: 10">
+  <nav class="m-nav" style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 24px">
+    <a href="01-inicio.html" style="flex: 0 0 auto"><img class="m-logo" src="../../assets/logos/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp, inicio" style="height: 34px; display: block"></a>
+    <div class="m-hide" style="display: flex; gap: 4px; flex: 1 1 auto; justify-content: center; align-items: center; font-size: 15px; font-weight: 500">
+      <a class="nl" href="01-inicio.html">Inicio</a>
+      <a class="nl" href="02-nosotros.html">Nosotros</a>
+      <div class="dd"><button class="nl" style="background: #0066CC; border: 0; font: inherit; cursor: pointer">Recursos <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu" style="position: absolute; top: 100%; left: 0; padding-top: 8px; z-index: 20"><div style="background: #fff; border-radius: 12px; box-shadow: 0 8px 24px rgba(11,42,91,0.18); padding: 6px; min-width: 220px; font-size: 15px"><a class="ddi" href="03-como-funciona.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg>¿Cómo funciona?</a><a class="ddi" href="01-inicio.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>Videos</a><a class="ddi" href="04-contacto.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contacto</a></div></div></div>
+      <a class="nl" href="05-faqs.html">FAQs</a>
+    </div>
+    <span class="m-hide" style="width: 1px; height: 28px; background: rgba(255,255,255,.2)"></span>
+    <a class="m-hide" href="../plataforma/01-login.html" style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.45); color: #fff; font-weight: 600; text-decoration: none; padding: 10px 16px; border-radius: 10px; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Iniciar sesión</a>
+    <a class="m-cta" href="../plataforma/01-login.html" style="background: #FF8A00; color: #0B2A5B; font-weight: 600; text-decoration: none; padding: 11px 18px; border-radius: 10px; white-space: nowrap">Crear cuenta</a>
+    <button class="m-show" aria-label="Abrir menú" style="width: 44px; height: 44px; flex: 0 0 44px; align-items: center; justify-content: center; border: 1px solid rgba(77,178,255,.4); border-radius: 10px; background: transparent; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </nav>
+</header>
+<section class="grid-navy m-ph" style="padding: 52px 24px 48px; color: #fff; position: relative; overflow: hidden">
+  <img src="../../assets/simbolo/cubicapp-simbolo-fondo-oscuro.svg" alt="" aria-hidden="true" style="position: absolute; right: 6%; top: -50px; width: 300px; opacity: 0.12; pointer-events: none">
+  <div style="max-width: 1200px; margin: 0 auto; position: relative">
+    <h1 style="font-family: Poppins, sans-serif; font-size: 44px; line-height: 1.1; margin: 0; color: #fff">¿Cómo funciona CubicApp?</h1>
+    <div style="width: 64px; height: 6px; border-radius: 999px; background: #FF8A00; margin: 16px 0 14px"></div>
+    <p style="margin: 0; color: #C9D6EA; font-size: 17px; max-width: 640px">Gestiona tus cubicaciones en 4 pasos.</p>
+  </div>
+</section>
+<div style="background: #EAF1FA; padding: 12px 24px">
+  <nav aria-label="Ruta" style="max-width: 1200px; margin: 0 auto; display: flex; gap: 8px; align-items: center; font-size: 14px; color: #0B2A5B; flex-wrap: wrap"><a href="01-inicio.html" aria-label="Inicio" style="display: inline-flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a><span style="display: inline-flex; align-items: center; gap: 8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B6575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>Recursos</span><span style="display: inline-flex; align-items: center; gap: 8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B6575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>¿Cómo funciona?</span></nav>
+</div>
+<section class="m-sec" style="padding: 64px 24px 56px">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; gap: 56px; flex-wrap: wrap; align-items: flex-start">
+    <div style="flex: 1 1 300px; min-width: 0; max-width: 380px">
+      <h2 class="m-h2" style="font-family: Poppins, sans-serif; font-size: 36px; line-height: 1.15; margin: 0">Gestiona tus cubicaciones de forma simple, ordenada y colaborativa.</h2>
+      <div style="width: 64px; height: 6px; border-radius: 999px; background: #FF8A00; margin: 20px 0"></div>
+      <p style="margin: 0 0 24px; color: #5B6575; line-height: 1.65">Desde el Excel del presupuesto hasta el panel consolidado de todas tus obras.</p>
+      <a class="m-btn" href="../plataforma/01-login.html" style="display: inline-flex; align-items: center; gap: 8px; background: #FF8A00; color: #0B2A5B; font-weight: 600; text-decoration: none; padding: 14px 22px; border-radius: 10px">Crear cuenta gratis<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div style="flex: 2 1 560px; min-width: 0">
+      <div style="display: flex; gap: 20px; position: relative">
+        <div style="flex: 0 0 48px; display: flex; flex-direction: column; align-items: center">
+          <span class="num" style="width: 48px; height: 48px; border-radius: 999px; background: #0066CC; color: #fff; display: flex; align-items: center; justify-content: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 20px; box-shadow: 0 0 0 6px #EAF1FA">1</span>
+          <span style="flex: 1; width: 2px; background: #D9E0EA; margin-top: 8px"></span>
+        </div>
+        <div class="m-card" style="flex: 1; min-width: 0; background: #fff; border: 1px solid #D9E0EA; border-radius: 16px; padding: 26px; margin-bottom: 20px; display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0066CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="background: #EAF1FA; border-radius: 14px; padding: 14px; flex: 0 0 auto"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg>
+          <div style="flex: 1 1 320px; min-width: 0">
+            <h2 style="font-family: Poppins, sans-serif; font-size: 24px; margin: 0 0 8px">Carga tu presupuesto</h2>
+            <p style="margin: 0; color: #5B6575; line-height: 1.65">Sube el presupuesto de tu proyecto en Excel. CubicApp procesa la información e identifica las partidas y el monto contractual para generar una <b style="color: #0052A3">plantilla digital colaborativa</b>, donde todas las partes pueden revisar y conciliar las relaciones valoradas y reunir el expediente documental de cada entrega.</p>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 20px; position: relative">
+        <div style="flex: 0 0 48px; display: flex; flex-direction: column; align-items: center">
+          <span class="num" style="width: 48px; height: 48px; border-radius: 999px; background: #0066CC; color: #fff; display: flex; align-items: center; justify-content: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 20px; box-shadow: 0 0 0 6px #EAF1FA">2</span>
+          <span style="flex: 1; width: 2px; background: #D9E0EA; margin-top: 8px"></span>
+        </div>
+        <div class="m-card" style="flex: 1; min-width: 0; background: #FFF8EE; border: 1px solid #D9E0EA; border-radius: 16px; padding: 26px; margin-bottom: 20px; display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0066CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="background: #EAF1FA; border-radius: 14px; padding: 14px; flex: 0 0 auto"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
+          <div style="flex: 1 1 320px; min-width: 0">
+            <h2 style="font-family: Poppins, sans-serif; font-size: 24px; margin: 0 0 8px">Obtén tu tarifa mensual</h2>
+            <p style="margin: 0; color: #5B6575; line-height: 1.65">Con base en el monto contractual y el número de partidas, la plataforma calcula una tarifa mensual ajustada a la escala de tu obra. Elige el plan Básico o Premium.</p><div class="num" style="display: inline-flex; align-items: baseline; gap: 8px; background: #fff; border: 1px solid #D9E0EA; border-radius: 12px; padding: 12px 18px; margin-top: 14px"><span style="color: #5B6575">Desde</span><b style="font-family: Poppins, sans-serif; font-size: 30px; color: #0B2A5B">USD 24</b><span style="color: #0B2A5B; font-weight: 600">al mes por proyecto</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 20px; position: relative">
+        <div style="flex: 0 0 48px; display: flex; flex-direction: column; align-items: center">
+          <span class="num" style="width: 48px; height: 48px; border-radius: 999px; background: #0066CC; color: #fff; display: flex; align-items: center; justify-content: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 20px; box-shadow: 0 0 0 6px #EAF1FA">3</span>
+          <span style="flex: 1; width: 2px; background: #D9E0EA; margin-top: 8px"></span>
+        </div>
+        <div class="m-card" style="flex: 1; min-width: 0; background: #fff; border: 1px solid #D9E0EA; border-radius: 16px; padding: 26px; margin-bottom: 20px; display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0066CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="background: #EAF1FA; border-radius: 14px; padding: 14px; flex: 0 0 auto"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+          <div style="flex: 1 1 320px; min-width: 0">
+            <h2 style="font-family: Poppins, sans-serif; font-size: 24px; margin: 0 0 8px">Activa tu proyecto</h2>
+            <p style="margin: 0; color: #5B6575; line-height: 1.65">Completa el pago para habilitar tu plantilla y empezar a gestionar tus cubicaciones.</p><div style="display: inline-flex; align-items: center; gap: 12px; background: #fff; border: 1px solid #D9E0EA; border-radius: 12px; padding: 12px 16px; margin-top: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>La suscripción se contrata por períodos mínimos de <b>tres meses</b>.</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 20px; position: relative">
+        <div style="flex: 0 0 48px; display: flex; flex-direction: column; align-items: center">
+          <span class="num" style="width: 48px; height: 48px; border-radius: 999px; background: #0066CC; color: #fff; display: flex; align-items: center; justify-content: center; font-family: Poppins, sans-serif; font-weight: 700; font-size: 20px; box-shadow: 0 0 0 6px #EAF1FA">4</span>
+          
+        </div>
+        <div class="m-card" style="flex: 1; min-width: 0; background: #FFF8EE; border: 1px solid #D9E0EA; border-radius: 16px; padding: 26px; margin-bottom: 20px; display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0066CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="background: #EAF1FA; border-radius: 14px; padding: 14px; flex: 0 0 auto"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <div style="flex: 1 1 320px; min-width: 0">
+            <h2 style="font-family: Poppins, sans-serif; font-size: 24px; margin: 0 0 8px">Controla todos tus proyectos en un mismo lugar</h2>
+            <p style="margin: 0; color: #5B6575; line-height: 1.65">Accede a un panel centralizado con estadísticas e indicadores consolidados de todas tus obras. Usa filtros avanzados para consultar el avance y las cubicaciones de los proyectos según tus necesidades.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="m-sec" style="padding: 0 24px 80px">
+  <div class="grid-navy m-card m-stack" style="max-width: 1200px; margin: 0 auto; border-radius: 24px; padding: 32px 36px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; color: #fff; box-sizing: border-box">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="background: #FF8A00; border-radius: 14px; padding: 12px; flex: 0 0 auto"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg>
+    <div style="flex: 1 1 380px; min-width: 0">
+      <p style="margin: 0; font-family: Poppins, sans-serif; font-size: 24px; font-weight: 700; line-height: 1.25">Menos hojas sueltas, una conciliación ordenada y más control.</p>
+      <p style="margin: 6px 0 0; color: #C9D6EA">Gestiona, revisa y da seguimiento a tus cubicaciones en una sola plataforma.</p>
+    </div>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap"><a class="m-btn" href="../plataforma/01-login.html" style="display: inline-flex; align-items: center; gap: 8px; background: #FF8A00; color: #0B2A5B; font-weight: 600; text-decoration: none; padding: 14px 22px; border-radius: 10px">Empezar gratis<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+<footer style="background: #0B2A5B; color: #C9D6EA; padding: 48px 24px 28px; font-size: 15px">
+  <div style="max-width: 1200px; margin: 0 auto">
+    <div class="m-foot" style="display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start">
+      <div style="flex: 1 1 230px"><img src="../../assets/logos/cubicapp-horizontal-fondo-oscuro.svg" alt="CubicApp" style="height: 34px; display: block"><p style="margin: 14px 0 0; font-size: 14px; max-width: 240px">De la medición a la certificación.</p></div>
+      <div style="flex: 1 1 150px; border-left: 1px solid rgba(255,255,255,.12); padding-left: 28px"><p style="margin: 0 0 10px; color: #fff; font-weight: 600">Enlaces</p><a class="fl" href="01-inicio.html">Inicio</a><a class="fl" href="02-nosotros.html">Nosotros</a><a class="fl" href="05-faqs.html">FAQs</a></div>
+      <div style="flex: 1 1 150px; border-left: 1px solid rgba(255,255,255,.12); padding-left: 28px"><p style="margin: 0 0 10px; color: #fff; font-weight: 600">Recursos</p><a class="fl" href="03-como-funciona.html">¿Cómo funciona?</a><a class="fl" href="01-inicio.html">Videos</a><a class="fl" href="04-contacto.html">Contacto</a></div>
+      <div style="flex: 1 1 150px; border-left: 1px solid rgba(255,255,255,.12); padding-left: 28px"><p style="margin: 0 0 10px; color: #fff; font-weight: 600">Contáctanos</p><a class="fl" href="https://wa.me/" style="display: flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4DB2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg>Escríbenos por WhatsApp</a><a class="fl" href="mailto:info@cubicapp.com" style="display: flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4DB2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>info@cubicapp.com</a></div>
+      <div style="flex: 1 1 150px; border-left: 1px solid rgba(255,255,255,.12); padding-left: 28px"><p style="margin: 0 0 10px; color: #fff; font-weight: 600">Síguenos</p><div style="display: flex; gap: 8px"><a href="#" aria-label="LinkedIn" style="width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.08); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a><a href="#" aria-label="YouTube" style="width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.08); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9v6l5-3z"/></svg></a><a href="#" aria-label="Instagram" style="width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.08); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a></div></div>
+    </div>
+    <div style="border-top: 1px solid rgba(255,255,255,.12); margin-top: 36px; padding-top: 20px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; font-size: 13px">
+      <span>© 2026 CubicApp. Todos los derechos reservados.</span>
+      <span style="display: flex; gap: 20px"><a class="fl" href="#" style="padding: 0">Términos de uso</a><a class="fl" href="#" style="padding: 0">Política de privacidad</a></span>
+    </div>
+  </div>
+</footer>
+</div>
+</body></html>
